@@ -1,0 +1,490 @@
+{
+ "module": {
+  "id": "binary-search",
+  "title": "Binary Search",
+  "summary": "Throw away half the search space with every check — on sorted lists and on the answer itself.",
+  "lesson": "\n<h3>1. What the pattern is</h3>\n<p>Think of finding a word in a paper dictionary. You open it in the middle, see that your word comes later, and throw away the whole first half. Each look cuts the work in half. That is binary search: <b>one check at the middle tells you which half can be thrown away</b>. A list of one million items needs only about 20 looks.</p>\n<p>The deeper idea: binary search does not need a sorted array. It needs a <b>yes/no question that flips only once</b>. For example \"is a[i] &gt;= x?\" is <code>no no no yes yes</code> on a sorted list. \"Can the ship carry everything with capacity C?\" is <code>no no yes yes yes</code> as C grows. Binary search finds the place where no turns into yes.</p>\n\n<h3>2. How to recognise it</h3>\n<ul>\n<li>The input is <b>sorted</b> (or sorted and then rotated) and the limits want O(log n).</li>\n<li>Words like \"first\", \"last\", \"smallest index such that\", \"where to insert\".</li>\n<li>\"Find the <b>minimum</b> X so that something is possible\" or \"<b>maximum</b> X so that…\" (speed, capacity, distance, time). This is <i>binary search on the answer</i>.</li>\n<li>If X works, every bigger X also works (or every smaller one). That is the one-flip shape.</li>\n<li>Large answer range (up to 10<sup>9</sup> or 10<sup>18</sup>) but a cheap check for one value.</li>\n</ul>\n\n<h3>3. The template</h3>\n<p>Learn <b>one</b> template and use it everywhere: find the <b>first index where <code>ok(i)</code> is true</b>. Keep the answer inside <code>[lo, hi]</code>; the loop stops when they meet.</p>\n<div class=\"dual\"><pre class=\"lang-py\"><code>def first_true(lo, hi, ok):\n    # ok is False ... False True ... True on [lo, hi]\n    # hi must be a valid answer (or a \"not found\" value)\n    while lo &lt; hi:\n        mid = (lo + hi) // 2\n        if ok(mid):\n            hi = mid          # mid may be the answer, keep it\n        else:\n            lo = mid + 1      # mid is not the answer, skip it\n    return lo\n\n# lower bound: first i with a[i] &gt;= x  (n if none)\ni = first_true(0, len(a), lambda i: i == len(a) or a[i] &gt;= x)\n\n# answer search: smallest speed that finishes in time\nk = first_true(1, max(piles), lambda k: hours(k) &lt;= h)</code></pre><pre class=\"lang-java\"><code>interface Check { boolean ok(long v); }\n\nstatic long firstTrue(long lo, long hi, Check c) {\n    // c.ok is false ... false true ... true on [lo, hi]\n    while (lo &lt; hi) {\n        long mid = lo + (hi - lo) / 2;   // no overflow\n        if (c.ok(mid)) hi = mid;         // keep mid\n        else lo = mid + 1;               // skip mid\n    }\n    return lo;\n}\n\n// lower bound: first i with a[i] &gt;= x  (n if none)\nlong i = firstTrue(0, a.length,\n        v -&gt; v == a.length || a[(int) v] &gt;= x);\n\n// answer search: smallest speed that finishes in time\nlong k = firstTrue(1, maxPile, v -&gt; hours(v) &lt;= h);</code></pre></div>\n<p>For \"the <b>last</b> value that works\" (largest distance, square root) flip it: <code>if ok(mid): lo = mid else: hi = mid - 1</code>, and use <code>mid = (lo + hi + 1) // 2</code> (round up), or the loop never ends when <code>hi = lo + 1</code>.</p>\n\n<h3>4. Common variations in this module</h3>\n<table>\n<tr><th>Shape</th><th>Problem</th></tr>\n<tr><td>Exact match in a sorted list</td><td>Find positions</td></tr>\n<tr><td>Lower bound (first a[i] &gt;= x)</td><td>Where would it go? (lower bound)</td></tr>\n<tr><td>Two bounds: first &gt;= x and first &gt; x</td><td>First and last position</td></tr>\n<tr><td>Last value that works</td><td>Integer square root</td></tr>\n<tr><td>Compare mid with a neighbour</td><td>Peak of a mountain</td></tr>\n<tr><td>Compare mid with the end of the range</td><td>Minimum in a rotated sorted list</td></tr>\n<tr><td>Find the sorted half, then decide</td><td>Search in a rotated sorted list</td></tr>\n<tr><td>Answer search, minimise</td><td>Minimum eating speed, Ship packages within D days</td></tr>\n<tr><td>Answer search, maximise</td><td>Spread the cows (max of the min distance)</td></tr>\n</table>\n\n<h3>5. Complexity and classic mistakes</h3>\n<p>Search in a list: O(log n). Search on the answer: O(n · log(range)), because each of the ~30–60 steps runs an O(n) check. Memory O(1).</p>\n<ul>\n<li><b>Infinite loop.</b> <code>lo = mid</code> with <code>mid</code> rounded down never moves when <code>hi = lo + 1</code>. Round up in \"last true\" searches.</li>\n<li><b>Off by one at the ends.</b> Decide first: can the answer be n (not found)? Then <code>hi = n</code>, not <code>n - 1</code>.</li>\n<li><b>Overflow.</b> In Java write <code>lo + (hi - lo) / 2</code>; compare <code>mid &lt;= x / mid</code> instead of <code>mid * mid &lt;= x</code>; sums of weights need <code>long</code>.</li>\n<li><b>Wrong search range</b> on the answer: the low end of ship capacity is the heaviest box, not 1.</li>\n<li>Mixing <code>while lo &lt;= hi</code> and <code>while lo &lt; hi</code> styles in one function. Pick one.</li>\n</ul>\n<div class=\"tip\"><b>Interview line:</b> \"The check is monotonic: if capacity C works, any bigger C works too. So I binary search the smallest C that passes, in O(n log(sum)).\"</div>\n\n<h3>6. When you go blank</h3>\n<ol>\n<li>Write the yes/no question in words: \"Is a[i] &gt;= x?\" or \"Can I finish with value v?\"</li>\n<li>Write a tiny row of answers, like <code>F F F T T</code>. Are you looking for the first T or the last T?</li>\n<li>Pick the range: the smallest and largest possible answer. Make sure the true answer is inside.</li>\n<li>Paste the template, write <code>ok(mid)</code>, and test it by hand on a list of 2 elements.</li>\n</ol>\n",
+  "links": [
+   {
+    "name": "DSA Yatra · Binary Search",
+    "url": "https://dsayatra.theboringeducation.com/sheets?topic=binary-search"
+   },
+   {
+    "name": "CP-Algorithms · Binary search",
+    "url": "https://cp-algorithms.com/num_methods/binary_search.html"
+   },
+   {
+    "name": "LeetCode · Binary Search problems",
+    "url": "https://leetcode.com/tag/binary-search/"
+   }
+  ],
+  "problems": [
+   "binary-search",
+   "bs-insert-position",
+   "bs-first-last",
+   "bs-sqrt",
+   "bs-mountain-peak",
+   "bs-rotated-min",
+   "bs-rotated-search",
+   "koko-speed",
+   "bs-ship-capacity",
+   "bs-aggressive-cows"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "A sorted list has 1,000,000 items. About how many middle checks does binary search need in the worst case?",
+   "code": null,
+   "stdin": "",
+   "options": [
+    "1,000",
+    "20",
+    "500,000",
+    "1,000,000"
+   ],
+   "answer": 1,
+   "why": "Each check halves the list: 2^20 ≈ 1,000,000, so about 20 checks."
+  },
+  {
+   "q": "What does this print?",
+   "code": "a = [1, 2, 2, 2, 5]\nx = 2\nlo, hi = 0, len(a)\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if a[mid] < x:\n        lo = mid + 1\n    else:\n        hi = mid\nprint(lo)",
+   "stdin": "",
+   "options": [
+    "3",
+    "2",
+    "1",
+    "0"
+   ],
+   "answer": 2,
+   "why": "This is lower bound: the first index with a[i] >= 2, which is index 1."
+  },
+  {
+   "q": "In a 'find the LAST value that works' search you write `if ok(mid): lo = mid else: hi = mid - 1`. Why must mid be (lo + hi + 1) // 2?",
+   "code": null,
+   "stdin": "",
+   "options": [
+    "It is faster",
+    "To avoid overflow",
+    "With lo = 3, hi = 4, rounding down gives mid = 3 and lo never moves",
+    "It is not needed"
+   ],
+   "answer": 2,
+   "why": "Rounding down picks mid = lo; if ok(lo) is true, lo = mid changes nothing and the loop runs forever."
+  },
+  {
+   "q": "Ship packages: what is the correct LOW end of the capacity search range?",
+   "code": null,
+   "stdin": "",
+   "options": [
+    "0",
+    "1",
+    "The heaviest package",
+    "The average weight"
+   ],
+   "answer": 2,
+   "why": "A package is never split, so any capacity below the heaviest one can never work."
+  }
+ ],
+ "problems": [
+  {
+   "id": "bs-insert-position",
+   "title": "Where would it go? (lower bound)",
+   "level": 1,
+   "statement": "<p>The list is sorted in non-decreasing order and may contain duplicates. For each query x, print the first index i where <code>a[i] &gt;= x</code>. If every value is smaller than x, print n (x would go at the end). This is also the place where x should be inserted to keep the list sorted.</p>\n<p><b>Input:</b> <code>n q</code> (1 ≤ n, q ≤ 10<sup>5</sup>), then n sorted integers, then q integers, one per line (|values| ≤ 10<sup>9</sup>)<br><b>Output:</b> q lines, one index each (0-based)</p>",
+   "tests": [
+    {
+     "in": "5 3\n1 3 5 6 8\n5\n2\n9\n",
+     "out": "2\n1\n5"
+    },
+    {
+     "in": "4 2\n2 2 2 2\n2\n1\n",
+     "out": "0\n0"
+    },
+    {
+     "in": "1 3\n10\n5\n10\n11\n",
+     "out": "0\n0\n1"
+    },
+    {
+     "in": "7 4\n-5 -5 0 0 0 3 3\n0\n-6\n3\n4\n",
+     "out": "2\n0\n5\n7"
+    },
+    {
+     "in": "5 2\n-1000000000 -1 0 1 1000000000\n1000000000\n-1000000000\n",
+     "out": "4\n0"
+    },
+    {
+     "in": "6 3\n1 1 2 2 3 3\n2\n3\n0\n",
+     "out": "2\n4\n0"
+    }
+   ],
+   "hints": [
+    "The list is sorted, so you can throw away half of it after one look at the middle.",
+    "Keep a range [lo, hi) where the answer must be. Start with lo = 0, hi = n (n is a valid answer).",
+    "If a[mid] < x the answer is right of mid: lo = mid + 1. Otherwise mid could be the answer: hi = mid. Stop when lo == hi."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Search Insert Position",
+     "url": "https://leetcode.com/problems/search-insert-position/"
+    }
+   ],
+   "sol_py": "import sys\ndata = sys.stdin.buffer.read().split()\nn, q = int(data[0]), int(data[1])\na = list(map(int, data[2:2 + n]))\nout = []\nfor t in data[2 + n:2 + n + q]:\n    x = int(t)\n    lo, hi = 0, n\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if a[mid] < x:\n            lo = mid + 1\n        else:\n            hi = mid\n    out.append(lo)\nprint(\"\\n\".join(map(str, out)))",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    public static void main(String[] args) throws IOException {\n        int n = ni(), q = ni();\n        long[] a = new long[n];\n        for (int i = 0; i < n; i++) a[i] = nl();\n        StringBuilder sb = new StringBuilder();\n        for (int k = 0; k < q; k++) {\n            long x = nl();\n            int lo = 0, hi = n;\n            while (lo < hi) {\n                int mid = lo + (hi - lo) / 2;\n                if (a[mid] < x) lo = mid + 1;\n                else hi = mid;\n            }\n            sb.append(lo).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}"
+  },
+  {
+   "id": "bs-first-last",
+   "title": "First and last position",
+   "level": 2,
+   "statement": "<p>The list is sorted in non-decreasing order and may contain duplicates. Print the first and the last index where x appears. If x is not in the list, print <code>-1 -1</code>. Aim for O(log n).</p>\n<p><b>Input:</b> line 1: <code>n x</code> (1 ≤ n ≤ 10<sup>5</sup>). Line 2: n sorted integers (|values| ≤ 10<sup>9</sup>)<br><b>Output:</b> <code>first last</code> (0-based)</p>",
+   "tests": [
+    {
+     "in": "6 8\n5 7 7 8 8 10\n",
+     "out": "3 4"
+    },
+    {
+     "in": "6 6\n5 7 7 8 8 10\n",
+     "out": "-1 -1"
+    },
+    {
+     "in": "1 4\n4\n",
+     "out": "0 0"
+    },
+    {
+     "in": "5 3\n3 3 3 3 3\n",
+     "out": "0 4"
+    },
+    {
+     "in": "5 0\n1 2 3 4 5\n",
+     "out": "-1 -1"
+    },
+    {
+     "in": "4 9\n1 2 3 4\n",
+     "out": "-1 -1"
+    },
+    {
+     "in": "7 -2\n-5 -2 -2 -2 0 0 1\n",
+     "out": "1 3"
+    },
+    {
+     "in": "3 1000000000\n-1000000000 1000000000 1000000000\n",
+     "out": "1 2"
+    }
+   ],
+   "hints": [
+    "Two binary searches: one for the left edge, one for the right edge.",
+    "first = lower bound of x (first index with a[i] >= x). If it is n or a[first] != x, x is missing.",
+    "last = (first index with a[i] > x) − 1. The only change from lower bound is < becoming <=."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Find First and Last Position of Element in Sorted Array",
+     "url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/"
+    }
+   ],
+   "sol_py": "import sys\ndata = sys.stdin.buffer.read().split()\nn, x = int(data[0]), int(data[1])\na = list(map(int, data[2:2 + n]))\n\ndef first_at_least(v, strict):\n    # strict=False: first a[i] >= v ; strict=True: first a[i] > v\n    lo, hi = 0, n\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if a[mid] < v or (strict and a[mid] == v):\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo\n\nfirst = first_at_least(x, False)\nif first == n or a[first] != x:\n    print(-1, -1)\nelse:\n    print(first, first_at_least(x, True) - 1)",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    static long[] a;\n    static int n;\n    // first index with a[i] >= v (strict=false) or a[i] > v (strict=true)\n    static int bound(long v, boolean strict) {\n        int lo = 0, hi = n;\n        while (lo < hi) {\n            int mid = lo + (hi - lo) / 2;\n            if (a[mid] < v || (strict && a[mid] == v)) lo = mid + 1;\n            else hi = mid;\n        }\n        return lo;\n    }\n    public static void main(String[] args) throws IOException {\n        n = ni();\n        long x = nl();\n        a = new long[n];\n        for (int i = 0; i < n; i++) a[i] = nl();\n        int first = bound(x, false);\n        if (first == n || a[first] != x) System.out.println(\"-1 -1\");\n        else System.out.println(first + \" \" + (bound(x, true) - 1));\n    }\n}"
+  },
+  {
+   "id": "bs-sqrt",
+   "title": "Integer square root",
+   "level": 1,
+   "statement": "<p>Given x, print the largest integer r with <code>r × r ≤ x</code>. Do not use a built-in square root function; use binary search.</p>\n<p><b>Input:</b> one integer x (0 ≤ x ≤ 10<sup>18</sup>)<br><b>Output:</b> r</p>",
+   "tests": [
+    {
+     "in": "8\n",
+     "out": "2"
+    },
+    {
+     "in": "16\n",
+     "out": "4"
+    },
+    {
+     "in": "0\n",
+     "out": "0"
+    },
+    {
+     "in": "1\n",
+     "out": "1"
+    },
+    {
+     "in": "2\n",
+     "out": "1"
+    },
+    {
+     "in": "99\n",
+     "out": "9"
+    },
+    {
+     "in": "1000000000000000000\n",
+     "out": "1000000000"
+    },
+    {
+     "in": "999999999999999999\n",
+     "out": "999999999"
+    }
+   ],
+   "hints": [
+    "The answer is somewhere in [0, x]. If r works (r·r ≤ x), every smaller r also works.",
+    "Binary search for the LAST r where r·r ≤ x.",
+    "In Java, mid·mid can overflow a long when x is huge. Compare mid <= x / mid instead (for mid > 0)."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Sqrt(x)",
+     "url": "https://leetcode.com/problems/sqrtx/"
+    }
+   ],
+   "sol_py": "x = int(input())\nlo, hi = 0, x\nwhile lo < hi:\n    mid = (lo + hi + 1) // 2      # round up so lo = mid always moves\n    if mid * mid <= x:\n        lo = mid\n    else:\n        hi = mid - 1\nprint(lo)",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    public static void main(String[] args) throws IOException {\n        long x = nl();\n        long lo = 0, hi = Math.min(x, 2_000_000_000L);\n        while (lo < hi) {\n            long mid = lo + (hi - lo + 1) / 2;     // round up\n            if (mid <= x / mid) lo = mid;          // mid * mid <= x, without overflow\n            else hi = mid - 1;\n        }\n        System.out.println(lo);\n    }\n}"
+  },
+  {
+   "id": "bs-mountain-peak",
+   "title": "Peak of a mountain",
+   "level": 2,
+   "statement": "<p>A mountain list goes strictly up, reaches one top, then goes strictly down. The top is never the first or the last element. Print the index of the top in O(log n).</p>\n<p><b>Input:</b> n (3 ≤ n ≤ 10<sup>5</sup>), then n integers that form a mountain (|values| ≤ 10<sup>9</sup>)<br><b>Output:</b> the 0-based index of the top</p>",
+   "tests": [
+    {
+     "in": "4\n0 2 1 0\n",
+     "out": "1"
+    },
+    {
+     "in": "5\n1 3 5 4 2\n",
+     "out": "2"
+    },
+    {
+     "in": "3\n0 10 5\n",
+     "out": "1"
+    },
+    {
+     "in": "6\n1 2 3 4 5 0\n",
+     "out": "4"
+    },
+    {
+     "in": "6\n1 10 9 8 7 6\n",
+     "out": "1"
+    },
+    {
+     "in": "7\n-1000000000 -5 -1 0 1000000000 7 -3\n",
+     "out": "4"
+    },
+    {
+     "in": "8\n1 2 3 4 5 6 7 1\n",
+     "out": "6"
+    }
+   ],
+   "hints": [
+    "Look at a[mid] and a[mid + 1]. Which one tells you which side of the top you are on?",
+    "If a[mid] < a[mid + 1] you are on the way up, so the top is right of mid. Otherwise you are at the top or on the way down.",
+    "Use lo = 0, hi = n − 1. Going up: lo = mid + 1. Else: hi = mid. When lo == hi, that is the top."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Peak Index in a Mountain Array",
+     "url": "https://leetcode.com/problems/peak-index-in-a-mountain-array/"
+    }
+   ],
+   "sol_py": "import sys\ndata = sys.stdin.buffer.read().split()\nn = int(data[0])\na = list(map(int, data[1:1 + n]))\nlo, hi = 0, n - 1\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if a[mid] < a[mid + 1]:   # still climbing\n        lo = mid + 1\n    else:                     # top or going down\n        hi = mid\nprint(lo)",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    public static void main(String[] args) throws IOException {\n        int n = ni();\n        long[] a = new long[n];\n        for (int i = 0; i < n; i++) a[i] = nl();\n        int lo = 0, hi = n - 1;\n        while (lo < hi) {\n            int mid = lo + (hi - lo) / 2;\n            if (a[mid] < a[mid + 1]) lo = mid + 1;   // still climbing\n            else hi = mid;                           // top or going down\n        }\n        System.out.println(lo);\n    }\n}"
+  },
+  {
+   "id": "bs-rotated-min",
+   "title": "Minimum in a rotated sorted list",
+   "level": 2,
+   "statement": "<p>A sorted list of distinct numbers was rotated: some prefix was cut off and moved to the end. For example <code>1 2 3 4 5</code> can become <code>3 4 5 1 2</code>. It may also not be rotated at all. Print the smallest value in O(log n).</p>\n<p><b>Input:</b> n (1 ≤ n ≤ 10<sup>5</sup>), then n distinct integers (|values| ≤ 10<sup>9</sup>)<br><b>Output:</b> the minimum value</p>",
+   "tests": [
+    {
+     "in": "5\n3 4 5 1 2\n",
+     "out": "1"
+    },
+    {
+     "in": "7\n4 5 6 7 0 1 2\n",
+     "out": "0"
+    },
+    {
+     "in": "1\n42\n",
+     "out": "42"
+    },
+    {
+     "in": "4\n1 2 3 4\n",
+     "out": "1"
+    },
+    {
+     "in": "2\n2 1\n",
+     "out": "1"
+    },
+    {
+     "in": "5\n1000000000 -1000000000 -900 -800 -700\n",
+     "out": "-1000000000"
+    },
+    {
+     "in": "6\n6 7 8 9 10 5\n",
+     "out": "5"
+    }
+   ],
+   "hints": [
+    "Compare the middle with the LAST element of the current range.",
+    "If a[mid] > a[hi], the drop (and the minimum) is right of mid. Otherwise the minimum is at mid or to its left.",
+    "lo = mid + 1 in the first case, hi = mid in the second. When lo == hi you are on the minimum."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Find Minimum in Rotated Sorted Array",
+     "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/"
+    }
+   ],
+   "sol_py": "import sys\ndata = sys.stdin.buffer.read().split()\nn = int(data[0])\na = list(map(int, data[1:1 + n]))\nlo, hi = 0, n - 1\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if a[mid] > a[hi]:     # the drop is to the right of mid\n        lo = mid + 1\n    else:                  # mid..hi is sorted, min is at mid or left\n        hi = mid\nprint(a[lo])",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    public static void main(String[] args) throws IOException {\n        int n = ni();\n        long[] a = new long[n];\n        for (int i = 0; i < n; i++) a[i] = nl();\n        int lo = 0, hi = n - 1;\n        while (lo < hi) {\n            int mid = lo + (hi - lo) / 2;\n            if (a[mid] > a[hi]) lo = mid + 1;   // drop is right of mid\n            else hi = mid;\n        }\n        System.out.println(a[lo]);\n    }\n}"
+  },
+  {
+   "id": "bs-rotated-search",
+   "title": "Search in a rotated sorted list",
+   "level": 2,
+   "statement": "<p>A sorted list of distinct numbers was rotated at some unknown point (maybe not at all). Find the index of <code>target</code>, or print -1. Aim for O(log n).</p>\n<p><b>Input:</b> line 1: <code>n target</code> (1 ≤ n ≤ 10<sup>5</sup>). Line 2: n distinct integers (|values| ≤ 10<sup>9</sup>)<br><b>Output:</b> the 0-based index, or -1</p>",
+   "tests": [
+    {
+     "in": "7 0\n4 5 6 7 0 1 2\n",
+     "out": "4"
+    },
+    {
+     "in": "7 3\n4 5 6 7 0 1 2\n",
+     "out": "-1"
+    },
+    {
+     "in": "1 5\n5\n",
+     "out": "0"
+    },
+    {
+     "in": "1 0\n5\n",
+     "out": "-1"
+    },
+    {
+     "in": "5 5\n1 2 3 4 5\n",
+     "out": "4"
+    },
+    {
+     "in": "2 1\n3 1\n",
+     "out": "1"
+    },
+    {
+     "in": "6 -1000000000\n9 1000000000 -1000000000 -5 0 3\n",
+     "out": "2"
+    },
+    {
+     "in": "6 9\n9 1000000000 -1000000000 -5 0 3\n",
+     "out": "0"
+    }
+   ],
+   "hints": [
+    "Cut at mid: at least one of the two halves is normally sorted.",
+    "If a[lo] <= a[mid], the left half is sorted. Is target between a[lo] and a[mid]? Then go left, else go right.",
+    "Otherwise the right half is sorted: if a[mid] < target <= a[hi] go right, else go left."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Search in Rotated Sorted Array",
+     "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/"
+    }
+   ],
+   "sol_py": "import sys\ndata = sys.stdin.buffer.read().split()\nn, t = int(data[0]), int(data[1])\na = list(map(int, data[2:2 + n]))\nlo, hi = 0, n - 1\nans = -1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    if a[mid] == t:\n        ans = mid\n        break\n    if a[lo] <= a[mid]:               # left half is sorted\n        if a[lo] <= t < a[mid]:\n            hi = mid - 1\n        else:\n            lo = mid + 1\n    else:                             # right half is sorted\n        if a[mid] < t <= a[hi]:\n            lo = mid + 1\n        else:\n            hi = mid - 1\nprint(ans)",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    public static void main(String[] args) throws IOException {\n        int n = ni();\n        long t = nl();\n        long[] a = new long[n];\n        for (int i = 0; i < n; i++) a[i] = nl();\n        int lo = 0, hi = n - 1, ans = -1;\n        while (lo <= hi) {\n            int mid = lo + (hi - lo) / 2;\n            if (a[mid] == t) { ans = mid; break; }\n            if (a[lo] <= a[mid]) {                    // left half sorted\n                if (a[lo] <= t && t < a[mid]) hi = mid - 1;\n                else lo = mid + 1;\n            } else {                                  // right half sorted\n                if (a[mid] < t && t <= a[hi]) lo = mid + 1;\n                else hi = mid - 1;\n            }\n        }\n        System.out.println(ans);\n    }\n}"
+  },
+  {
+   "id": "bs-ship-capacity",
+   "title": "Ship packages within D days",
+   "level": 3,
+   "statement": "<p>Packages must be shipped in the given order. Each day the ship loads the next packages in line, as long as their total weight is at most its capacity C (a package is never split). Find the smallest C that ships everything within D days.</p>\n<p><b>Input:</b> line 1: <code>n D</code> (1 ≤ D ≤ n ≤ 10<sup>5</sup>). Line 2: n weights (1 ≤ w ≤ 10<sup>9</sup>)<br><b>Output:</b> the minimum capacity</p>",
+   "tests": [
+    {
+     "in": "10 5\n1 2 3 4 5 6 7 8 9 10\n",
+     "out": "15"
+    },
+    {
+     "in": "6 3\n3 2 2 4 1 4\n",
+     "out": "6"
+    },
+    {
+     "in": "1 1\n7\n",
+     "out": "7"
+    },
+    {
+     "in": "4 4\n5 1 9 2\n",
+     "out": "9"
+    },
+    {
+     "in": "4 1\n5 1 9 2\n",
+     "out": "17"
+    },
+    {
+     "in": "5 2\n1000000000 1000000000 1000000000 1000000000 1000000000\n",
+     "out": "3000000000"
+    },
+    {
+     "in": "5 3\n1 2 3 1 1\n",
+     "out": "3"
+    }
+   ],
+   "hints": [
+    "If capacity C works, any bigger capacity also works. That 'yes after some point' shape means binary search on C.",
+    "check(C): walk the packages, start a new day when adding the next one would go over C. It works if days used ≤ D.",
+    "Search C in [max weight, sum of weights]. The low end must be the max weight, or the heaviest box never fits. Use long in Java."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Capacity To Ship Packages Within D Days",
+     "url": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/"
+    }
+   ],
+   "sol_py": "import sys\ndata = list(map(int, sys.stdin.buffer.read().split()))\nn, d = data[0], data[1]\nw = data[2:2 + n]\n\ndef days_needed(cap):\n    days, load = 1, 0\n    for x in w:\n        if load + x > cap:\n            days += 1\n            load = 0\n        load += x\n    return days\n\nlo, hi = max(w), sum(w)\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if days_needed(mid) <= d:\n        hi = mid\n    else:\n        lo = mid + 1\nprint(lo)",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    static long[] w;\n    static int daysNeeded(long cap) {\n        int days = 1;\n        long load = 0;\n        for (long x : w) {\n            if (load + x > cap) { days++; load = 0; }\n            load += x;\n        }\n        return days;\n    }\n    public static void main(String[] args) throws IOException {\n        int n = ni(), d = ni();\n        w = new long[n];\n        long lo = 0, hi = 0;\n        for (int i = 0; i < n; i++) { w[i] = nl(); lo = Math.max(lo, w[i]); hi += w[i]; }\n        while (lo < hi) {\n            long mid = lo + (hi - lo) / 2;\n            if (daysNeeded(mid) <= d) hi = mid;\n            else lo = mid + 1;\n        }\n        System.out.println(lo);\n    }\n}"
+  },
+  {
+   "id": "bs-aggressive-cows",
+   "title": "Spread the cows (max of the min distance)",
+   "level": 3,
+   "statement": "<p>A barn has n stalls at the given positions on a line. Put c cows into c different stalls so that the smallest distance between any two cows is as large as possible. Print that largest possible smallest distance.</p>\n<p><b>Input:</b> line 1: <code>n c</code> (2 ≤ c ≤ n ≤ 10<sup>5</sup>). Line 2: n distinct positions, in any order (0 ≤ p ≤ 10<sup>9</sup>)<br><b>Output:</b> the answer</p>",
+   "tests": [
+    {
+     "in": "5 3\n1 2 8 4 9\n",
+     "out": "3"
+    },
+    {
+     "in": "4 2\n10 1 7 3\n",
+     "out": "9"
+    },
+    {
+     "in": "2 2\n0 1000000000\n",
+     "out": "1000000000"
+    },
+    {
+     "in": "5 5\n1 2 3 4 5\n",
+     "out": "1"
+    },
+    {
+     "in": "6 3\n0 3 4 7 10 9\n",
+     "out": "4"
+    },
+    {
+     "in": "6 4\n1 2 4 8 16 32\n",
+     "out": "7"
+    },
+    {
+     "in": "3 2\n5 6 100\n",
+     "out": "95"
+    }
+   ],
+   "hints": [
+    "Turn it around: for a distance D, can you place all c cows at least D apart? If D works, every smaller D works too.",
+    "check(D): sort the stalls, put the first cow in the first stall, then greedily put the next cow in the first stall that is at least D after the last cow.",
+    "Binary search for the LARGEST D that works, in [1, last − first]. Round mid up (lo + hi + 1) / 2 so the loop ends."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Magnetic Force Between Two Balls",
+     "url": "https://leetcode.com/problems/magnetic-force-between-two-balls/"
+    }
+   ],
+   "sol_py": "import sys\ndata = list(map(int, sys.stdin.buffer.read().split()))\nn, c = data[0], data[1]\npos = sorted(data[2:2 + n])\n\ndef can_place(dist):\n    count, last = 1, pos[0]\n    for p in pos[1:]:\n        if p - last >= dist:\n            count += 1\n            last = p\n    return count >= c\n\nlo, hi = 1, pos[-1] - pos[0]\nwhile lo < hi:\n    mid = (lo + hi + 1) // 2       # round up: we search the last 'yes'\n    if can_place(mid):\n        lo = mid\n    else:\n        hi = mid - 1\nprint(lo)",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    static long[] pos;\n    static int c;\n    static boolean canPlace(long dist) {\n        int count = 1;\n        long last = pos[0];\n        for (int i = 1; i < pos.length; i++) {\n            if (pos[i] - last >= dist) { count++; last = pos[i]; }\n        }\n        return count >= c;\n    }\n    public static void main(String[] args) throws IOException {\n        int n = ni();\n        c = ni();\n        pos = new long[n];\n        for (int i = 0; i < n; i++) pos[i] = nl();\n        Arrays.sort(pos);\n        long lo = 1, hi = pos[n - 1] - pos[0];\n        while (lo < hi) {\n            long mid = lo + (hi - lo + 1) / 2;   // round up\n            if (canPlace(mid)) lo = mid;\n            else hi = mid - 1;\n        }\n        System.out.println(lo);\n    }\n}"
+  }
+ ]
+}

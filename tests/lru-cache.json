@@ -1,0 +1,1 @@
+[{"in":"2 9\nput 1 1\nput 2 2\nget 1\nput 3 3\nget 2\nput 4 4\nget 1\nget 3\nget 4\n","out":"1\n-1\n-1\n3\n4"},{"in":"1 4\nput 5 50\nget 5\nput 6 60\nget 5\n","out":"50\n-1"},{"in":"2 6\nput 1 10\nput 1 11\nput 2 20\nget 1\nput 3 30\nget 2\n","out":"11\n-1"}]

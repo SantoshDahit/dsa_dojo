@@ -1,0 +1,145 @@
+[
+ {
+  "q": "What does this print?",
+  "code": "a = [4, 2, 5, 1]\nb = sorted(a)\nprint(b)",
+  "stdin": "",
+  "options": [
+   "[5, 4, 2, 1]",
+   "[1, 2, 4, 5]",
+   "[4, 2, 5, 1]",
+   "None"
+  ],
+  "answer": 1,
+  "why": "sorted() returns a new sorted list and leaves a alone."
+ },
+ {
+  "q": "What does this print?",
+  "code": "a = [3, 1, 2]\nprint(a.sort())",
+  "stdin": "",
+  "options": [
+   "None",
+   "[1, 2, 3]",
+   "[3, 2, 1]",
+   "Error"
+  ],
+  "answer": 0,
+  "why": "list.sort() sorts in place and returns None; a classic bug is `a = a.sort()`."
+ },
+ {
+  "q": "Which of these sorts is NOT stable (may swap equal items' order)?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Merge sort",
+   "Insertion sort",
+   "Python's sorted() (Timsort)",
+   "Selection sort (standard swap version)"
+  ],
+  "answer": 3,
+  "why": "Selection sort's long-distance swap can jump an item past an equal one."
+ },
+ {
+  "q": "Insertion sort on an already sorted list of n items takes…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(n^2)",
+   "O(n log n)",
+   "O(n)",
+   "O(1)"
+  ],
+  "answer": 2,
+  "why": "Each new item is compared once with its left neighbour and stays; no shifting."
+ },
+ {
+  "q": "Sort 0s, 1s and 2s in one pass (Dutch flag) with low, mid, high. When a[mid] == 2 you swap with a[high] and…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "mid += 1 and high -= 1",
+   "only high -= 1 (mid stays to check the swapped-in value)",
+   "only mid += 1",
+   "low += 1"
+  ],
+  "answer": 1,
+  "why": "The value that came from high has not been looked at yet, so mid must not move."
+ },
+ {
+  "q": "What does this print?",
+  "code": "w = ['bb', 'a', 'ccc']\nprint(sorted(w, key=len, reverse=True))",
+  "stdin": "",
+  "options": [
+   "['ccc', 'bb', 'a']",
+   "['a', 'bb', 'ccc']",
+   "['bb', 'a', 'ccc']",
+   "['a', 'ccc', 'bb']"
+  ],
+  "answer": 0,
+  "why": "key=len with reverse=True sorts by length, longest first."
+ },
+ {
+  "q": "What does this print?",
+  "code": "p = [(2, 'c'), (1, 'b'), (1, 'a')]\nprint(sorted(p, key=lambda t: t[0]))",
+  "stdin": "",
+  "options": [
+   "[(1, 'b'), (2, 'c'), (1, 'a')]",
+   "[(1, 'a'), (1, 'b'), (2, 'c')]",
+   "[(2, 'c'), (1, 'b'), (1, 'a')]",
+   "[(1, 'b'), (1, 'a'), (2, 'c')]"
+  ],
+  "answer": 3,
+  "why": "Python's sort is stable: equal keys keep their original order ('b' came before 'a')."
+ },
+ {
+  "q": "Quick sort's worst case O(n^2) happens when…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "the list has distinct values",
+   "n is a power of two",
+   "the pivot is always the smallest or largest (e.g. first element on sorted input)",
+   "you use recursion"
+  ],
+  "answer": 2,
+  "why": "Unbalanced splits give n levels of O(n) work; random pivots avoid this in practice."
+ },
+ {
+  "q": "Merge sort uses how much extra space for a list?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(1)",
+   "O(n)",
+   "O(log n)",
+   "O(n^2)"
+  ],
+  "answer": 1,
+  "why": "Merging needs a temporary buffer the size of the parts being merged."
+ },
+ {
+  "q": "Count inversions with merge sort. When you take an item from the RIGHT half while merging, you add…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "the number of items still left in the left half",
+   "1",
+   "the index of the item",
+   "the size of the right half"
+  ],
+  "answer": 0,
+  "why": "All remaining left items are bigger than this right item, so each forms an inversion with it."
+ },
+ {
+  "q": "What does this print?",
+  "code": "from collections import Counter\na = [2, 3, 1, 2, 1]\nc = Counter(a)\nprint(sorted(a, key=lambda x: (-c[x], x)))",
+  "stdin": "",
+  "options": [
+   "[2, 2, 1, 1, 3]",
+   "[1, 1, 3, 2, 2]",
+   "[3, 1, 1, 2, 2]",
+   "[1, 1, 2, 2, 3]"
+  ],
+  "answer": 3,
+  "why": "Sort by frequency descending (-count), ties by value ascending: 1 and 2 appear twice, 1 is smaller."
+ }
+]

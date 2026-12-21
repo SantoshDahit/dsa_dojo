@@ -1,0 +1,1 @@
+[{"in":"4\n","out":"EVEN"},{"in":"7\n","out":"ODD"},{"in":"0\n","out":"EVEN"},{"in":"-3\n","out":"ODD"},{"in":"-10\n","out":"EVEN"},{"in":"999999999999999999\n","out":"ODD"}]

@@ -1,0 +1,1 @@
+[{"in":"ab\neidbaooo\n","out":"YES"},{"in":"ab\neidboaoo\n","out":"NO"},{"in":"a\na\n","out":"YES"},{"in":"abc\nab\n","out":"NO"},{"in":"aab\nbaba\n","out":"YES"},{"in":"xyz\nzyx\n","out":"YES"},{"in":"aa\nabab\n","out":"NO"}]

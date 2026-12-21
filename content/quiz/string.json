@@ -1,0 +1,145 @@
+[
+ {
+  "q": "What does this print?",
+  "code": "s = 'level'\nprint(s == s[::-1])",
+  "stdin": "",
+  "options": [
+   "False",
+   "True",
+   "olleh",
+   "Error"
+  ],
+  "answer": 1,
+  "why": "s[::-1] reverses the string; 'level' reads the same both ways."
+ },
+ {
+  "q": "In Java, `String a = new String(\"hi\"); String b = \"hi\";` What does `a == b` give?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "false",
+   "true",
+   "Compile error",
+   "It depends on the JVM"
+  ],
+  "answer": 0,
+  "why": "== compares references in Java; new String makes a different object. Use a.equals(b) to compare text."
+ },
+ {
+  "q": "Python strings are immutable. What is the cost of building a string with `s += ch` inside a loop of n steps, in the worst case?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(n)",
+   "O(log n)",
+   "O(1)",
+   "O(n^2)"
+  ],
+  "answer": 3,
+  "why": "Each += may copy the whole string so far; collect pieces in a list and ''.join them for O(n)."
+ },
+ {
+  "q": "What does this print?",
+  "code": "words = ['flower', 'flow', 'flight']\na, b = min(words), max(words)\ni = 0\nwhile i < len(a) and a[i] == b[i]:\n    i += 1\nprint(a[:i])",
+  "stdin": "",
+  "options": [
+   "flow",
+   "f",
+   "fl",
+   "\"\""
+  ],
+  "answer": 2,
+  "why": "Taking the shortest and longest words in sorted order and comparing them gives the common prefix of all."
+ },
+ {
+  "q": "Roman to integer: when do you SUBTRACT a symbol's value?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "When it is the last symbol",
+   "When it is smaller than the symbol right after it",
+   "When it repeats",
+   "When it is I, X or C anywhere"
+  ],
+  "answer": 1,
+  "why": "IV, IX, XL... a smaller value before a bigger one is subtracted; otherwise add."
+ },
+ {
+  "q": "What does this print?",
+  "code": "v = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\ns = 'MCMXCIV'\nt = 0\nfor i, c in enumerate(s):\n    if i + 1 < len(s) and v[c] < v[s[i + 1]]:\n        t -= v[c]\n    else:\n        t += v[c]\nprint(t)",
+  "stdin": "",
+  "options": [
+   "1994",
+   "2006",
+   "1996",
+   "1904"
+  ],
+  "answer": 0,
+  "why": "M=1000, CM=900, XC=90, IV=4; the subtract rule handles each pair."
+ },
+ {
+  "q": "Two strings are anagrams. What is the fastest common check for lowercase letters only?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Sort both: O(n log n)",
+   "Compare character by character",
+   "Try all permutations",
+   "Count letters in an array of 26: O(n)"
+  ],
+  "answer": 3,
+  "why": "A fixed 26-slot count array is O(n) time and O(1) space."
+ },
+ {
+  "q": "What does this print?",
+  "code": "s = 'aaabbc'\nout = []\ni = 0\nwhile i < len(s):\n    j = i\n    while j < len(s) and s[j] == s[i]:\n        j += 1\n    out.append(s[i] + str(j - i))\n    i = j\nprint(''.join(out))",
+  "stdin": "",
+  "options": [
+   "abc",
+   "a3b2c",
+   "a3b2c1",
+   "a2b2c1"
+  ],
+  "answer": 2,
+  "why": "Each run is written as the letter and its length; the last run is flushed after the loop."
+ },
+ {
+  "q": "Reverse the words in `'  the sky  is blue '`. What does `' '.join(s.split()[::-1])` return?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "' blue is  sky the  '",
+   "'blue is sky the'",
+   "'eulb si yks eht'",
+   "'the sky is blue'"
+  ],
+  "answer": 1,
+  "why": "split() with no argument drops extra spaces, so the joined result has single spaces."
+ },
+ {
+  "q": "What does this print?",
+  "code": "s = '(1+(2*3)+((8)/4))+1'\nd = best = 0\nfor c in s:\n    if c == '(':\n        d += 1\n        best = max(best, d)\n    elif c == ')':\n        d -= 1\nprint(best)",
+  "stdin": "",
+  "options": [
+   "3",
+   "2",
+   "1",
+   "0"
+  ],
+  "answer": 0,
+  "why": "depth goes up on '(' and down on ')'; the maximum reached is 3."
+ },
+ {
+  "q": "Pattern search: why is KMP / Z-function better than checking every start with slicing?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "It uses less memory than the text",
+   "It avoids comparing characters",
+   "It works only on sorted text",
+   "It finds all matches in O(n + m) instead of O(n * m)"
+  ],
+  "answer": 3,
+  "why": "The prefix-function reuses past matches so no character of the text is compared from scratch again."
+ }
+]

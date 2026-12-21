@@ -1,0 +1,93 @@
+[
+ {
+  "q": "Python: you replaced `input = sys.stdin.readline`. What extra thing does each line now contain?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Nothing",
+   "The trailing newline `\\n`",
+   "A leading space",
+   "The line number"
+  ],
+  "answer": 1,
+  "why": "readline keeps the '\\n'. int() ignores it, but for strings call `.strip()` / `.rstrip()`."
+ },
+ {
+  "q": "Java: you write output with PrintWriter but forget `out.flush()`. What happens?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Output is printed normally",
+   "Some or all output may never be printed",
+   "Compile error",
+   "Output is printed twice"
+  ],
+  "answer": 1,
+  "why": "PrintWriter buffers the text; without flush (or close) the buffer may never reach stdout."
+ },
+ {
+  "q": "The input is `3` then `1 2 3` on the next line. What does this print?",
+  "code": "import sys\ninput = sys.stdin.readline\nn = int(input())\nnums = list(map(int, input().split()))\nprint(sum(nums[:n]))",
+  "stdin": "3\n1 2 3\n",
+  "options": [
+   "6",
+   "3",
+   "123",
+   "Error"
+  ],
+  "answer": 0,
+  "why": "readline reads one line at a time; int() ignores the trailing newline, so n = 3 and the sum is 6."
+ },
+ {
+  "q": "Python: why put contest code inside `def main():` and call `main()`?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "It is required by the judge",
+   "Local variables are faster than global ones",
+   "It avoids recursion",
+   "It uses less memory"
+  ],
+  "answer": 1,
+  "why": "Python looks up local variables faster than globals, which helps in tight loops."
+ },
+ {
+  "q": "Python: a recursive DFS on a path of 10⁵ nodes crashes. Why?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Python ints overflow",
+   "The default recursion limit is about 1000",
+   "Lists are too slow",
+   "The judge forbids recursion"
+  ],
+  "answer": 1,
+  "why": "Raise it with sys.setrecursionlimit, or (better) write the DFS with your own stack."
+ },
+ {
+  "q": "Java: sum of 10⁵ numbers each up to 10⁹. What type should the sum be?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "int",
+   "long",
+   "short",
+   "float"
+  ],
+  "answer": 1,
+  "why": "The total can reach 10¹⁴, far over the int limit (~2.1×10⁹)."
+ },
+ {
+  "q": "Which is a good beginner path from the lesson?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Codeforces Div. 1 first",
+   "AtCoder ABC A–C → CSES Introductory + Sorting → Codeforces Div. 3",
+   "Only LeetCode Hard",
+   "CSES Advanced first"
+  ],
+  "answer": 1,
+  "why": "Start with clean easy problems, build classics, then timed rounds."
+ }
+]

@@ -1,0 +1,145 @@
+[
+ {
+  "q": "Which approach fits: 'a list of 10⁵ words, then 10⁵ queries: how many words start with X?'",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Sort and scan all words per query",
+   "Trie with a counter on every node",
+   "Hash set of whole words",
+   "Two pointers"
+  ],
+  "answer": 1,
+  "why": "Store how many words pass through each node; one query walks len(X) nodes and reads the counter."
+ },
+ {
+  "q": "What does this print?",
+  "code": "root = {}\ndef insert(w):\n    node = root\n    for ch in w:\n        node = node.setdefault(ch, {'#': 0})\n        node['#'] += 1\nfor w in ['apple', 'app', 'apt', 'bat']:\n    insert(w)\nnode = root\nfor ch in 'ap':\n    node = node[ch]\nprint(node['#'])",
+  "stdin": "",
+  "options": [
+   "2",
+   "4",
+   "1",
+   "3"
+  ],
+  "answer": 3,
+  "why": "'apple', 'app' and 'apt' all pass through the node for 'ap', and each insert added 1 to its counter."
+ },
+ {
+  "q": "search(word) and startsWith(prefix) walk the same path. What extra check does search make at the end?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "The last node must be marked as the end of a word",
+   "The last node must have no children",
+   "The word length must be even",
+   "No extra check"
+  ],
+  "answer": 0,
+  "why": "'app' is a path inside 'apple', but it is a word only if some insert ended there; that is what the end flag records."
+ },
+ {
+  "q": "Memory used by a trie holding N words of average length L (worst case, no shared prefixes)?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(N) nodes",
+   "O(L) nodes",
+   "O(N · L) nodes",
+   "O(26^L) nodes"
+  ],
+  "answer": 2,
+  "why": "Each character can create one node, so at most N·L nodes; shared prefixes only make it smaller."
+ },
+ {
+  "q": "What does this print?",
+  "code": "root = {}\nfor w in ['to', 'tea', 'ten']:\n    node = root\n    for ch in w:\n        node = node.setdefault(ch, {})\n    node['$'] = True\ndef search(w):\n    node = root\n    for ch in w:\n        if ch not in node:\n            return False\n        node = node[ch]\n    return '$' in node\nprint(search('te'), search('ten'), search('tent'))",
+  "stdin": "",
+  "options": [
+   "True True False",
+   "False True True",
+   "False True False",
+   "True True True"
+  ],
+  "answer": 2,
+  "why": "'te' is only a prefix (no end mark), 'ten' was inserted, and 'tent' runs off the trie at the last 't'."
+ },
+ {
+  "q": "Longest common prefix with a trie: walk down from the root and stop at the first node that…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "has more than one child or ends a word",
+   "has exactly one child",
+   "is a leaf only",
+   "has the letter 'z'"
+  ],
+  "answer": 0,
+  "why": "While there is one child and no word ends, every word shares this letter. A branch or a word end means the common part is over."
+ },
+ {
+  "q": "Wildcard search for 'b.d'. When the walk reaches the '.', what does it do?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Skip the character",
+   "Return False",
+   "Take only the first child",
+   "Try every child of the current node recursively"
+  ],
+  "answer": 3,
+  "why": "'.' matches any letter, so each child is a possible branch; return True if any branch matches the rest."
+ },
+ {
+  "q": "Maximum XOR with a bit trie: n numbers, each fits in 31 bits. Total time?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(n²)",
+   "O(31 · n), i.e. linear in n",
+   "O(n log n) because of sorting",
+   "O(31ⁿ)"
+  ],
+  "answer": 1,
+  "why": "Each insert and each query walks exactly 31 levels, one per bit."
+ },
+ {
+  "q": "Java: `children = new TrieNode[26]` and the index is `ch - 'a'`. What happens if a word contains 'C'?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "The index is negative and Java throws ArrayIndexOutOfBoundsException",
+   "It is stored under 'c'",
+   "Java ignores it",
+   "It compiles to an error"
+  ],
+  "answer": 0,
+  "why": "'C' - 'a' = -30. Lower-case the input first, or use a HashMap<Character, TrieNode> for general characters."
+ },
+ {
+  "q": "Words: zebra, dog, duck, dove. Using pass counts, what is the shortest unique prefix of 'dog'?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "d",
+   "do",
+   "dog",
+   "du"
+  ],
+  "answer": 2,
+  "why": "'d' is shared by 3 words, 'do' by 2 (dog, dove); at 'dog' the count is 1, so that is the first unique prefix."
+ },
+ {
+  "q": "What does this print?",
+  "code": "s = 'aba'\nroot = {}\nnodes = 0\nfor i in range(len(s)):\n    node = root\n    for ch in s[i:]:\n        if ch not in node:\n            node[ch] = {}\n            nodes += 1\n        node = node[ch]\nprint(nodes)",
+  "stdin": "",
+  "options": [
+   "6",
+   "4",
+   "3",
+   "5"
+  ],
+  "answer": 3,
+  "why": "Inserting every suffix creates one new node per distinct substring: a, ab, aba, b, ba = 5."
+ }
+]

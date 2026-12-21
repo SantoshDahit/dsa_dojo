@@ -1,0 +1,145 @@
+[
+ {
+  "q": "Which approach fits: \"Check if a string of brackets ()[]{} is balanced\"?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "A queue of opening brackets",
+   "Count opening and closing brackets only",
+   "Sort the string",
+   "A stack of opening brackets"
+  ],
+  "answer": 3,
+  "why": "Each closing bracket must match the most recent unmatched opening bracket, which is the top of a stack."
+ },
+ {
+  "q": "What does this print?",
+  "code": "s = '([)]'\npair = {')': '(', ']': '['}\nst = []\nok = True\nfor c in s:\n    if c in '([':\n        st.append(c)\n    elif not st or st.pop() != pair[c]:\n        ok = False\n        break\nprint(ok and not st)",
+  "stdin": "",
+  "options": [
+   "True",
+   "False",
+   "Error",
+   "None"
+  ],
+  "answer": 1,
+  "why": "At ')' the top of the stack is '[', which does not match, so the result is False."
+ },
+ {
+  "q": "Bracket checker: the loop ends with no mismatch. What final check is still needed?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "That the string length is even",
+   "That the stack is empty",
+   "That the stack has exactly one item",
+   "Nothing else"
+  ],
+  "answer": 1,
+  "why": "Input like '((' never mismatches but leaves openers on the stack, so it is not balanced."
+ },
+ {
+  "q": "What does this print?",
+  "code": "st = []\nfor t in '2 3 4 * +'.split():\n    if t in '+*':\n        b, a = st.pop(), st.pop()\n        st.append(a + b if t == '+' else a * b)\n    else:\n        st.append(int(t))\nprint(st[0])",
+  "stdin": "",
+  "options": [
+   "9",
+   "14",
+   "11",
+   "20"
+  ],
+  "answer": 1,
+  "why": "Postfix '2 3 4 * +': push 2, 3, 4; '*' gives 12; '+' gives 2 + 12 = 14."
+ },
+ {
+  "q": "Min stack: push, pop and getMin must all be O(1). What is the usual trick?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Store (value, min so far) pairs on the stack",
+   "Sort the stack after each push",
+   "Scan the whole stack in getMin",
+   "Use a heap instead of a stack"
+  ],
+  "answer": 0,
+  "why": "Each entry remembers the minimum at that height, so after a pop the previous minimum is right there."
+ },
+ {
+  "q": "In Python, what happens when you call `[].pop()`?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Returns None",
+   "Returns 0",
+   "Raises IndexError",
+   "Returns an empty list"
+  ],
+  "answer": 2,
+  "why": "Popping an empty list raises IndexError, so check `if st:` first. Java's Stack.pop() throws EmptyStackException."
+ },
+ {
+  "q": "What does this print?",
+  "code": "path = '/a/./b/../c/'\nst = []\nfor p in path.split('/'):\n    if p == '..':\n        if st:\n            st.pop()\n    elif p and p != '.':\n        st.append(p)\nprint('/' + '/'.join(st))",
+  "stdin": "",
+  "options": [
+   "/a/b",
+   "/a/b/c",
+   "/c",
+   "/a/c"
+  ],
+  "answer": 3,
+  "why": "Parts: a, ., b, .., c. '.' is skipped and '..' pops 'b', so the stack is [a, c]."
+ },
+ {
+  "q": "Asteroid collision: the stack top is 5 (moving right) and the new asteroid is -5 (moving left). What happens?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Both explode: pop 5 and do not push -5",
+   "Push -5",
+   "Pop 5 and push -5",
+   "Nothing; they move apart"
+  ],
+  "answer": 0,
+  "why": "Equal sizes moving toward each other destroy each other."
+ },
+ {
+  "q": "Decode a string like `3[a2[c]]`. What do you push on the stack when you see '['?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Only the current letter",
+   "The string built so far and the repeat count",
+   "The closing bracket",
+   "Nothing; recursion is required"
+  ],
+  "answer": 1,
+  "why": "At '[' you save what you built so far and the number; at ']' you pop them and set current = saved + count * current."
+ },
+ {
+  "q": "Java: in a bracket checker, `st` is a `Stack<Character>` and `c` is a `char`. Is `st.peek() == c` a safe value comparison?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "No, it never compiles",
+   "No, it compares memory addresses of two objects",
+   "Yes, the Character is unboxed to char, so values are compared",
+   "No, it always throws NullPointerException"
+  ],
+  "answer": 2,
+  "why": "Character == char unboxes and compares values. Comparing two Character objects with == would be the risky case (use .equals)."
+ },
+ {
+  "q": "Infix to postfix: the stack top is '*' and the next token is '+'. What do you do?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Push '+' on top of '*'",
+   "Output '+' right away",
+   "Throw an error",
+   "Pop '*' to the output, then push '+'"
+  ],
+  "answer": 3,
+  "why": "'*' has higher precedence than '+', so it must be output before '+' goes on the stack."
+ }
+]

@@ -1,0 +1,474 @@
+{
+ "module": {
+  "id": "two-pointers",
+  "title": "Two Pointers",
+  "summary": "Two indexes that only move forward — from both ends or side by side — replace the nested loop.",
+  "lesson": "\n<h3>1. What the pattern is</h3>\n<p>Picture two people searching a row of seats, one starting at each end, walking toward each other. Or picture a reader (fast) copying good lines into a notebook kept by a writer (slow). Two pointers means <b>two indexes that each only move in one direction</b>. Because no pointer ever goes back, the whole walk is O(n) instead of the O(n²) of checking every pair.</p>\n<p>The trick that makes it correct: <b>every move throws away something that can never be the answer.</b> In a sorted list, if <code>a[l] + a[r]</code> is too small, <code>a[l]</code> is too small even with the biggest partner, so <code>l</code> can leave forever.</p>\n\n<h3>2. How to recognise it</h3>\n<ul>\n<li>The input is <b>sorted</b>, or you are allowed to sort it (order of the answer does not matter).</li>\n<li>You look for a <b>pair or triplet</b> with some sum, or \"closest to\" a target.</li>\n<li>Words like <b>in place</b>, \"O(1) extra memory\", \"without a second array\" (remove duplicates, move zeros, sort colors).</li>\n<li>Comparing the <b>two ends</b> of something: palindromes, the widest container, the biggest square.</li>\n<li>Two sorted lists that must be walked together (merge).</li>\n<li>Brute force is two nested loops over pairs, and n is up to 10<sup>5</sup>.</li>\n</ul>\n\n<h3>3. The template</h3>\n<p>Two shapes. Learn both.</p>\n<div class=\"dual\"><pre class=\"lang-py\"><code># Shape A: opposite ends (sorted input)\nl, r = 0, len(a) - 1\nwhile l &lt; r:\n    s = a[l] + a[r]\n    if s == target:\n        return l, r           # or record the answer\n    elif s &lt; target:\n        l += 1                # need bigger\n    else:\n        r -= 1                # need smaller\n\n# Shape B: same direction (read / write)\nwrite = 0\nfor read in range(len(a)):\n    if keep(a[read]):         # e.g. not a duplicate\n        a[write] = a[read]\n        write += 1\n# a[:write] is the answer</code></pre><pre class=\"lang-java\"><code>// Shape A: opposite ends (sorted input)\nint l = 0, r = a.length - 1;\nwhile (l &lt; r) {\n    long s = (long) a[l] + a[r];\n    if (s == target) return new int[]{l, r};\n    else if (s &lt; target) l++;   // need bigger\n    else r--;                   // need smaller\n}\n\n// Shape B: same direction (read / write)\nint write = 0;\nfor (int read = 0; read &lt; a.length; read++) {\n    if (keep(a[read])) {        // e.g. not a duplicate\n        a[write++] = a[read];\n    }\n}\n// a[0..write-1] is the answer</code></pre></div>\n<p>For triplets, wrap Shape A in a loop: fix <code>a[i]</code>, then run two pointers on <code>i+1 .. n-1</code>. That is O(n²) instead of O(n³).</p>\n\n<h3>4. Common variations in this module</h3>\n<table>\n<tr><th>Shape</th><th>Problem</th></tr>\n<tr><td>Opposite ends, move by sum</td><td>Pair sum in a sorted list</td></tr>\n<tr><td>Opposite ends, compare and skip</td><td>Valid palindrome</td></tr>\n<tr><td>Read / write pointers</td><td>Remove duplicates in place</td></tr>\n<tr><td>One pointer per list</td><td>Merge two sorted lists</td></tr>\n<tr><td>Ends, fill result from the back</td><td>Squares of a sorted list</td></tr>\n<tr><td>Three pointers (low / mid / high)</td><td>Sort 0s, 1s and 2s (Dutch flag)</td></tr>\n<tr><td>Ends, move the weaker side</td><td>Container with most water</td></tr>\n<tr><td>Fix one + two pointers</td><td>Three numbers that sum to zero, Three-sum closest to a target</td></tr>\n<tr><td>Ends with running maxima</td><td>Trapping rain water</td></tr>\n</table>\n\n<h3>5. Complexity and classic mistakes</h3>\n<p>One pass: O(n) time, O(1) extra memory. With a sort first: O(n log n). Triplets: O(n²).</p>\n<ul>\n<li><b>Using it on unsorted data.</b> The \"move l to get bigger\" logic only works when the list is sorted.</li>\n<li><b>Duplicates in 3Sum.</b> Skip equal values for the fixed number and after each hit, or you print the same triplet twice.</li>\n<li><b><code>l &lt; r</code> vs <code>l &lt;= r</code>.</b> Pairs need two different positions, so <code>l &lt; r</code>. Trapping rain water visits every bar, so <code>l &lt;= r</code>.</li>\n<li><b>Moving the wrong pointer.</b> In the container problem, moving the taller wall can never help.</li>\n<li><b>Dutch flag:</b> after swapping with <code>high</code>, do not advance <code>mid</code>; the new value is unchecked.</li>\n<li><b>Overflow</b> in Java when adding two values near 10<sup>9</sup>: use <code>long</code>.</li>\n</ul>\n<div class=\"tip\"><b>Interview line:</b> \"Since the array is sorted, if the sum is too small, the left value can't work with any partner, so I drop it. Each step removes one candidate, so it's O(n).\"</div>\n\n<h3>6. When you go blank</h3>\n<ol>\n<li>Ask: is it sorted, or can I sort it? If yes, try one pointer at each end.</li>\n<li>Write the brute force pair loop. Now ask: after checking (l, r), which of the two can never be useful again? Move that one.</li>\n<li>If the task says \"in place\", use the read/write shape: what decides whether a value is kept?</li>\n<li>Test by hand on 3–4 numbers, including duplicates and one element.</li>\n</ol>\n",
+  "links": [
+   {
+    "name": "DSA Yatra · Two Pointers",
+    "url": "https://dsayatra.theboringeducation.com/sheets?topic=two-pointers"
+   },
+   {
+    "name": "LeetCode · Two Pointers problems",
+    "url": "https://leetcode.com/tag/two-pointers/"
+   },
+   {
+    "name": "GeeksforGeeks · Two Pointers Technique",
+    "url": "https://www.geeksforgeeks.org/two-pointers-technique/"
+   }
+  ],
+  "problems": [
+   "tp-pair-sum-sorted",
+   "valid-palindrome",
+   "tp-remove-duplicates",
+   "merge-sorted",
+   "tp-sort-squares",
+   "tp-dutch-flag",
+   "tp-container-water",
+   "tp-three-sum",
+   "tp-three-sum-closest",
+   "tp-trapping-rain"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Sorted list, looking for a pair with sum t. a[l] + a[r] > t. What do you do?",
+   "code": null,
+   "stdin": "",
+   "options": [
+    "l += 1",
+    "r -= 1",
+    "move both",
+    "restart from l = 0"
+   ],
+   "answer": 1,
+   "why": "The sum is too big. a[r] is too big even with the smallest partner a[l], so r can leave."
+  },
+  {
+   "q": "What does this print?",
+   "code": "a = [1, 1, 2, 3, 3]\nw = 1\nfor r in range(1, len(a)):\n    if a[r] != a[w - 1]:\n        a[w] = a[r]\n        w += 1\nprint(w, a[:w])",
+   "stdin": "",
+   "options": [
+    "5 [1, 1, 2, 3, 3]",
+    "3 [1, 2, 3]",
+    "2 [1, 2]",
+    "3 [1, 1, 2]"
+   ],
+   "answer": 1,
+   "why": "Read/write pointers keep only values that differ from the last kept one: 1, 2, 3."
+  },
+  {
+   "q": "Container with most water: h[l] = 3, h[r] = 8. Which pointer moves?",
+   "code": null,
+   "stdin": "",
+   "options": [
+    "r, because it is taller",
+    "Both",
+    "l, because it is shorter",
+    "Neither, stop"
+   ],
+   "answer": 2,
+   "why": "The short wall limits the water. Moving the tall wall only makes the width smaller, so it can never help."
+  },
+  {
+   "q": "3Sum with sorting + two pointers runs in…",
+   "code": null,
+   "stdin": "",
+   "options": [
+    "O(n)",
+    "O(n log n)",
+    "O(n²)",
+    "O(n³)"
+   ],
+   "answer": 2,
+   "why": "n choices for the fixed number, and an O(n) two-pointer walk for each."
+  }
+ ],
+ "problems": [
+  {
+   "id": "tp-pair-sum-sorted",
+   "title": "Pair sum in a sorted list",
+   "level": 1,
+   "statement": "<p>The list is sorted in non-decreasing order. Find two different positions i &lt; j with <code>a[i] + a[j] = target</code>. Exactly one such pair exists. Use O(1) extra memory (no hash map).</p>\n<p><b>Input:</b> line 1: <code>n target</code> (2 ≤ n ≤ 10<sup>5</sup>). Line 2: n sorted integers (|values| ≤ 10<sup>9</sup>)<br><b>Output:</b> <code>i j</code> (0-based)</p>",
+   "tests": [
+    {
+     "in": "4 9\n2 7 11 15\n",
+     "out": "0 1"
+    },
+    {
+     "in": "3 6\n2 3 4\n",
+     "out": "0 2"
+    },
+    {
+     "in": "2 -1\n-1 0\n",
+     "out": "0 1"
+    },
+    {
+     "in": "5 2\n-3 -1 0 3 9\n",
+     "out": "1 3"
+    },
+    {
+     "in": "6 0\n-5 -2 1 2 4 8\n",
+     "out": "1 3"
+    },
+    {
+     "in": "3 2000000000\n1 1000000000 1000000000\n",
+     "out": "1 2"
+    },
+    {
+     "in": "7 15\n1 2 3 4 5 6 9\n",
+     "out": "5 6"
+    }
+   ],
+   "hints": [
+    "The list is sorted. Put one pointer at the start and one at the end.",
+    "If the sum is too small you need a bigger number: move the left pointer right. Too big: move the right pointer left.",
+    "Every move throws away one value that can never be part of the answer, so one pass is enough. Use long in Java (sums reach 2·10^9)."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Two Sum II - Input Array Is Sorted",
+     "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
+    }
+   ],
+   "sol_py": "import sys\ndata = list(map(int, sys.stdin.buffer.read().split()))\nn, t = data[0], data[1]\na = data[2:2 + n]\nl, r = 0, n - 1\nwhile l < r:\n    s = a[l] + a[r]\n    if s == t:\n        break\n    if s < t:\n        l += 1\n    else:\n        r -= 1\nprint(l, r)",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    public static void main(String[] args) throws IOException {\n        int n = ni();\n        long t = nl();\n        long[] a = new long[n];\n        for (int i = 0; i < n; i++) a[i] = nl();\n        int l = 0, r = n - 1;\n        while (l < r) {\n            long s = a[l] + a[r];\n            if (s == t) break;\n            if (s < t) l++;\n            else r--;\n        }\n        System.out.println(l + \" \" + r);\n    }\n}"
+  },
+  {
+   "id": "tp-remove-duplicates",
+   "title": "Remove duplicates in place",
+   "level": 1,
+   "statement": "<p>The list is sorted. Remove the repeated values <b>in place</b>: move the unique values to the front of the same array, in order, and report how many there are. Do not create a second array.</p>\n<p><b>Input:</b> n (1 ≤ n ≤ 10<sup>5</sup>), then n sorted integers (|values| ≤ 10<sup>9</sup>)<br><b>Output:</b> line 1: k, the number of unique values. Line 2: the first k values of the array after your change</p>",
+   "tests": [
+    {
+     "in": "3\n1 1 2\n",
+     "out": "2\n1 2"
+    },
+    {
+     "in": "10\n0 0 1 1 1 2 2 3 3 4\n",
+     "out": "5\n0 1 2 3 4"
+    },
+    {
+     "in": "1\n5\n",
+     "out": "1\n5"
+    },
+    {
+     "in": "4\n7 7 7 7\n",
+     "out": "1\n7"
+    },
+    {
+     "in": "5\n1 2 3 4 5\n",
+     "out": "5\n1 2 3 4 5"
+    },
+    {
+     "in": "6\n-1000000000 -1000000000 -3 0 0 1000000000\n",
+     "out": "4\n-1000000000 -3 0 1000000000"
+    }
+   ],
+   "hints": [
+    "Use two pointers moving in the same direction: a slow 'write' pointer and a fast 'read' pointer.",
+    "The write pointer marks the end of the unique part. The read pointer walks over every element.",
+    "When a[read] differs from the last written value a[write − 1], copy it to a[write] and move write forward."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Remove Duplicates from Sorted Array",
+     "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/"
+    }
+   ],
+   "sol_py": "import sys\ndata = sys.stdin.buffer.read().split()\nn = int(data[0])\na = list(map(int, data[1:1 + n]))\nwrite = 1                       # a[0] is always kept\nfor read in range(1, n):\n    if a[read] != a[write - 1]:\n        a[write] = a[read]\n        write += 1\nprint(write)\nprint(\" \".join(map(str, a[:write])))",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    public static void main(String[] args) throws IOException {\n        int n = ni();\n        long[] a = new long[n];\n        for (int i = 0; i < n; i++) a[i] = nl();\n        int write = 1;                       // a[0] is always kept\n        for (int read = 1; read < n; read++) {\n            if (a[read] != a[write - 1]) a[write++] = a[read];\n        }\n        StringBuilder sb = new StringBuilder();\n        sb.append(write).append('\\n');\n        for (int i = 0; i < write; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(a[i]);\n        }\n        System.out.println(sb);\n    }\n}"
+  },
+  {
+   "id": "tp-sort-squares",
+   "title": "Squares of a sorted list",
+   "level": 2,
+   "statement": "<p>The list is sorted and may contain negative numbers. Print the squares of all numbers, sorted in non-decreasing order. Do it in O(n), without sorting again.</p>\n<p><b>Input:</b> n (1 ≤ n ≤ 10<sup>5</sup>), then n sorted integers (|values| ≤ 10<sup>4</sup>)<br><b>Output:</b> the n squares on one line</p>",
+   "tests": [
+    {
+     "in": "5\n-4 -1 0 3 10\n",
+     "out": "0 1 9 16 100"
+    },
+    {
+     "in": "5\n-7 -3 2 3 11\n",
+     "out": "4 9 9 49 121"
+    },
+    {
+     "in": "1\n-5\n",
+     "out": "25"
+    },
+    {
+     "in": "4\n-4 -3 -2 -1\n",
+     "out": "1 4 9 16"
+    },
+    {
+     "in": "4\n0 1 2 3\n",
+     "out": "0 1 4 9"
+    },
+    {
+     "in": "6\n-10000 -2 -2 2 2 10000\n",
+     "out": "4 4 4 4 100000000 100000000"
+    }
+   ],
+   "hints": [
+    "The biggest square is at one of the two ENDS (a big negative or a big positive).",
+    "Put a pointer at each end and fill the result from the back.",
+    "Compare |a[l]| and |a[r]|; write the bigger square at the current back position and move that pointer inward."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Squares of a Sorted Array",
+     "url": "https://leetcode.com/problems/squares-of-a-sorted-array/"
+    }
+   ],
+   "sol_py": "import sys\ndata = sys.stdin.buffer.read().split()\nn = int(data[0])\na = list(map(int, data[1:1 + n]))\nres = [0] * n\nl, r = 0, n - 1\nfor pos in range(n - 1, -1, -1):      # fill from the back\n    if abs(a[l]) > abs(a[r]):\n        res[pos] = a[l] * a[l]\n        l += 1\n    else:\n        res[pos] = a[r] * a[r]\n        r -= 1\nprint(\" \".join(map(str, res)))",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    public static void main(String[] args) throws IOException {\n        int n = ni();\n        long[] a = new long[n];\n        for (int i = 0; i < n; i++) a[i] = nl();\n        long[] res = new long[n];\n        int l = 0, r = n - 1;\n        for (int pos = n - 1; pos >= 0; pos--) {     // fill from the back\n            if (Math.abs(a[l]) > Math.abs(a[r])) { res[pos] = a[l] * a[l]; l++; }\n            else { res[pos] = a[r] * a[r]; r--; }\n        }\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < n; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(res[i]);\n        }\n        System.out.println(sb);\n    }\n}"
+  },
+  {
+   "id": "tp-dutch-flag",
+   "title": "Sort 0s, 1s and 2s (Dutch flag)",
+   "level": 2,
+   "statement": "<p>The list holds only the values 0, 1 and 2. Sort it in one pass, in place, without counting first and without a sort function.</p>\n<p><b>Input:</b> n (1 ≤ n ≤ 10<sup>5</sup>), then n values, each 0, 1 or 2<br><b>Output:</b> the sorted list on one line</p>",
+   "tests": [
+    {
+     "in": "6\n2 0 2 1 1 0\n",
+     "out": "0 0 1 1 2 2"
+    },
+    {
+     "in": "3\n2 0 1\n",
+     "out": "0 1 2"
+    },
+    {
+     "in": "1\n1\n",
+     "out": "1"
+    },
+    {
+     "in": "5\n2 2 2 2 2\n",
+     "out": "2 2 2 2 2"
+    },
+    {
+     "in": "4\n0 0 1 1\n",
+     "out": "0 0 1 1"
+    },
+    {
+     "in": "8\n1 2 0 2 1 0 0 2\n",
+     "out": "0 0 0 1 1 2 2 2"
+    }
+   ],
+   "hints": [
+    "Use three pointers: low (end of the 0s), mid (the one you are looking at), high (start of the 2s).",
+    "a[mid] == 0: swap with a[low], move low and mid. a[mid] == 1: just move mid. a[mid] == 2: swap with a[high], move high only.",
+    "Do not move mid after swapping with high: the value that came from the right has not been checked yet. Stop when mid > high."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Sort Colors",
+     "url": "https://leetcode.com/problems/sort-colors/"
+    }
+   ],
+   "sol_py": "import sys\ndata = sys.stdin.buffer.read().split()\nn = int(data[0])\na = list(map(int, data[1:1 + n]))\nlow, mid, high = 0, 0, n - 1\nwhile mid <= high:\n    if a[mid] == 0:\n        a[low], a[mid] = a[mid], a[low]\n        low += 1\n        mid += 1\n    elif a[mid] == 1:\n        mid += 1\n    else:\n        a[mid], a[high] = a[high], a[mid]\n        high -= 1                 # do not move mid: check the new a[mid]\nprint(\" \".join(map(str, a)))",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    public static void main(String[] args) throws IOException {\n        int n = ni();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = ni();\n        int low = 0, mid = 0, high = n - 1;\n        while (mid <= high) {\n            if (a[mid] == 0) {\n                int t = a[low]; a[low] = a[mid]; a[mid] = t;\n                low++; mid++;\n            } else if (a[mid] == 1) {\n                mid++;\n            } else {\n                int t = a[high]; a[high] = a[mid]; a[mid] = t;\n                high--;                     // do not move mid\n            }\n        }\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < n; i++) {\n            if (i > 0) sb.append(' ');\n            sb.append(a[i]);\n        }\n        System.out.println(sb);\n    }\n}"
+  },
+  {
+   "id": "tp-container-water",
+   "title": "Container with most water",
+   "level": 2,
+   "statement": "<p>There are n vertical walls; wall i has height h[i] and stands at x = i. Pick two walls. Together with the ground they hold water: the amount is <code>(j − i) × min(h[i], h[j])</code>. Print the largest amount possible.</p>\n<p><b>Input:</b> n (2 ≤ n ≤ 10<sup>5</sup>), then n heights (0 ≤ h ≤ 10<sup>4</sup>)<br><b>Output:</b> the maximum amount of water</p>",
+   "tests": [
+    {
+     "in": "9\n1 8 6 2 5 4 8 3 7\n",
+     "out": "49"
+    },
+    {
+     "in": "2\n1 1\n",
+     "out": "1"
+    },
+    {
+     "in": "2\n0 5\n",
+     "out": "0"
+    },
+    {
+     "in": "5\n1 2 3 4 5\n",
+     "out": "6"
+    },
+    {
+     "in": "4\n5 5 5 5\n",
+     "out": "15"
+    },
+    {
+     "in": "6\n10000 1 1 1 1 10000\n",
+     "out": "50000"
+    },
+    {
+     "in": "7\n2 3 10 5 7 8 9\n",
+     "out": "36"
+    }
+   ],
+   "hints": [
+    "Start with the widest container: one pointer at each end.",
+    "The shorter wall limits the water. Moving the taller wall inward can never help (width drops, height cannot rise above the short wall).",
+    "So each step, record the area, then move the pointer at the SHORTER wall inward."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Container With Most Water",
+     "url": "https://leetcode.com/problems/container-with-most-water/"
+    }
+   ],
+   "sol_py": "import sys\ndata = list(map(int, sys.stdin.buffer.read().split()))\nn = data[0]\nh = data[1:1 + n]\nl, r = 0, n - 1\nbest = 0\nwhile l < r:\n    best = max(best, (r - l) * min(h[l], h[r]))\n    if h[l] < h[r]:\n        l += 1\n    else:\n        r -= 1\nprint(best)",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    public static void main(String[] args) throws IOException {\n        int n = ni();\n        int[] h = new int[n];\n        for (int i = 0; i < n; i++) h[i] = ni();\n        int l = 0, r = n - 1;\n        long best = 0;\n        while (l < r) {\n            best = Math.max(best, (long) (r - l) * Math.min(h[l], h[r]));\n            if (h[l] < h[r]) l++;\n            else r--;\n        }\n        System.out.println(best);\n    }\n}"
+  },
+  {
+   "id": "tp-three-sum",
+   "title": "Three numbers that sum to zero",
+   "level": 3,
+   "statement": "<p>Find all <b>different</b> triplets of values (a, b, c) taken from three different positions with <code>a + b + c = 0</code>. Write each triplet in non-decreasing order (a ≤ b ≤ c) and print the triplets sorted (by a, then b). If there are none, print <code>NONE</code>.</p>\n<p><b>Input:</b> n (1 ≤ n ≤ 3000), then n integers (|values| ≤ 10<sup>5</sup>)<br><b>Output:</b> one triplet per line as <code>a b c</code>, or NONE</p>",
+   "tests": [
+    {
+     "in": "6\n-1 0 1 2 -1 -4\n",
+     "out": "-1 -1 2\n-1 0 1"
+    },
+    {
+     "in": "3\n0 1 1\n",
+     "out": "NONE"
+    },
+    {
+     "in": "3\n0 0 0\n",
+     "out": "0 0 0"
+    },
+    {
+     "in": "1\n0\n",
+     "out": "NONE"
+    },
+    {
+     "in": "6\n0 0 0 0 0 0\n",
+     "out": "0 0 0"
+    },
+    {
+     "in": "8\n-2 0 1 1 2 -1 -4 3\n",
+     "out": "-4 1 3\n-2 -1 3\n-2 0 2\n-2 1 1\n-1 0 1"
+    },
+    {
+     "in": "7\n-100000 50000 50000 1 2 -3 0\n",
+     "out": "-100000 50000 50000\n-3 1 2"
+    }
+   ],
+   "hints": [
+    "Sort first. Then fix the first number a[i] and look for two numbers after it that sum to −a[i].",
+    "That inner search is 'pair sum in a sorted list': two pointers l = i + 1, r = n − 1.",
+    "To avoid repeated triplets: skip a[i] if it equals a[i − 1]; after a hit, move l past equal values (and r too)."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · 3Sum",
+     "url": "https://leetcode.com/problems/3sum/"
+    }
+   ],
+   "sol_py": "import sys\ndata = list(map(int, sys.stdin.buffer.read().split()))\nn = data[0]\na = sorted(data[1:1 + n])\nout = []\nfor i in range(n - 2):\n    if i > 0 and a[i] == a[i - 1]:\n        continue                      # same first value -> same triplets\n    l, r = i + 1, n - 1\n    while l < r:\n        s = a[i] + a[l] + a[r]\n        if s < 0:\n            l += 1\n        elif s > 0:\n            r -= 1\n        else:\n            out.append(f\"{a[i]} {a[l]} {a[r]}\")\n            l += 1\n            r -= 1\n            while l < r and a[l] == a[l - 1]:\n                l += 1                # skip repeated second values\nprint(\"\\n\".join(out) if out else \"NONE\")",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    public static void main(String[] args) throws IOException {\n        int n = ni();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = ni();\n        Arrays.sort(a);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < n - 2; i++) {\n            if (i > 0 && a[i] == a[i - 1]) continue;      // same first value\n            int l = i + 1, r = n - 1;\n            while (l < r) {\n                long s = (long) a[i] + a[l] + a[r];\n                if (s < 0) l++;\n                else if (s > 0) r--;\n                else {\n                    sb.append(a[i]).append(' ').append(a[l]).append(' ').append(a[r]).append('\\n');\n                    l++; r--;\n                    while (l < r && a[l] == a[l - 1]) l++;   // skip repeats\n                }\n            }\n        }\n        System.out.print(sb.length() > 0 ? sb.toString() : \"NONE\\n\");\n    }\n}"
+  },
+  {
+   "id": "tp-three-sum-closest",
+   "title": "Three-sum closest to a target",
+   "level": 2,
+   "statement": "<p>Choose three numbers from three different positions so that their sum is as close as possible to <code>target</code>. Print that sum. If two sums are equally close (one above, one below), print the smaller one.</p>\n<p><b>Input:</b> line 1: <code>n target</code> (3 ≤ n ≤ 2000, |target| ≤ 10<sup>9</sup>). Line 2: n integers (|values| ≤ 10<sup>8</sup>)<br><b>Output:</b> the closest sum</p>",
+   "tests": [
+    {
+     "in": "4 1\n-1 2 1 -4\n",
+     "out": "2"
+    },
+    {
+     "in": "3 1\n0 0 0\n",
+     "out": "0"
+    },
+    {
+     "in": "3 100\n1 2 3\n",
+     "out": "6"
+    },
+    {
+     "in": "5 0\n-3 -1 1 2 5\n",
+     "out": "0"
+    },
+    {
+     "in": "4 3\n0 1 3 6\n",
+     "out": "4"
+    },
+    {
+     "in": "5 -1000000000\n100000000 -100000000 -100000000 -100000000 7\n",
+     "out": "-300000000"
+    },
+    {
+     "in": "6 10\n1 1 1 5 5 5\n",
+     "out": "11"
+    }
+   ],
+   "hints": [
+    "Same shape as 3Sum: sort, fix a[i], and use two pointers on the rest.",
+    "For each (i, l, r) compare |sum − target| with the best so far (and on a tie keep the smaller sum).",
+    "If sum < target move l right to grow it; if sum > target move r left; if equal you cannot do better, stop."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · 3Sum Closest",
+     "url": "https://leetcode.com/problems/3sum-closest/"
+    }
+   ],
+   "sol_py": "import sys\ndata = list(map(int, sys.stdin.buffer.read().split()))\nn, t = data[0], data[1]\na = sorted(data[2:2 + n])\nbest = a[0] + a[1] + a[2]\n\ndef better(s, b):\n    return abs(s - t) < abs(b - t) or (abs(s - t) == abs(b - t) and s < b)\n\nfor i in range(n - 2):\n    l, r = i + 1, n - 1\n    while l < r:\n        s = a[i] + a[l] + a[r]\n        if better(s, best):\n            best = s\n        if s < t:\n            l += 1\n        elif s > t:\n            r -= 1\n        else:\n            break\nprint(best)",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    public static void main(String[] args) throws IOException {\n        int n = ni();\n        long t = nl();\n        long[] a = new long[n];\n        for (int i = 0; i < n; i++) a[i] = nl();\n        Arrays.sort(a);\n        long best = a[0] + a[1] + a[2];\n        for (int i = 0; i < n - 2; i++) {\n            int l = i + 1, r = n - 1;\n            while (l < r) {\n                long s = a[i] + a[l] + a[r];\n                long ds = Math.abs(s - t), db = Math.abs(best - t);\n                if (ds < db || (ds == db && s < best)) best = s;\n                if (s < t) l++;\n                else if (s > t) r--;\n                else break;\n            }\n        }\n        System.out.println(best);\n    }\n}"
+  },
+  {
+   "id": "tp-trapping-rain",
+   "title": "Trapping rain water",
+   "level": 3,
+   "statement": "<p>The numbers are the heights of bars of width 1 standing side by side. After rain, water stays in the dips between bars. Print the total units of water trapped.</p>\n<p><b>Input:</b> n (1 ≤ n ≤ 10<sup>5</sup>), then n heights (0 ≤ h ≤ 10<sup>5</sup>)<br><b>Output:</b> the total water</p>",
+   "tests": [
+    {
+     "in": "12\n0 1 0 2 1 0 1 3 2 1 2 1\n",
+     "out": "6"
+    },
+    {
+     "in": "6\n4 2 0 3 2 5\n",
+     "out": "9"
+    },
+    {
+     "in": "1\n5\n",
+     "out": "0"
+    },
+    {
+     "in": "4\n1 2 3 4\n",
+     "out": "0"
+    },
+    {
+     "in": "5\n5 4 3 2 1\n",
+     "out": "0"
+    },
+    {
+     "in": "3\n3 0 3\n",
+     "out": "3"
+    },
+    {
+     "in": "5\n100000 0 0 0 100000\n",
+     "out": "300000"
+    },
+    {
+     "in": "7\n2 0 2 0 2 0 2\n",
+     "out": "6"
+    }
+   ],
+   "hints": [
+    "Water above bar i = min(tallest bar on its left, tallest bar on its right) − h[i].",
+    "Two pointers from both ends, keeping leftMax and rightMax. The side with the smaller max is the one you can settle now.",
+    "If leftMax <= rightMax: water at l is leftMax − h[l] (after updating leftMax), then l++. Else do the same on the right side. Use long for the total."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Trapping Rain Water",
+     "url": "https://leetcode.com/problems/trapping-rain-water/"
+    }
+   ],
+   "sol_py": "import sys\ndata = list(map(int, sys.stdin.buffer.read().split()))\nn = data[0]\nh = data[1:1 + n]\nl, r = 0, n - 1\nleft_max = right_max = 0\nwater = 0\nwhile l <= r:\n    left_max = max(left_max, h[l])\n    right_max = max(right_max, h[r])\n    if left_max <= right_max:        # left side is the limit\n        water += left_max - h[l]\n        l += 1\n    else:                            # right side is the limit\n        water += right_max - h[r]\n        r -= 1\nprint(water)",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    public static void main(String[] args) throws IOException {\n        int n = ni();\n        long[] h = new long[n];\n        for (int i = 0; i < n; i++) h[i] = nl();\n        int l = 0, r = n - 1;\n        long leftMax = 0, rightMax = 0, water = 0;\n        while (l <= r) {\n            leftMax = Math.max(leftMax, h[l]);\n            rightMax = Math.max(rightMax, h[r]);\n            if (leftMax <= rightMax) { water += leftMax - h[l]; l++; }   // left is the limit\n            else { water += rightMax - h[r]; r--; }                      // right is the limit\n        }\n        System.out.println(water);\n    }\n}"
+  }
+ ]
+}

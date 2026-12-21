@@ -1,0 +1,145 @@
+[
+ {
+  "q": "Which approach fits: \"Print the first negative number in every window of size k\"?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "A stack of negatives",
+   "A deque (queue) of indexes of negative numbers",
+   "Sort each window",
+   "A max-heap"
+  ],
+  "answer": 1,
+  "why": "Negatives enter at the back; indexes that fall out of the window leave from the front. Each index enters and leaves once."
+ },
+ {
+  "q": "What does this print?",
+  "code": "from collections import deque\nq = deque(['1'])\nout = []\nfor _ in range(4):\n    s = q.popleft()\n    out.append(s)\n    q.append(s + '0')\n    q.append(s + '1')\nprint(out)",
+  "stdin": "",
+  "options": [
+   "['1', '10', '11', '100']",
+   "['1', '2', '3', '4']",
+   "['1', '10', '100', '11']",
+   "['1', '11', '10', '100']"
+  ],
+  "answer": 0,
+  "why": "Level by level: take '1' and add '10', '11'; take '10' and add '100', '101'; take '11'; take '100'."
+ },
+ {
+  "q": "What does this print?",
+  "code": "from collections import deque\nq = deque(maxlen=2)\nfor x in [1, 5, 3]:\n    q.append(x)\nprint(list(q))",
+  "stdin": "",
+  "options": [
+   "[3]",
+   "[3, 5]",
+   "[5, 3]",
+   "[5]"
+  ],
+  "answer": 2,
+  "why": "A deque with maxlen=2 drops from the left when full: after 1, 5, 3 it holds [5, 3]."
+ },
+ {
+  "q": "Circular queue of capacity k stored in a list, with a head index and a size. Where is the next item written on enqueue?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "(head + size) % k",
+   "head + 1",
+   "size",
+   "(head - 1) % k"
+  ],
+  "answer": 0,
+  "why": "The back is size steps after the head, wrapping around with % k."
+ },
+ {
+  "q": "Queue made from two stacks (in, out). What is the AMORTIZED time of one dequeue?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(n)",
+   "O(log n)",
+   "O(1)",
+   "O(n^2)"
+  ],
+  "answer": 2,
+  "why": "Each item is moved from 'in' to 'out' at most once, so over many operations each costs O(1) on average."
+ },
+ {
+  "q": "Sliding window maximum: why do you also check the FRONT of the deque each step?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "To keep the deque sorted",
+   "To drop an index that is no longer inside the window",
+   "To find the minimum",
+   "To reverse the deque"
+  ],
+  "answer": 1,
+  "why": "The front holds the current max, but if its index is <= i - k it has left the window and must be popped."
+ },
+ {
+  "q": "What does this print?",
+  "code": "from collections import deque\na, k = [1, 3, -1, -3, 5, 3, 6, 7], 3\ndq, res = deque(), []\nfor i, x in enumerate(a):\n    while dq and a[dq[-1]] <= x:\n        dq.pop()\n    dq.append(i)\n    if dq[0] <= i - k:\n        dq.popleft()\n    if i >= k - 1:\n        res.append(a[dq[0]])\nprint(res)",
+  "stdin": "",
+  "options": [
+   "[3, 3, 5, 5, 6, 7]",
+   "[3, 5, 5, 6, 7, 7]",
+   "[1, 3, 3, 5, 6, 7]",
+   "[3, 3, 5, 6, 6, 7]"
+  ],
+  "answer": 0,
+  "why": "Window maxima of size 3 for [1, 3, -1, -3, 5, 3, 6, 7] are 3, 3, 5, 5, 6, 7."
+ },
+ {
+  "q": "Time needed to buy tickets: person k needs t[k] tickets; people buy one at a time and go to the back. A fast formula adds, for each person i…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "t[i] for everyone",
+   "min(t[i], t[k]) for everyone",
+   "min(t[i], t[k]) for i <= k, and min(t[i], t[k] - 1) for i > k",
+   "max(t[i], t[k]) for everyone"
+  ],
+  "answer": 2,
+  "why": "People up to k buy up to t[k] times; people behind k only get t[k] - 1 turns before k finishes."
+ },
+ {
+  "q": "Java: `Queue<Integer> q = new LinkedList<>();` and the queue is empty. What do `q.poll()` and `q.remove()` do?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Both return null",
+   "Both throw an exception",
+   "poll() returns null, remove() throws NoSuchElementException",
+   "poll() throws, remove() returns null"
+  ],
+  "answer": 2,
+  "why": "poll/peek/offer return special values; remove/element/add throw. Python's deque.popleft() on an empty deque raises IndexError."
+ },
+ {
+  "q": "Recent calls counter: keep only calls from the last 3000 ms. A new call comes at time t. Which calls do you pop?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Calls at the front with time < t - 3000",
+   "Calls at the back with time < t - 3000",
+   "Every call with an odd time",
+   "Nothing; just count all calls"
+  ],
+  "answer": 0,
+  "why": "Times arrive in increasing order, so the oldest calls sit at the front and are popped from there."
+ },
+ {
+  "q": "Round-robin tasks: each step takes the task at the front and runs it for one time slice. If it still has work left, you…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Throw it away",
+   "Push it to the back of the queue",
+   "Put it back at the front",
+   "Move it to a stack"
+  ],
+  "answer": 1,
+  "why": "Sending unfinished tasks to the back gives every task a fair turn, in order."
+ }
+]

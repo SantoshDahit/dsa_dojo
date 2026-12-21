@@ -1,0 +1,119 @@
+[
+ {
+  "q": "What does this print?",
+  "code": "for i in range(10, 0, -3):\n    print(i, end=' ')",
+  "stdin": "",
+  "options": [
+   "10 7 4",
+   "1 4 7 10",
+   "10 7 4 1",
+   "10 7 4 1 -2"
+  ],
+  "answer": 2,
+  "why": "range(10, 0, -3) counts down 10, 7, 4, 1 and stops before reaching 0."
+ },
+ {
+  "q": "What does this print?",
+  "code": "n = 1234\nc = 0\nwhile n > 0:\n    n //= 10\n    c += 1\nprint(c)",
+  "stdin": "",
+  "options": [
+   "0",
+   "4",
+   "3",
+   "5"
+  ],
+  "answer": 1,
+  "why": "The loop removes one digit per pass: 1234 → 123 → 12 → 1 → 0, so it runs 4 times."
+ },
+ {
+  "q": "What does this print?",
+  "code": "nums = [1, 2, 3]\nresult = []\nfor x in result:\n    result.append(x * 2)\nprint(result)",
+  "stdin": "",
+  "options": [
+   "[]",
+   "[1, 2, 3]",
+   "[2, 4, 6]",
+   "Error"
+  ],
+  "answer": 0,
+  "why": "The loop goes over `result`, which is empty, so it never runs. Loop over the real data (`nums`) instead."
+ },
+ {
+  "q": "What does this print?",
+  "code": "for i in range(5):\n    if i == 2:\n        continue\n    print(i, end=' ')",
+  "stdin": "",
+  "options": [
+   "0 1 2 3 4",
+   "0 1 2",
+   "0 1 2 4",
+   "0 1 3 4"
+  ],
+  "answer": 3,
+  "why": "`continue` skips the rest of the body for i = 2 only; the loop keeps going."
+ },
+ {
+  "q": "What does this print?",
+  "code": "for i in range(10):\n    if i == 3:\n        break\n    print(i, end=' ')",
+  "stdin": "",
+  "options": [
+   "0 1 2 3",
+   "0 1",
+   "0 1 2",
+   "3"
+  ],
+  "answer": 2,
+  "why": "`break` stops the whole loop as soon as i == 3, before it is printed."
+ },
+ {
+  "q": "What does this print?",
+  "code": "c = 0\nfor i in range(3):\n    for j in range(3):\n        c += 1\nprint(c)",
+  "stdin": "",
+  "options": [
+   "6",
+   "9",
+   "3",
+   "12"
+  ],
+  "answer": 1,
+  "why": "The inner loop runs 3 times for each of the 3 outer passes: 3 × 3 = 9."
+ },
+ {
+  "q": "Java: `for (int i = 0; i <= arr.length; i++) sum += arr[i];` What goes wrong?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "ArrayIndexOutOfBoundsException on the last pass",
+   "Nothing",
+   "It skips the first item",
+   "It loops forever"
+  ],
+  "answer": 0,
+  "why": "Valid indexes are 0..length-1. `i <= arr.length` reaches index length, which does not exist. Use `i < arr.length`."
+ },
+ {
+  "q": "What does this print?",
+  "code": "for i, ch in enumerate('ab'):\n    print(i, ch, end=' ')",
+  "stdin": "",
+  "options": [
+   "a b",
+   "0 1",
+   "(0, 'a') (1, 'b')",
+   "0 a 1 b"
+  ],
+  "answer": 3,
+  "why": "enumerate gives (index, item) pairs, so you get the index and the letter."
+ },
+ {
+  "q": "What does this print?",
+  "code": "for i in range(6):\n    pass\nprint(i)",
+  "stdin": "",
+  "options": [
+   "4",
+   "6",
+   "5",
+   "Error"
+  ],
+  "answer": 2,
+  "why": "Python's for loop variable keeps its last value after the loop: range(6) ends at 5."
+ }
+]

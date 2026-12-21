@@ -1,0 +1,145 @@
+[
+ {
+  "q": "Which approach fits: 'fewest steps from S to E in a maze, every step costs 1'?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "DFS from S",
+   "BFS from S",
+   "Dijkstra with a heap is required",
+   "Greedy: always step toward E"
+  ],
+  "answer": 1,
+  "why": "With equal edge costs, BFS reaches nodes in order of distance, so the first time it reaches E is the shortest."
+ },
+ {
+  "q": "BFS over an R × C grid (4 directions). Time complexity?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O((R · C)²)",
+   "O(R + C)",
+   "O(4^(R·C))",
+   "O(R · C)"
+  ],
+  "answer": 3,
+  "why": "Each cell is pushed once and checks 4 neighbours, so the work is a constant times the number of cells."
+ },
+ {
+  "q": "What does this print? ('#' is a wall)",
+  "code": "from collections import deque\ng = ['..#', '.#.', '...']\nR, C = 3, 3\ndist = [[-1] * C for _ in range(R)]\ndist[0][0] = 0\nq = deque([(0, 0)])\nwhile q:\n    r, c = q.popleft()\n    for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n        nr, nc = r + dr, c + dc\n        if 0 <= nr < R and 0 <= nc < C and g[nr][nc] == '.' and dist[nr][nc] == -1:\n            dist[nr][nc] = dist[r][c] + 1\n            q.append((nr, nc))\nprint(dist[2][2])",
+  "stdin": "",
+  "options": [
+   "4",
+   "3",
+   "5",
+   "-1"
+  ],
+  "answer": 0,
+  "why": "The only route is down the left column and along the bottom: (0,0)→(1,0)→(2,0)→(2,1)→(2,2) = 4 steps."
+ },
+ {
+  "q": "Python: `q = [start]` and `u = q.pop(0)` in the loop. The answer is right but it is slow. Why?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Lists cannot hold tuples",
+   "pop(0) removes the last element",
+   "list.pop(0) shifts every element, O(n) per pop; use collections.deque",
+   "BFS needs recursion"
+  ],
+  "answer": 2,
+  "why": "deque.popleft() is O(1). With a list the whole BFS can become O(n²)."
+ },
+ {
+  "q": "Someone wrote BFS but used `q.pop()` (take from the END) instead of popleft. What breaks?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Nothing changes",
+   "It raises an error",
+   "It becomes DFS order, so the first-found distances are not shortest",
+   "It only visits half the nodes"
+  ],
+  "answer": 2,
+  "why": "BFS needs first-in-first-out. Taking the newest node explores deep first, and distances set on first visit can be too large."
+ },
+ {
+  "q": "What does this print? (2 = rotten, 1 = fresh, 0 = empty)",
+  "code": "from collections import deque\ng = [[2, 1, 1], [1, 1, 0], [0, 1, 1]]\nR, C = 3, 3\nq = deque((r, c, 0) for r in range(R) for c in range(C) if g[r][c] == 2)\nt = 0\nwhile q:\n    r, c, d = q.popleft()\n    t = max(t, d)\n    for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n        nr, nc = r + dr, c + dc\n        if 0 <= nr < R and 0 <= nc < C and g[nr][nc] == 1:\n            g[nr][nc] = 2\n            q.append((nr, nc, d + 1))\nprint(t)",
+  "stdin": "",
+  "options": [
+   "4",
+   "3",
+   "5",
+   "2"
+  ],
+  "answer": 0,
+  "why": "All rotten oranges start in the queue together (multi-source BFS); the farthest fresh orange, bottom-right, is reached at minute 4."
+ },
+ {
+  "q": "Bipartite check by BFS colouring: you find an edge whose two ends have the SAME colour. That means…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Recolour one node and continue",
+   "The graph is disconnected",
+   "The graph is a tree",
+   "The graph has an odd cycle, so it is not bipartite"
+  ],
+  "answer": 3,
+  "why": "Two colours work exactly when there is no odd-length cycle; a same-colour edge proves one exists."
+ },
+ {
+  "q": "Word ladder: why make neighbours by changing each letter to a–z instead of comparing with every word in the list?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "It finds longer ladders",
+   "It costs 26·L tries per word instead of N comparisons, much faster when the list is big",
+   "It avoids using a queue",
+   "It is the only correct way"
+  ],
+  "answer": 1,
+  "why": "Comparing with all N words is O(N·L) per word and O(N²·L) overall; 26·L candidates checked in a hash set is far cheaper for large N."
+ },
+ {
+  "q": "Open the lock: '0000' itself is in the dead-ends list. What is the answer?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "-1",
+   "0",
+   "1",
+   "4"
+  ],
+  "answer": 0,
+  "why": "You start on a dead end and cannot move at all, so no target is reachable; check this edge case before BFS."
+ },
+ {
+  "q": "Knight's minimum moves by BFS. How many neighbours does each cell try?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "4",
+   "2",
+   "8",
+   "16"
+  ],
+  "answer": 2,
+  "why": "A knight has 8 L-shaped moves (±1, ±2 and ±2, ±1); skip the ones that leave the board."
+ },
+ {
+  "q": "0-1 BFS (edge weights are only 0 or 1) with a deque. Where does a node reached by a 0-weight edge go?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "To the back of the deque",
+   "Into a min-heap",
+   "It is skipped",
+   "To the FRONT of the deque"
+  ],
+  "answer": 3,
+  "why": "A 0-edge keeps the same distance, so it belongs with the current level at the front; 1-edges go to the back. This keeps the deque sorted by distance."
+ }
+]

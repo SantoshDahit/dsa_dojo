@@ -1,0 +1,93 @@
+[
+ {
+  "q": "What does this print?",
+  "code": "print(7 & -7)",
+  "stdin": "",
+  "options": [
+   "8",
+   "4",
+   "2",
+   "1"
+  ],
+  "answer": 3,
+  "why": "`i & -i` keeps only the lowest set bit: 7 = 0b111 → 1."
+ },
+ {
+  "q": "What does this print?",
+  "code": "print(8 & -8)",
+  "stdin": "",
+  "options": [
+   "8",
+   "6",
+   "2",
+   "4"
+  ],
+  "answer": 0,
+  "why": "8 = 0b1000, its lowest set bit is 8 itself."
+ },
+ {
+  "q": "What does this print?",
+  "code": "class F:\n    def __init__(self, n):\n        self.n = n\n        self.t = [0] * (n + 1)\n    def add(self, i, d):\n        while i <= self.n:\n            self.t[i] += d\n            i += i & -i\n    def prefix(self, i):\n        s = 0\n        while i > 0:\n            s += self.t[i]\n            i -= i & -i\n        return s\nf = F(5)\nfor i in range(1, 6):\n    f.add(i, i)\nprint(f.prefix(3), f.prefix(5))",
+  "stdin": "",
+  "options": [
+   "3 15",
+   "6 15",
+   "3 10",
+   "6 10"
+  ],
+  "answer": 1,
+  "why": "prefix(3) = 1 + 2 + 3 = 6 and prefix(5) = 15."
+ },
+ {
+  "q": "a[3] is 5 and must become 2 (\"set\" query). What do you call?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "add(3, 2)",
+   "add(3, -3)",
+   "add(3, -5)",
+   "add(2, 3)"
+  ],
+  "answer": 1,
+  "why": "A set is an add of the difference: u − a[k] = 2 − 5 = −3. Keep a copy of a to know the old value."
+ },
+ {
+  "q": "The array never changes and you get 10⁵ range-sum queries. What is the simplest good tool?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Fenwick tree",
+   "Prefix sums",
+   "Segment tree",
+   "Sort the array"
+  ],
+  "answer": 1,
+  "why": "Without updates, prefix sums answer each query in O(1) after an O(n) build."
+ },
+ {
+  "q": "Why is index 0 not used in a Fenwick tree?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "0 is reserved for the size",
+   "`0 & -0 = 0`, so the update loop would never move",
+   "Python lists start at 1",
+   "To save memory"
+  ],
+  "answer": 1,
+  "why": "With i = 0, `i += i & -i` adds 0 forever; 1-based indexing makes the jumps work."
+ },
+ {
+  "q": "You need range MINIMUM with updates. Which structure fits best?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Fenwick tree with prefix",
+   "Segment tree",
+   "Prefix sums",
+   "A hash map"
+  ],
+  "answer": 1,
+  "why": "Minimum cannot be 'subtracted' like sums, so prefix(r) − prefix(l−1) does not work; a segment tree handles min/max/gcd."
+ }
+]

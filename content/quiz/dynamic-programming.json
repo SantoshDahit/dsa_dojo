@@ -1,0 +1,145 @@
+[
+ {
+  "q": "Which approach fits: 'count the ways to climb n stairs taking 1 or 2 steps'?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Greedy: always take 2 steps",
+   "DP: ways(n) = ways(n−1) + ways(n−2)",
+   "Binary search",
+   "Sort and scan"
+  ],
+  "answer": 1,
+  "why": "The last step was 1 or 2, so the count splits into two smaller problems that overlap: classic DP (Fibonacci)."
+ },
+ {
+  "q": "What does this print? (fewest coins)",
+  "code": "coins = [1, 3, 4]\namt = 6\nINF = float('inf')\ndp = [0] + [INF] * amt\nfor a in range(1, amt + 1):\n    for c in coins:\n        if c <= a:\n            dp[a] = min(dp[a], dp[a - c] + 1)\nprint(dp[amt])",
+  "stdin": "",
+  "options": [
+   "3",
+   "1",
+   "4",
+   "2"
+  ],
+  "answer": 3,
+  "why": "dp[6] = dp[3] + 1 = 2 (3 + 3). Greedy would take 4 + 1 + 1 = 3 coins; DP tries every last coin."
+ },
+ {
+  "q": "What does this print? (amount is the OUTER loop)",
+  "code": "coins = [1, 2]\nn = 3\nways = [1] + [0] * n\nfor a in range(1, n + 1):\n    for c in coins:\n        if c <= a:\n            ways[a] += ways[a - c]\nprint(ways[n])",
+  "stdin": "",
+  "options": [
+   "3",
+   "2",
+   "4",
+   "1"
+  ],
+  "answer": 0,
+  "why": "With amount outside, 1+2 and 2+1 are counted separately (orders). Put coins in the outer loop to count combinations, which gives 2."
+ },
+ {
+  "q": "What does this print? (longest common subsequence)",
+  "code": "a, b = 'abcde', 'ace'\ndp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]\nfor i in range(1, len(a) + 1):\n    for j in range(1, len(b) + 1):\n        if a[i - 1] == b[j - 1]:\n            dp[i][j] = dp[i - 1][j - 1] + 1\n        else:\n            dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\nprint(dp[-1][-1])",
+  "stdin": "",
+  "options": [
+   "2",
+   "5",
+   "3",
+   "1"
+  ],
+  "answer": 2,
+  "why": "'a', 'c', 'e' appear in order in both strings, so the LCS length is 3."
+ },
+ {
+  "q": "Edit distance of strings of length m and n with the full table. Time and space?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(m + n) time and space",
+   "O(2^(m+n)) time",
+   "O(m·n) time, O(m·n) space (O(n) with two rows)",
+   "O(m·n) time, O(1) space"
+  ],
+  "answer": 2,
+  "why": "There are (m+1)(n+1) states and each is O(1). Each row needs only the previous row, so space can shrink."
+ },
+ {
+  "q": "Edit distance, a[i−1] ≠ b[j−1]. dp[i][j] = 1 + min(…) of which three cells?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "dp[i−1][j], dp[i][j−1], dp[i−1][j−1]",
+   "dp[i−1][j−1] only",
+   "dp[i+1][j], dp[i][j+1], dp[i+1][j+1]",
+   "dp[i−2][j], dp[i][j−2], dp[i−1][j−1]"
+  ],
+  "answer": 0,
+  "why": "Delete (up), insert (left) and replace (diagonal); each costs one operation."
+ },
+ {
+  "q": "What does this print? (LIS with binary search)",
+  "code": "from bisect import bisect_left\na = [10, 9, 2, 5, 3, 7, 101, 18]\ntails = []\nfor x in a:\n    i = bisect_left(tails, x)\n    if i == len(tails):\n        tails.append(x)\n    else:\n        tails[i] = x\nprint(len(tails), tails)",
+  "stdin": "",
+  "options": [
+   "4 [2, 5, 7, 101]",
+   "3 [2, 3, 7]",
+   "5 [2, 3, 7, 18, 101]",
+   "4 [2, 3, 7, 18]"
+  ],
+  "answer": 3,
+  "why": "tails[k] is the smallest possible end of an increasing run of length k+1. Its length is the LIS (4), but the list itself need not be a real subsequence."
+ },
+ {
+  "q": "Word break: dp[i] = True if s[:i] can be split into dictionary words. What must dp[0] be?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "False",
+   "True, the empty prefix needs no words",
+   "The length of the first word",
+   "It does not matter"
+  ],
+  "answer": 1,
+  "why": "dp[i] checks dp[j] and s[j:i] in the dictionary; with dp[0] = False no word could ever start at index 0."
+ },
+ {
+  "q": "Partition equal subset sum: the numbers add up to 23. What is the answer?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "False immediately: an odd total cannot split into two equal halves",
+   "Run DP with target 11",
+   "Run DP with target 12",
+   "True"
+  ],
+  "answer": 0,
+  "why": "Each half would be 11.5, impossible with integers. Only an even total needs the subset-sum DP for total / 2."
+ },
+ {
+  "q": "Java: counting paths in a big grid with `int[][] dp` and no modulo. What goes wrong?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Java throws an overflow exception",
+   "It runs out of memory",
+   "Counts pass 2³¹ − 1 and silently wrap to wrong (even negative) values",
+   "Nothing, int is unlimited"
+  ],
+  "answer": 2,
+  "why": "Java int overflow does not raise an error. Use long, and apply % MOD at every addition when the problem asks for it."
+ },
+ {
+  "q": "Interval DP (matrix chain, burst balloons): why loop over interval LENGTH from short to long?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "To save memory",
+   "Because i must be greater than j",
+   "It is only for printing order",
+   "dp[i][j] uses smaller intervals inside [i, j], so those must be ready first"
+  ],
+  "answer": 3,
+  "why": "Every split point k combines dp[i][k] and dp[k][j], both shorter than [i, j]."
+ }
+]

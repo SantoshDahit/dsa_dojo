@@ -1,0 +1,1 @@
+[{"in":"5\n1\n2\n15\n17\n97\n","out":"NO\nYES\nNO\nYES\nYES"},{"in":"3\n999999999989\n1000000000000\n4\n","out":"YES\nNO\nNO"},{"in":"4\n3\n9\n25\n49\n","out":"YES\nNO\nNO\nNO"}]

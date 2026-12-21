@@ -1,0 +1,145 @@
+[
+ {
+  "q": "What does this print?",
+  "code": "n = -1234\nsign = -1 if n < 0 else 1\nn = abs(n)\nr = 0\nwhile n:\n    r = r * 10 + n % 10\n    n //= 10\nprint(sign * r)",
+  "stdin": "",
+  "options": [
+   "4321",
+   "-4321",
+   "1234",
+   "0"
+  ],
+  "answer": 1,
+  "why": "Work on abs(n), build the reversed number with r * 10 + digit, then put the sign back."
+ },
+ {
+  "q": "In Python `-7 // 2` is -4. What is `-7 / 2` in Java with ints?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "-3",
+   "-4",
+   "-3.5",
+   "3"
+  ],
+  "answer": 0,
+  "why": "Java integer division truncates toward zero; Python // floors toward minus infinity."
+ },
+ {
+  "q": "What does this print?",
+  "code": "n = 64\nprint(n > 0 and n & (n - 1) == 0)",
+  "stdin": "",
+  "options": [
+   "Error",
+   "False",
+   "0",
+   "True"
+  ],
+  "answer": 3,
+  "why": "n & (n - 1) clears the lowest set bit; it is 0 only when n has exactly one set bit (n > 0)."
+ },
+ {
+  "q": "What does this print?",
+  "code": "n = 13\nc = 0\nwhile n:\n    n &= n - 1\n    c += 1\nprint(c)",
+  "stdin": "",
+  "options": [
+   "2",
+   "1",
+   "3",
+   "4"
+  ],
+  "answer": 2,
+  "why": "13 is 1101 in binary; each n &= n - 1 removes one set bit, so the loop runs 3 times."
+ },
+ {
+  "q": "What is the time of Euclid's GCD, `gcd(a, b) = gcd(b, a % b)`?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(min(a, b))",
+   "O(log(min(a, b)))",
+   "O(a * b)",
+   "O(sqrt(a))"
+  ],
+  "answer": 1,
+  "why": "The numbers shrink at least by half every two steps, so it is logarithmic."
+ },
+ {
+  "q": "Sieve of Eratosthenes up to n: where can the inner loop for prime p START crossing out?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "p * p",
+   "2 * p",
+   "p + 1",
+   "n / p"
+  ],
+  "answer": 0,
+  "why": "Smaller multiples k * p with k < p were already crossed out by the smaller prime factor k."
+ },
+ {
+  "q": "What does this print?",
+  "code": "n = 60\nf = []\nd = 2\nwhile d * d <= n:\n    while n % d == 0:\n        f.append(d)\n        n //= d\n    d += 1\nif n > 1:\n    f.append(n)\nprint(f)",
+  "stdin": "",
+  "options": [
+   "[60]",
+   "[2, 3, 5]",
+   "[2, 2, 3, 5, 1]",
+   "[2, 2, 3, 5]"
+  ],
+  "answer": 3,
+  "why": "Divide out each d while it divides n, up to sqrt(n); whatever is left above 1 is a prime factor."
+ },
+ {
+  "q": "Is 153 an Armstrong number (sum of each digit raised to the number of digits)?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "No, 1 + 5 + 3 = 9",
+   "No, digits must be even",
+   "Yes, 1^3 + 5^3 + 3^3 = 153",
+   "Yes, because it is odd"
+  ],
+  "answer": 2,
+  "why": "1 + 125 + 27 = 153, so it equals itself."
+ },
+ {
+  "q": "nCr modulo a prime p, for many queries with n up to 10^6. What is the usual method?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Compute n! exactly then divide",
+   "Precompute factorials and inverse factorials mod p (Fermat: a^(p-2))",
+   "Pascal's triangle up to 10^6 rows",
+   "Floating point and round"
+  ],
+  "answer": 1,
+  "why": "Division mod p becomes multiplying by an inverse; with tables each query is O(1)."
+ },
+ {
+  "q": "What does this print?",
+  "code": "n = 100\nz = 0\np = 5\nwhile p <= n:\n    z += n // p\n    p *= 5\nprint(z)",
+  "stdin": "",
+  "options": [
+   "24",
+   "4",
+   "2",
+   "6"
+  ],
+  "answer": 0,
+  "why": "Trailing zeros of n! count factors of 5: 100//5 + 100//25 = 20 + 4."
+ },
+ {
+  "q": "In Java, `a * b % MOD` with `int a, b` near 10^9 gives wrong answers. The fix is…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Use float",
+   "Use Math.abs",
+   "Write a * (b % MOD)",
+   "Use (long) a * b % MOD"
+  ],
+  "answer": 3,
+  "why": "a * b overflows int before % runs; cast one side to long first."
+ }
+]

@@ -1,0 +1,119 @@
+[
+ {
+  "q": "Python: `i = 1` then `while i < n: i *= 2`. Java: `for (int i = 1; i < n; i *= 2)`. What is the time complexity?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(n²)",
+   "O(n)",
+   "O(log n)",
+   "O(n log n)"
+  ],
+  "answer": 2,
+  "why": "i doubles each step (1, 2, 4, 8, …), so the loop runs about log₂ n times."
+ },
+ {
+  "q": "What does this print?",
+  "code": "n = 1000\ni = 1\nc = 0\nwhile i < n:\n    i *= 2\n    c += 1\nprint(c)",
+  "stdin": "",
+  "options": [
+   "10",
+   "100",
+   "1000",
+   "500"
+  ],
+  "answer": 0,
+  "why": "This is the same loop: doubling from 1 until reaching 1000 takes 10 steps (2¹⁰ = 1024). That is O(log n)."
+ },
+ {
+  "q": "A loop over n items, and inside it a binary search. What is the total?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(n)",
+   "O(n log n)",
+   "O(log n)",
+   "O(n²)"
+  ],
+  "answer": 1,
+  "why": "n times O(log n) = O(n log n)."
+ },
+ {
+  "q": "Two separate loops, one after the other, each over n items. What is the total?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(n²)",
+   "O(2ⁿ)",
+   "O(n)",
+   "O(log n)"
+  ],
+  "answer": 2,
+  "why": "n + n = 2n, and constants are dropped: O(n). Only nested loops multiply."
+ },
+ {
+  "q": "What does this print?",
+  "code": "n = 10\nc = 0\nfor i in range(n):\n    for j in range(i + 1, n):\n        c += 1\nprint(c)",
+  "stdin": "",
+  "options": [
+   "10",
+   "45",
+   "100",
+   "55"
+  ],
+  "answer": 1,
+  "why": "Every pair (i < j) once: 10 × 9 / 2 = 45 — the n(n−1)/2 behind O(n²)."
+ },
+ {
+  "q": "n ≤ 20. Which approach is acceptable?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Only O(n)",
+   "Trying all subsets, O(2ⁿ)",
+   "Only O(log n)",
+   "None, n is too big"
+  ],
+  "answer": 1,
+  "why": "2²⁰ ≈ 10⁶ steps — fine. Small limits like n ≤ 20 are a hint to try all subsets."
+ },
+ {
+  "q": "`if x in my_list` inside a loop over n items. What is the total for big n?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(n)",
+   "O(n²)",
+   "O(log n)",
+   "O(1)"
+  ],
+  "answer": 1,
+  "why": "`in` on a list is O(n), done n times → O(n²). Switch to a set to get O(n)."
+ },
+ {
+  "q": "What extra space does `has_pair_fast` (the set version) use?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(1)",
+   "O(log n)",
+   "O(n)",
+   "O(n²)"
+  ],
+  "answer": 2,
+  "why": "The set can hold up to n values: we trade O(n) memory for O(n) time instead of O(n²)."
+ },
+ {
+  "q": "Sorting with `sorted()` / `Arrays.sort()` costs…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(n)",
+   "O(n log n)",
+   "O(n²) always",
+   "O(1)"
+  ],
+  "answer": 1,
+  "why": "General-purpose sorting is O(n log n); fine for n up to about 10⁶."
+ }
+]

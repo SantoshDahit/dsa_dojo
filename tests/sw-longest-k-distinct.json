@@ -1,0 +1,1 @@
+[{"in":"eceba\n2\n","out":"3"},{"in":"aa\n1\n","out":"2"},{"in":"a\n3\n","out":"1"},{"in":"abcabcabc\n2\n","out":"2"},{"in":"aabacbebebe\n3\n","out":"7"},{"in":"abcdef\n26\n","out":"6"},{"in":"abaccc\n2\n","out":"4"}]

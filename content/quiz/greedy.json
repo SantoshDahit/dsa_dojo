@@ -1,0 +1,145 @@
+[
+ {
+  "q": "What does this print? (g = greed of children, s = cookie sizes)",
+  "code": "g = [1, 2, 3]\ns = [1, 1]\ng.sort()\ns.sort()\ni = 0\nfor c in s:\n    if i < len(g) and c >= g[i]:\n        i += 1\nprint(i)",
+  "stdin": "",
+  "options": [
+   "2",
+   "1",
+   "3",
+   "0"
+  ],
+  "answer": 1,
+  "why": "Sorted: both cookies are size 1, so only the child with greed 1 can be satisfied."
+ },
+ {
+  "q": "What does this print? (minimum arrows to burst balloons)",
+  "code": "pts = [[10, 16], [2, 8], [1, 6], [7, 12]]\npts.sort(key=lambda p: p[1])\narrows, end = 0, float('-inf')\nfor a, b in pts:\n    if a > end:\n        arrows += 1\n        end = b\nprint(arrows)",
+  "stdin": "",
+  "options": [
+   "1",
+   "3",
+   "4",
+   "2"
+  ],
+  "answer": 3,
+  "why": "Sorted by end: shoot at 6 (bursts [1,6] and [2,8]), then at 12 (bursts [7,12] and [10,16])."
+ },
+ {
+  "q": "Most greedy interval problems are 'sort, then one pass'. Their time complexity is…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(n log n)",
+   "O(n)",
+   "O(n²)",
+   "O(2ⁿ)"
+  ],
+  "answer": 0,
+  "why": "The sort dominates; the single pass afterwards is O(n)."
+ },
+ {
+  "q": "Gas station circuit: going from start s, the tank goes below 0 right after station i. Where should the next try start?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "At s + 1",
+   "At i",
+   "At i + 1",
+   "At 0 again"
+  ],
+  "answer": 2,
+  "why": "Any start between s and i would arrive at i with even less fuel, so all of them fail too; skip straight to i + 1."
+ },
+ {
+  "q": "What does this print? (fewest jumps to reach the end)",
+  "code": "a = [2, 3, 1, 1, 4]\njumps = end = far = 0\nfor i in range(len(a) - 1):\n    far = max(far, i + a[i])\n    if i == end:\n        jumps += 1\n        end = far\nprint(jumps)",
+  "stdin": "",
+  "options": [
+   "3",
+   "1",
+   "2",
+   "4"
+  ],
+  "answer": 2,
+  "why": "From index 0 the first jump can reach up to index 2; from there the farthest reach is 4 (the end). Two jumps: 0→1→4."
+ },
+ {
+  "q": "What does this print? (minimum railway platforms)",
+  "code": "arr = [900, 940, 950, 1100, 1500, 1800]\ndep = [910, 1200, 1120, 1130, 1900, 2000]\narr.sort()\ndep.sort()\ni = j = cur = best = 0\nwhile i < len(arr):\n    if arr[i] <= dep[j]:\n        cur += 1\n        i += 1\n    else:\n        cur -= 1\n        j += 1\n    best = max(best, cur)\nprint(best)",
+  "stdin": "",
+  "options": [
+   "3",
+   "2",
+   "4",
+   "6"
+  ],
+  "answer": 0,
+  "why": "Between 11:00 and 11:20 the trains of 9:40, 9:50 and 11:00 are all at the station, so 3 platforms are needed."
+ },
+ {
+  "q": "Partition labels: you stored the last index of every letter. While scanning, you close a part when…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "the letter changes",
+   "you see a vowel",
+   "the part has 26 letters",
+   "i equals the largest last-index seen in the current part"
+  ],
+  "answer": 3,
+  "why": "Every letter inside the part must end inside it; once i reaches the farthest last-index, nothing crosses the cut."
+ },
+ {
+  "q": "Candy problem: why does the standard solution do one pass left→right AND one pass right→left?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "To sort the ratings",
+   "Each pass fixes one neighbour rule; taking the max of both satisfies left and right neighbours",
+   "The second pass only checks the answer",
+   "One pass is enough; the second is for speed"
+  ],
+  "answer": 1,
+  "why": "Left→right handles 'higher than left neighbour', right→left handles 'higher than right neighbour'."
+ },
+ {
+  "q": "Lemonade change: a customer pays $20, you hold one $10 and three $5. Which change should you give?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "$10 + $5",
+   "$5 + $5 + $5",
+   "Either, it never matters",
+   "Refuse the sale"
+  ],
+  "answer": 0,
+  "why": "$5 bills can pay change for both $10 and $20 customers, so keep them and spend the $10 first."
+ },
+ {
+  "q": "Java: sorting intervals with `(a, b) -> a[1] - b[1]` gives a wrong order for some inputs. Why?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Lambdas cannot sort arrays",
+   "It sorts by start, not end",
+   "a[1] - b[1] can overflow int for big or negative values; use Integer.compare(a[1], b[1])",
+   "Java sorts descending by default"
+  ],
+  "answer": 2,
+  "why": "With values near ±2·10⁹ the subtraction wraps around and flips the sign of the comparison."
+ },
+ {
+  "q": "Job sequencing with deadlines (each job takes 1 day). The greedy rule is…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Take jobs by earliest deadline only",
+   "Take jobs by lowest profit first",
+   "Put each job on day 1 if free",
+   "Take jobs by highest profit; put each in the LATEST free day ≤ its deadline"
+  ],
+  "answer": 3,
+  "why": "Profit first keeps the best jobs; the latest free slot leaves earlier days open for jobs with tighter deadlines."
+ }
+]

@@ -1,0 +1,119 @@
+[
+ {
+  "q": "What does this print?",
+  "code": "d = {'a': 1}\nprint(d['b'])",
+  "stdin": "",
+  "options": [
+   "0",
+   "None",
+   "Error",
+   "1"
+  ],
+  "answer": 2,
+  "why": "Reading a missing key with `d[key]` raises KeyError. Use `d.get(key, 0)` for a default."
+ },
+ {
+  "q": "What does this print?",
+  "code": "from collections import Counter\nprint(Counter('banana').most_common(1))",
+  "stdin": "",
+  "options": [
+   "[('a', 3)]",
+   "[('n', 2)]",
+   "[('b', 1)]",
+   "{'a': 3}"
+  ],
+  "answer": 0,
+  "why": "`most_common(1)` returns the single most frequent item with its count, as a list of pairs."
+ },
+ {
+  "q": "What does this print?",
+  "code": "nums = [2, 7, 11]\nseen = {}\nfor i, x in enumerate(nums):\n    if 9 - x in seen:\n        print([seen[9 - x], i])\n    seen[x] = i",
+  "stdin": "",
+  "options": [
+   "[0, 1]",
+   "[1, 0]",
+   "[1, 2]",
+   "None"
+  ],
+  "answer": 0,
+  "why": "Two-sum with a map: when x = 7 we look up 9 - 7 = 2, which was seen at index 0."
+ },
+ {
+  "q": "What does this print?",
+  "code": "print({1, 2, 3} & {2, 3, 4})",
+  "stdin": "",
+  "options": [
+   "{1, 2, 3, 4}",
+   "{2, 3}",
+   "{1, 4}",
+   "{1}"
+  ],
+  "answer": 1,
+  "why": "`&` is set intersection: values in both sets."
+ },
+ {
+  "q": "What does this print?",
+  "code": "d = {}\nd['a'] = 1\nd['a'] = 2\nprint(d)",
+  "stdin": "",
+  "options": [
+   "{'a': 1}",
+   "{'a': 2}",
+   "{'a': [1, 2]}",
+   "Error"
+  ],
+  "answer": 1,
+  "why": "Keys are unique: setting the same key again overwrites the old value."
+ },
+ {
+  "q": "Java: you need the keys of a map printed in sorted order. Which map do you use?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "HashMap",
+   "LinkedHashMap",
+   "TreeMap",
+   "ArrayList"
+  ],
+  "answer": 2,
+  "why": "TreeMap keeps keys sorted. HashMap has no order; LinkedHashMap keeps insertion order."
+ },
+ {
+  "q": "What does this print?",
+  "code": "from collections import defaultdict\ng = defaultdict(list)\nfor w in ['ant', 'bee', 'ape']:\n    g[w[0]].append(w)\nprint(dict(g))",
+  "stdin": "",
+  "options": [
+   "{'a': ['ant'], 'b': ['bee']}",
+   "{'a': ['ant', 'ape'], 'b': ['bee']}",
+   "{'a': 'ape', 'b': 'bee'}",
+   "Error"
+  ],
+  "answer": 1,
+  "why": "defaultdict(list) creates an empty list for a new key, so you can group items with append."
+ },
+ {
+  "q": "Problem: \"return the first character that does not repeat\". What is the best plan?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Sort the string",
+   "Count with a map, then scan the string again for count 1",
+   "Nested loops comparing every pair",
+   "Use a set only"
+  ],
+  "answer": 1,
+  "why": "One pass to count, one pass to find the first with count 1: O(n). A set alone cannot tell you how many times."
+ },
+ {
+  "q": "Why is `x in my_list` slow compared with `x in my_set` for big data?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Lists are sorted",
+   "A list is checked item by item, O(n); a set uses hashing, O(1) average",
+   "Sets use binary search",
+   "There is no difference"
+  ],
+  "answer": 1,
+  "why": "A list has to compare against each item; a set jumps to the right bucket using the hash."
+ }
+]

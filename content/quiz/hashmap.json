@@ -1,0 +1,145 @@
+[
+ {
+  "q": "Two Sum (unsorted, return indices). What is the standard one-pass approach?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Sort and use two pointers",
+   "For each x, check if target - x is already in a map of value -> index, then add x",
+   "Nested loops",
+   "Binary search for each x"
+  ],
+  "answer": 1,
+  "why": "Checking before inserting avoids using the same element twice and keeps it O(n)."
+ },
+ {
+  "q": "What does this print?",
+  "code": "nums = [3, 2, 4, 7]\nseen = {}\nfor i, x in enumerate(nums):\n    if 6 - x in seen:\n        print([seen[6 - x], i])\n        break\n    seen[x] = i",
+  "stdin": "",
+  "options": [
+   "[1, 2]",
+   "[0, 3]",
+   "[0, 1]",
+   "[2, 3]"
+  ],
+  "answer": 0,
+  "why": "At i = 2 (value 4), 6 - 4 = 2 was seen at index 1."
+ },
+ {
+  "q": "What is the average and worst-case time of one lookup in a hash map?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(n) average, O(1) worst",
+   "O(log n) average and worst",
+   "O(1) always",
+   "O(1) average, O(n) worst"
+  ],
+  "answer": 3,
+  "why": "Usually O(1), but many keys in the same bucket can make one lookup slow (Java 8+ trees big buckets: O(log n))."
+ },
+ {
+  "q": "What does this print?",
+  "code": "cnt = {}\nfor c in 'aba':\n    cnt[c] = cnt.get(c, 0) + 1\nprint(cnt)",
+  "stdin": "",
+  "options": [
+   "{'a': 1, 'b': 1}",
+   "{'b': 1, 'a': 2}",
+   "{'a': 2, 'b': 1}",
+   "Error"
+  ],
+  "answer": 2,
+  "why": "get(c, 0) + 1 counts each letter; dicts keep insertion order."
+ },
+ {
+  "q": "Isomorphic strings: why do you need TWO maps (s->t and t->s)?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "One map is slower",
+   "To stop two different letters of s mapping to the same letter of t",
+   "Because strings are immutable",
+   "To handle uppercase letters"
+  ],
+  "answer": 1,
+  "why": "With only s->t, 'ab' -> 'cc' would pass; the reverse map catches that 'c' is already taken."
+ },
+ {
+  "q": "Which of these can NOT be a key in a Python dict?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "[1, 2]",
+   "'abc'",
+   "(1, 2)",
+   "frozenset({1})"
+  ],
+  "answer": 0,
+  "why": "Keys must be hashable; lists are mutable, so they are not. Use a tuple instead."
+ },
+ {
+  "q": "What does this print?",
+  "code": "a = [1, 1, 1]\nk = 2\ncnt = {0: 1}\ns = res = 0\nfor x in a:\n    s += x\n    res += cnt.get(s - k, 0)\n    cnt[s] = cnt.get(s, 0) + 1\nprint(res)",
+  "stdin": "",
+  "options": [
+   "4",
+   "3",
+   "1",
+   "2"
+  ],
+  "answer": 3,
+  "why": "Prefix sums are 1, 2, 3. At prefix 2 we find prefix 0, at prefix 3 we find prefix 1: two subarrays [1, 1]."
+ },
+ {
+  "q": "Count subarrays with XOR equal to K using a prefix map. You look up which key at each step?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "prefix - K",
+   "prefix + K",
+   "prefix ^ K",
+   "K - prefix"
+  ],
+  "answer": 2,
+  "why": "If pre[j] ^ pre[i] = K then pre[i] = pre[j] ^ K, since XOR undoes itself."
+ },
+ {
+  "q": "Longest subarray with sum K using a prefix map (numbers may be negative). When should you store a prefix sum in the map?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Every time, overwriting the old index",
+   "Only the first time you see it",
+   "Only when it is positive",
+   "Only when it equals K"
+  ],
+  "answer": 1,
+  "why": "Keeping the earliest index makes the subarray as long as possible."
+ },
+ {
+  "q": "In Java, you use `Integer` values from a `HashMap` and compare them with `==`. Counts of 1000 and 1000 compare as…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "possibly false, because == compares Integer objects",
+   "always true",
+   "a compile error",
+   "always false"
+  ],
+  "answer": 0,
+  "why": "Integer caches only -128..127; bigger values are different objects. Use .equals() or unbox to int."
+ },
+ {
+  "q": "What does this print?",
+  "code": "from collections import Counter\nnote, mag = 'abb', 'abc'\nprint(not (Counter(note) - Counter(mag)))",
+  "stdin": "",
+  "options": [
+   "True",
+   "Error",
+   "2",
+   "False"
+  ],
+  "answer": 3,
+  "why": "Counter subtraction keeps only positive counts; the note needs 'b' twice but the magazine has one, so {'b': 1} is left and the result is False."
+ }
+]

@@ -1,0 +1,1 @@
+[{"in":"5\ndeposit 100\nwithdraw 30\nbalance\nwithdraw 100\nbalance\n","out":"70\nINSUFFICIENT\n70"},{"in":"3\nbalance\nwithdraw 1\nbalance\n","out":"0\nINSUFFICIENT\n0"},{"in":"4\ndeposit 5\ndeposit 7\nwithdraw 12\nbalance\n","out":"0"}]

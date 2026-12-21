@@ -1,0 +1,145 @@
+[
+ {
+  "q": "Which approach fits: 'return the largest value on each level of a binary tree'?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Inorder DFS",
+   "BFS level by level (queue, one level per round)",
+   "Binary search on values",
+   "Sort all values first"
+  ],
+  "answer": 1,
+  "why": "Level questions map to BFS: each round of the queue is exactly one level, so you can take the max of that round."
+ },
+ {
+  "q": "Maximum depth by recursion on a tree with n nodes. What extra space does the call stack use in the WORST case?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(1)",
+   "O(log n)",
+   "O(n log n)",
+   "O(n)"
+  ],
+  "answer": 3,
+  "why": "The stack holds one frame per level. A skewed tree (a 'linked list') has n levels, so O(n); only a balanced tree gives O(log n)."
+ },
+ {
+  "q": "What does this print?",
+  "code": "class N:\n    def __init__(s, v, l=None, r=None):\n        s.val, s.left, s.right = v, l, r\ndef ino(n, out):\n    if n:\n        ino(n.left, out)\n        out.append(n.val)\n        ino(n.right, out)\nroot = N(4, N(2, N(1), N(3)), N(6))\nout = []\nino(root, out)\nprint(out)",
+  "stdin": "",
+  "options": [
+   "[1, 2, 3, 4, 6]",
+   "[4, 2, 1, 3, 6]",
+   "[1, 3, 2, 6, 4]",
+   "[4, 2, 6, 1, 3]"
+  ],
+  "answer": 0,
+  "why": "Inorder visits left, node, right. On a BST that gives the values in sorted order."
+ },
+ {
+  "q": "What does this print? (diameter = edges on the longest path)",
+  "code": "class N:\n    def __init__(s, v, l=None, r=None):\n        s.val, s.left, s.right = v, l, r\nbest = 0\ndef h(n):\n    global best\n    if n is None:\n        return 0\n    l, r = h(n.left), h(n.right)\n    best = max(best, l + r)\n    return 1 + max(l, r)\nroot = N(1, N(2, N(4), N(5)), N(3))\nh(root)\nprint(best)",
+  "stdin": "",
+  "options": [
+   "2",
+   "4",
+   "3",
+   "5"
+  ],
+  "answer": 2,
+  "why": "At the root, left height is 2 and right height is 1, so the longest path 4-2-1-3 has 2 + 1 = 3 edges."
+ },
+ {
+  "q": "A BST check only tests `node.left.val < node.val < node.right.val` at every node. What is wrong?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Nothing, it is correct",
+   "It fails only on an empty tree",
+   "It ignores ancestors: a deep node in the left subtree can still be bigger than the root",
+   "It is correct but O(n²)"
+  ],
+  "answer": 2,
+  "why": "Every node must lie in a (low, high) range given by all its ancestors. Pass the range down, or check that inorder is strictly increasing."
+ },
+ {
+  "q": "LCA of 2 and 4 in a BST. You are at node 6. What do you do next?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Go left, because both values are smaller than 6",
+   "Return 6",
+   "Go right",
+   "Search both subtrees"
+  ],
+  "answer": 0,
+  "why": "In a BST, if both values are smaller go left, if both are bigger go right; the first node that splits them (or equals one) is the LCA."
+ },
+ {
+  "q": "K-th smallest in a BST with iterative inorder that stops at the k-th pop. Time cost? (h = height)",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(n log n)",
+   "O(k log n)",
+   "O(1)",
+   "O(h + k)"
+  ],
+  "answer": 3,
+  "why": "You walk down h nodes to the smallest value, then pop k nodes; you never touch the rest of the tree."
+ },
+ {
+  "q": "Preorder = [3, 9, 20, 15, 7], inorder = [9, 3, 15, 20, 7]. How many nodes are in the root's LEFT subtree?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "0",
+   "1",
+   "2",
+   "3"
+  ],
+  "answer": 1,
+  "why": "Preorder's first value 3 is the root. In inorder, everything left of 3 ([9]) is the left subtree, so 1 node."
+ },
+ {
+  "q": "Checking 'balanced' by calling a separate height() at every node. Worst-case time on a skewed tree?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(n²)",
+   "O(n)",
+   "O(log n)",
+   "O(n log n)"
+  ],
+  "answer": 0,
+  "why": "Each height() walks a whole subtree, and you call it n times. Return height and use -1 for 'unbalanced' in one pass to get O(n)."
+ },
+ {
+  "q": "What does this print? (right side view)",
+  "code": "class N:\n    def __init__(s, v, l=None, r=None):\n        s.val, s.left, s.right = v, l, r\nfrom collections import deque\nroot = N(1, N(2, None, N(5)), N(3))\nres = []\nq = deque([root])\nwhile q:\n    k = len(q)\n    for i in range(k):\n        n = q.popleft()\n        if i == k - 1:\n            res.append(n.val)\n        if n.left:\n            q.append(n.left)\n        if n.right:\n            q.append(n.right)\nprint(res)",
+  "stdin": "",
+  "options": [
+   "[1, 2, 5]",
+   "[1, 3]",
+   "[1, 3, 5]",
+   "[1, 2, 3, 5]"
+  ],
+  "answer": 2,
+  "why": "BFS level by level and keep the last node of each level: level 0 → 1, level 1 → 3, level 2 → 5 (even though 5 hangs on the left side)."
+ },
+ {
+  "q": "Maximum path sum: a solution starts with `best = 0`. On a tree that is just one node with value -3 it returns 0. What is the fix?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Start best at 1",
+   "Skip negative nodes",
+   "Use BFS instead of DFS",
+   "Start best at -infinity (or root.val)"
+  ],
+  "answer": 3,
+  "why": "The path must contain at least one node. With best = 0 an all-negative tree wrongly reports 0 instead of the largest single value."
+ }
+]

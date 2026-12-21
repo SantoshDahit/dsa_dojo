@@ -1,0 +1,145 @@
+[
+ {
+  "q": "Which approach fits: \"Given a SORTED list, return True if two different items sum to t\" using O(1) extra space?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Two pointers from both ends",
+   "Sliding window of fixed size",
+   "Nested loops over all pairs",
+   "A min-heap of all items"
+  ],
+  "answer": 0,
+  "why": "Sorted order lets you move l up when the sum is too small and r down when it is too big, so one pass in O(n) time and O(1) space."
+ },
+ {
+  "q": "What does this print?",
+  "code": "a = [-4, -1, 0, 3]\nres = [0] * len(a)\nl, r, w = 0, len(a) - 1, len(a) - 1\nwhile l <= r:\n    if abs(a[l]) > abs(a[r]):\n        res[w] = a[l] * a[l]\n        l += 1\n    else:\n        res[w] = a[r] * a[r]\n        r -= 1\n    w -= 1\nprint(res)",
+  "stdin": "",
+  "options": [
+   "[0, 1, 9, 16]",
+   "[16, 9, 1, 0]",
+   "[0, 1, 16, 9]",
+   "[1, 0, 9, 16]"
+  ],
+  "answer": 0,
+  "why": "The larger absolute value at either end gives the largest square; it is written at the back, moving toward the front."
+ },
+ {
+  "q": "What does this print?",
+  "code": "a = [1, 3, 2, 3, 4]\nw = 0\nfor x in a:\n    if x != 3:\n        a[w] = x\n        w += 1\nprint(w)",
+  "stdin": "",
+  "options": [
+   "4",
+   "2",
+   "3",
+   "5"
+  ],
+  "answer": 2,
+  "why": "w counts the kept items: 1, 2, 4 are kept (both 3s are skipped), so w = 3."
+ },
+ {
+  "q": "Dutch flag sort with pointers low, mid, high. a[mid] == 2. What is the next step?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Swap a[mid] and a[low], then low += 1 and mid += 1",
+   "Swap a[mid] and a[high], then high -= 1 (mid stays)",
+   "mid += 1 only",
+   "Swap a[mid] and a[high], then high -= 1 and mid += 1"
+  ],
+  "answer": 1,
+  "why": "The value swapped in from high has not been checked yet, so mid must stay where it is."
+ },
+ {
+  "q": "Trapping rain water with two pointers: left_max = 4, right_max = 2, and l < r. Which side do you process next?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "The left side, because left_max is bigger",
+   "Both sides at once",
+   "The right side, because right_max is smaller",
+   "Neither; you need prefix arrays"
+  ],
+  "answer": 2,
+  "why": "Water at r is limited by right_max (the smaller wall), and a taller wall is known to exist on the left, so r can be finished safely."
+ },
+ {
+  "q": "3Sum on a sorted list: you found a triple at (i, l, r). Why do you skip equal values of a[l] after moving l?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "To avoid adding the same triple twice",
+   "To keep the list sorted",
+   "To make the time O(n)",
+   "Because equal values can never be part of an answer"
+  ],
+  "answer": 0,
+  "why": "Equal neighbours would build the exact same triple again; skipping them keeps the answer list unique."
+ },
+ {
+  "q": "What are the time and extra space of \"Is s a subsequence of t?\" using one pointer in each string?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(len(s) * len(t)) time, O(1) space",
+   "O(len(t)) time, O(len(s)) space",
+   "O(len(s) + len(t)) time, O(1) space",
+   "O(log len(t)) time, O(1) space"
+  ],
+  "answer": 2,
+  "why": "Each pointer only moves forward, so the total steps are at most len(s) + len(t), with no extra list."
+ },
+ {
+  "q": "What does this print?",
+  "code": "s, t = 'abc', 'ahbgdc'\ni = 0\nfor ch in t:\n    if i < len(s) and s[i] == ch:\n        i += 1\nprint(i == len(s))",
+  "stdin": "",
+  "options": [
+   "False",
+   "True",
+   "Error",
+   "None"
+  ],
+  "answer": 1,
+  "why": "Pointer i moves forward in 'abc' each time a letter matches in t: a, b and c all appear in order."
+ },
+ {
+  "q": "A palindrome check does `l, r = 0, len(s) - 1`, then `while l < r: ...`, then `return True`. It is called with the empty string \"\". What happens?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "IndexError on s[-1]",
+   "Returns False",
+   "Infinite loop",
+   "Returns True"
+  ],
+  "answer": 3,
+  "why": "r is -1, so l < r is false right away and the string is never read. It returns True, which is correct for an empty string."
+ },
+ {
+  "q": "In Java, `int sum = a[l] + a[r];` with a[l] = 2_000_000_000 and a[r] = 2_000_000_000. What is the problem?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Nothing, Java ints grow like Python ints",
+   "The sum overflows and becomes negative",
+   "It throws ArithmeticException",
+   "The compiler rejects it"
+  ],
+  "answer": 1,
+  "why": "Java int is 32-bit (max about 2.1 billion). Use `long sum = (long) a[l] + a[r];`. Python ints never overflow."
+ },
+ {
+  "q": "Boats to save people (at most 2 people per boat, weight limit L): after sorting, what do the two pointers do each step?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Always put the heaviest person in a boat; add the lightest too if they fit",
+   "Pair the two lightest people",
+   "Pair the two heaviest people",
+   "Put each person in a separate boat"
+  ],
+  "answer": 0,
+  "why": "The heaviest person must go somewhere; pairing them with the lightest is the best chance to share. r -= 1 always, l += 1 only if they fit."
+ }
+]

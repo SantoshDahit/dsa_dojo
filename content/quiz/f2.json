@@ -1,0 +1,119 @@
+[
+ {
+  "q": "What does this print?",
+  "code": "print(-9 // 2, -9 % 2)",
+  "stdin": "",
+  "options": [
+   "-4 1",
+   "-4 -1",
+   "-5 1",
+   "-5 -1"
+  ],
+  "answer": 2,
+  "why": "Python `//` rounds down (toward minus infinity): -9 // 2 = -5, and -9 % 2 = 1 so that -5*2 + 1 = -9."
+ },
+ {
+  "q": "Java: what does `System.out.println(-7 / 2);` print?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "-4",
+   "-3",
+   "-3.5",
+   "-3.0"
+  ],
+  "answer": 1,
+  "why": "Java int division cuts off the decimals toward zero, so -3.5 becomes -3 (Python `//` gives -4)."
+ },
+ {
+  "q": "What does this print?",
+  "code": "n = 1234\nprint(n % 10, n // 10)",
+  "stdin": "",
+  "options": [
+   "4 123",
+   "1 234",
+   "4 1230",
+   "3 123"
+  ],
+  "answer": 0,
+  "why": "`n % 10` is the last digit (4); `n // 10` removes the last digit (123)."
+ },
+ {
+  "q": "What does this print?",
+  "code": "print(2 ** 3 ** 2)",
+  "stdin": "",
+  "options": [
+   "64",
+   "18",
+   "729",
+   "512"
+  ],
+  "answer": 3,
+  "why": "`**` is right-associative: 2 ** (3 ** 2) = 2 ** 9 = 512."
+ },
+ {
+  "q": "Java: `int x = 100000 * 100000;` What is stored in x?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "10000000000",
+   "A compile error",
+   "A wrong (overflowed) number",
+   "An exception is thrown"
+  ],
+  "answer": 2,
+  "why": "10¹⁰ is bigger than the int limit (~2.1×10⁹), so it overflows silently. Write `100000L * 100000` and use long."
+ },
+ {
+  "q": "What does this print?",
+  "code": "print(2 + 3 * 4)",
+  "stdin": "",
+  "options": [
+   "20",
+   "14",
+   "11",
+   "17"
+  ],
+  "answer": 1,
+  "why": "Multiplication happens before addition: 2 + (3 * 4) = 14."
+ },
+ {
+  "q": "Java: `double avg = 7 / 2;` What is avg?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "3.0",
+   "3.5",
+   "4.0",
+   "3"
+  ],
+  "answer": 0,
+  "why": "7 / 2 is int division first (3), then 3 is turned into 3.0. Use `7 / 2.0` or `(double) 7 / 2` to get 3.5."
+ },
+ {
+  "q": "What does this print?",
+  "code": "print(int(1.99))",
+  "stdin": "",
+  "options": [
+   "2.0",
+   "2",
+   "1.9",
+   "1"
+  ],
+  "answer": 3,
+  "why": "`int()` cuts off the decimals (toward zero); it does not round."
+ },
+ {
+  "q": "What does this print?",
+  "code": "print(-1 % 3)",
+  "stdin": "",
+  "options": [
+   "0",
+   "1",
+   "2",
+   "3"
+  ],
+  "answer": 2,
+  "why": "Python's % always gives a result with the sign of the divisor: -1 % 3 = 2. In Java -1 % 3 is -1."
+ }
+]

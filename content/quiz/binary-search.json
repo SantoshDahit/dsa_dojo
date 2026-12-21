@@ -1,0 +1,145 @@
+[
+ {
+  "q": "What does this print?",
+  "code": "from bisect import bisect_left\nprint(bisect_left([1, 3, 5, 5, 7], 5))",
+  "stdin": "",
+  "options": [
+   "3",
+   "2",
+   "1",
+   "4"
+  ],
+  "answer": 1,
+  "why": "bisect_left gives the first index whose value is >= 5: index 2."
+ },
+ {
+  "q": "What does this print?",
+  "code": "from bisect import bisect_right\nprint(bisect_right([1, 3, 5, 5, 7], 5))",
+  "stdin": "",
+  "options": [
+   "4",
+   "3",
+   "2",
+   "5"
+  ],
+  "answer": 0,
+  "why": "bisect_right gives the index just after the last 5, which is 4 (and 4 - bisect_left = 2 copies)."
+ },
+ {
+  "q": "In Java, why write `mid = lo + (hi - lo) / 2` instead of `(lo + hi) / 2`?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "It is faster",
+   "Java needs it for negative numbers only",
+   "It rounds up",
+   "lo + hi can overflow int when both are large"
+  ],
+  "answer": 3,
+  "why": "lo + hi can exceed 2^31 - 1; the difference form stays in range."
+ },
+ {
+  "q": "You use `while lo < hi: mid = (lo + hi) // 2; if ok(mid): lo = mid else: hi = mid - 1`. On lo = 4, hi = 5 with ok(4) true, what happens?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "It ends with lo = 5",
+   "It ends with lo = 4",
+   "Infinite loop: mid = 4 and lo stays 4",
+   "IndexError"
+  ],
+  "answer": 2,
+  "why": "When moving lo = mid, use the upper middle (lo + hi + 1) // 2, or the range never shrinks."
+ },
+ {
+  "q": "What does this print?",
+  "code": "n = 20\nlo, hi = 0, n\nwhile lo < hi:\n    mid = (lo + hi + 1) // 2\n    if mid * mid <= n:\n        lo = mid\n    else:\n        hi = mid - 1\nprint(lo)",
+  "stdin": "",
+  "options": [
+   "5",
+   "4",
+   "3",
+   "6"
+  ],
+  "answer": 1,
+  "why": "Find the largest m with m * m <= 20; 4 * 4 = 16 fits, 5 * 5 = 25 does not."
+ },
+ {
+  "q": "Minimum in a rotated sorted list (distinct values). You compare `a[mid]` with `a[hi]`. If `a[mid] > a[hi]`, the minimum is…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "strictly to the right of mid",
+   "at mid or to its left",
+   "at hi",
+   "at index 0"
+  ],
+  "answer": 0,
+  "why": "a[mid] > a[hi] means the drop (the rotation point) lies after mid, so lo = mid + 1."
+ },
+ {
+  "q": "What does this print?",
+  "code": "a = [4, 5, 6, 7, 0, 1, 2]\nlo, hi = 0, len(a) - 1\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if a[mid] > a[hi]:\n        lo = mid + 1\n    else:\n        hi = mid\nprint(lo)",
+  "stdin": "",
+  "options": [
+   "1",
+   "0",
+   "3",
+   "4"
+  ],
+  "answer": 3,
+  "why": "The minimum 0 is at index 4; the search narrows towards the drop point."
+ },
+ {
+  "q": "Koko eating bananas / ship packages: what makes 'binary search on the answer' work?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "The input list is sorted",
+   "The answer is always in the list",
+   "ok(x) is monotonic: if x works, every bigger x also works",
+   "n is small"
+  ],
+  "answer": 2,
+  "why": "A yes/no check that flips only once over the answer range lets you binary search that range."
+ },
+ {
+  "q": "Ship packages within D days. Checking one capacity costs O(n). With weights summing to S, the total time is…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(n * S)",
+   "O(n log S)",
+   "O(log n)",
+   "O(n^2)"
+  ],
+  "answer": 1,
+  "why": "About log S capacities are tried, each with one greedy pass."
+ },
+ {
+  "q": "Peak of a mountain list: if `a[mid] < a[mid + 1]`, where is the peak?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "To the right of mid",
+   "At mid",
+   "To the left of mid",
+   "At the last index"
+  ],
+  "answer": 0,
+  "why": "You are on the rising slope, so the peak is further right: lo = mid + 1."
+ },
+ {
+  "q": "Aggressive cows: you binary search the minimum distance d. For a fixed d, how do you check if all cows fit?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Try every subset of stalls",
+   "Use a heap of gaps",
+   "Place cows in the middle stalls",
+   "Sort stalls, place greedily: put a cow whenever the gap from the last cow is >= d"
+  ],
+  "answer": 3,
+  "why": "Greedy placement from the left uses as few stalls as possible for that d, so it answers yes/no correctly."
+ }
+]

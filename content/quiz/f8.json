@@ -1,0 +1,119 @@
+[
+ {
+  "q": "What does this print?",
+  "code": "class Account:\n    def __init__(self):\n        self.balance = 0\n    def deposit(self, a):\n        self.balance += a\n    def withdraw(self, a):\n        if a > self.balance:\n            return False\n        self.balance -= a\n        return True\nacc = Account()\nacc.deposit(100)\nprint(acc.withdraw(130), acc.balance)",
+  "stdin": "",
+  "options": [
+   "True 70",
+   "False 100",
+   "True 100",
+   "False 70"
+  ],
+  "answer": 1,
+  "why": "Withdrawing 130 from 100 is refused: the method returns False and the balance stays 100."
+ },
+ {
+  "q": "What does this print?",
+  "code": "class Counter:\n    def __init__(self):\n        self.n = 0\n    def inc(self):\n        self.n += 1\na = Counter()\nb = Counter()\na.inc()\na.inc()\nb.inc()\nprint(a.n, b.n)",
+  "stdin": "",
+  "options": [
+   "1 1",
+   "2 1",
+   "2 2",
+   "1 2"
+  ],
+  "answer": 1,
+  "why": "Each object has its own fields: `a` was incremented twice, `b` once."
+ },
+ {
+  "q": "What does this print?",
+  "code": "class C:\n    def __init__(self):\n        self.n = 0\n    def inc():\n        self.n += 1\nc = C()\nc.inc()\nprint(c.n)",
+  "stdin": "",
+  "options": [
+   "Error",
+   "0",
+   "None",
+   "5"
+  ],
+  "answer": 0,
+  "why": "`inc` forgot `self` as its first parameter, so calling `c.inc()` raises TypeError."
+ },
+ {
+  "q": "What does this print?",
+  "code": "class Point:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n    def __str__(self):\n        return f'({self.x}, {self.y})'\nprint(Point(1, 2))",
+  "stdin": "",
+  "options": [
+   "Point",
+   "(1, 2)",
+   "<Point object>",
+   "1 2"
+  ],
+  "answer": 1,
+  "why": "`__str__` decides what print shows for the object."
+ },
+ {
+  "q": "A design problem: \"a parking lot: park(car), leave(car), countFree()\". What should the fields be?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "One method per car",
+   "What the object must remember: capacity and the set of parked cars",
+   "Only a counter of calls",
+   "A print statement in each method"
+  ],
+  "answer": 1,
+  "why": "Fields = what must be remembered between calls; methods = what you can ask the object to do."
+ },
+ {
+  "q": "Java on this site: where do you put a helper class `Node`?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "In a separate file Node.java",
+   "In the same file, without `public` (or as `static class` inside Main)",
+   "As `public class Node` in the same file",
+   "Java does not allow helper classes"
+  ],
+  "answer": 1,
+  "why": "Only one public class (Main) per file. Other classes are package-private or nested static classes."
+ },
+ {
+  "q": "Java: `private long balance;` What does `private` mean?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "The field is constant",
+   "Only code inside the class can read or change it",
+   "It is shared by all objects",
+   "It is stored on disk"
+  ],
+  "answer": 1,
+  "why": "private hides the field; outside code goes through methods like deposit/getBalance."
+ },
+ {
+  "q": "What does this print?",
+  "code": "class Dog:\n    n = 0\n    def __init__(self):\n        Dog.n += 1\na = Dog()\nb = Dog()\nprint(a.n, b.n)",
+  "stdin": "",
+  "options": [
+   "1 1",
+   "2 2",
+   "1 2",
+   "2 1"
+  ],
+  "answer": 1,
+  "why": "`n` is a class variable shared by all objects, so both see 2 after two objects are created."
+ },
+ {
+  "q": "Java: `static` on a field means…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Each object has its own copy",
+   "One copy shared by the whole class",
+   "It cannot be changed",
+   "It is private"
+  ],
+  "answer": 1,
+  "why": "static belongs to the class, not to one object (Python: a class variable). `final` is what makes a value unchangeable."
+ }
+]

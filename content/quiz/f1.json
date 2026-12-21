@@ -1,0 +1,119 @@
+[
+ {
+  "q": "The input is `Minji`. What does this print?",
+  "code": "name = input()\nprint('Hello,', name)",
+  "stdin": "Minji",
+  "options": [
+   "Hello,Minji",
+   "Hello, Minji!",
+   "Hello, Minji",
+   "Hello Minji"
+  ],
+  "answer": 2,
+  "why": "print puts one space between items, so you get `Hello, Minji`."
+ },
+ {
+  "q": "What does this print?",
+  "code": "print(1, 2, 3, sep='-')",
+  "stdin": "",
+  "options": [
+   "1 2 3",
+   "1-2-3",
+   "123",
+   "1, 2, 3"
+  ],
+  "answer": 1,
+  "why": "`sep` replaces the default space between items."
+ },
+ {
+  "q": "What does this print?",
+  "code": "print('a', end='')\nprint('b')",
+  "stdin": "",
+  "options": [
+   "ab",
+   "a\nb",
+   "a b",
+   "a"
+  ],
+  "answer": 0,
+  "why": "`end=''` stops print from adding a new line, so `b` is printed right after `a`."
+ },
+ {
+  "q": "The input has two lines: `3` and `4`. What does this print?",
+  "code": "a = int(input())\nb = int(input())\nprint(a + b)",
+  "stdin": "3\n4",
+  "options": [
+   "34",
+   "12",
+   "Error",
+   "7"
+  ],
+  "answer": 3,
+  "why": "Each input() reads one line. Both are converted with int, so 3 + 4 = 7."
+ },
+ {
+  "q": "The input is `5 1 4`. What does this print?",
+  "code": "print(input().split())",
+  "stdin": "5 1 4",
+  "options": [
+   "[5, 1, 4]",
+   "10",
+   "['5', '1', '4']",
+   "514"
+  ],
+  "answer": 2,
+  "why": "split() gives a list of strings. Without map(int, ...) the items stay text."
+ },
+ {
+  "q": "The input is two lines: `3` and `10 20 30`. What does this print?",
+  "code": "import sys\ndata = sys.stdin.read().split()\nn = int(data[0])\nnums = list(map(int, data[1:1 + n]))\nprint(sum(nums))",
+  "stdin": "3\n10 20 30",
+  "options": [
+   "3",
+   "60",
+   "10",
+   "63"
+  ],
+  "answer": 1,
+  "why": "data = ['3', '10', '20', '30']; n = 3 and the next 3 numbers add to 60. Lines do not matter when you read everything at once."
+ },
+ {
+  "q": "What does this print?",
+  "code": "a = [1, 2, 3]\nprint(*a)",
+  "stdin": "",
+  "options": [
+   "1 2 3",
+   "[1, 2, 3]",
+   "123",
+   "(1, 2, 3)"
+  ],
+  "answer": 0,
+  "why": "The `*` unpacks the list into separate items, and print puts spaces between them."
+ },
+ {
+  "q": "Java: you read a number with `sc.nextInt()` and then call `sc.nextLine()` to read a name on the next line. What usually happens?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "It reads the name correctly",
+   "It throws an exception",
+   "It skips the next two lines",
+   "It returns an empty string"
+  ],
+  "answer": 3,
+  "why": "nextInt() leaves the end of the line unread, so the next nextLine() returns the rest of that line: an empty string. Call nextLine() once more to skip it."
+ },
+ {
+  "q": "Expected output is `Hello, Minji`. Your program prints `hello, Minji`. What does the judge say?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Accepted",
+   "Accepted with a warning",
+   "Wrong Answer",
+   "Runtime Error"
+  ],
+  "answer": 2,
+  "why": "Output must match exactly, and capital letters count. Only trailing spaces at the end of a line are ignored here."
+ }
+]

@@ -1,0 +1,1 @@
+[{"in":"abcabcbb\n","out":"3"},{"in":"bbbbb\n","out":"1"},{"in":"pwwkew\n","out":"3"},{"in":"\n","out":"0"},{"in":"abba\n","out":"2"},{"in":"dvdf\n","out":"3"}]

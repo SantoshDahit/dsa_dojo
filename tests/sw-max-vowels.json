@@ -1,0 +1,1 @@
+[{"in":"abciiidef\n3\n","out":"3"},{"in":"leetcode\n3\n","out":"2"},{"in":"a\n1\n","out":"1"},{"in":"bcdfg\n2\n","out":"0"},{"in":"aeiou\n5\n","out":"5"},{"in":"rhythmaeiourhythm\n4\n","out":"4"},{"in":"abababab\n3\n","out":"2"}]

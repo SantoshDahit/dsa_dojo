@@ -1,0 +1,145 @@
+[
+ {
+  "q": "Which approach fits: \"For each day, how many days until a warmer day?\"",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Sort the temperatures",
+   "Monotonic decreasing stack of indexes",
+   "Min-heap of temperatures",
+   "Two pointers from both ends"
+  ],
+  "answer": 1,
+  "why": "Days still waiting for a warmer day stay on the stack; a warmer day pops them and fills their answers."
+ },
+ {
+  "q": "What does this print?",
+  "code": "t = [73, 74, 75, 71, 69]\nans = [0] * len(t)\nst = []\nfor i, x in enumerate(t):\n    while st and t[st[-1]] < x:\n        j = st.pop()\n        ans[j] = i - j\n    st.append(i)\nprint(ans)",
+  "stdin": "",
+  "options": [
+   "[1, 1, 2, 1, 0]",
+   "[1, 2, 0, 0, 0]",
+   "[1, 1, 3, 1, 0]",
+   "[1, 1, 0, 0, 0]"
+  ],
+  "answer": 3,
+  "why": "73 waits 1 day for 74 and 74 waits 1 day for 75; 75, 71 and 69 never see a warmer day, so they stay 0."
+ },
+ {
+  "q": "What does this print?",
+  "code": "a = [3, 1, 4, 2]\nres = []\nst = []\nfor x in a:\n    while st and st[-1] >= x:\n        st.pop()\n    res.append(st[-1] if st else -1)\n    st.append(x)\nprint(res)",
+  "stdin": "",
+  "options": [
+   "[-1, -1, 1, 1]",
+   "[-1, 3, 1, 1]",
+   "[-1, -1, 3, 1]",
+   "[3, -1, 1, 4]"
+  ],
+  "answer": 0,
+  "why": "Previous smaller element: 3 has none, 1 pops 3 and has none, 4 sees 1, and 2 pops 4 and sees 1."
+ },
+ {
+  "q": "To find the NEXT SMALLER element of every item (scanning left to right), the stack is kept…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Decreasing from bottom to top",
+   "Increasing from bottom to top",
+   "Sorted by index only, values in any order",
+   "Empty after every step"
+  ],
+  "answer": 1,
+  "why": "A smaller value arriving pops all bigger values above it, so what stays on the stack is increasing."
+ },
+ {
+  "q": "Next greater element in a CIRCULAR list of n items. What is the common trick?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Loop i over range(2 * n) and use a[i % n]",
+   "Sort the list first",
+   "Reverse the list and run once",
+   "Use a queue instead of a stack"
+  ],
+  "answer": 0,
+  "why": "Going around twice lets every item also see the items before it as 'later' items."
+ },
+ {
+  "q": "Stock span: the stack holds (price, span) pairs [(100, 1), (80, 1), (70, 2), (60, 1)] from bottom to top. Today's price is 85. What is today's span?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "2",
+   "4",
+   "5",
+   "3"
+  ],
+  "answer": 2,
+  "why": "Pop 60 (1), 70 (2) and 80 (1) because they are <= 85; stop at 100. Span = 1 + 1 + 2 + 1 = 5."
+ },
+ {
+  "q": "What does this print?",
+  "code": "num, k = '1432219', 3\nst = []\nfor d in num:\n    while k and st and st[-1] > d:\n        st.pop()\n        k -= 1\n    st.append(d)\nst = st[:len(st) - k]\nprint(repr(''.join(st).lstrip('0') or '0'))",
+  "stdin": "",
+  "options": [
+   "'1219'",
+   "'219'",
+   "'1229'",
+   "'119'"
+  ],
+  "answer": 0,
+  "why": "With k = 3: 3 removes 4, 2 removes 3, and the last 1 removes a 2. What is left is '1219'."
+ },
+ {
+  "q": "Largest rectangle in a histogram: bar i is popped because a lower bar arrives at index r. Its width is…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "r - i",
+   "r - (new stack top) - 1, or r if the stack is now empty",
+   "i - (new stack top)",
+   "Always 1"
+  ],
+  "answer": 1,
+  "why": "The popped bar stretches left to just after the bar now on top (its previous smaller) and right to just before r (its next smaller)."
+ },
+ {
+  "q": "Remove k digits: after the loop, k is still 2 because the digits were already increasing (e.g. '12345'). What must you do?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Return the number unchanged",
+   "Remove the first 2 digits",
+   "Remove the last 2 digits",
+   "Sort the digits"
+  ],
+  "answer": 2,
+  "why": "In an increasing number the biggest digits are at the end, so cutting the last k digits gives the smallest result."
+ },
+ {
+  "q": "Sum of subarray minimums uses previous-smaller and next-smaller distances. To avoid counting a subarray twice when values are EQUAL, you…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Use strict < on one side and <= on the other",
+   "Use strict < on both sides",
+   "Use <= on both sides",
+   "Remove duplicate values first"
+  ],
+  "answer": 0,
+  "why": "Breaking ties on only one side makes exactly one of the equal values 'own' each subarray."
+ },
+ {
+  "q": "Java vs Python: Sum of subarray minimums with n = 30000 values up to 30000, answer mod 1e9+7. What is safe in Java?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "`int ans; ans += a[i] * left * right;`",
+   "Use long for the product and take % after each addition",
+   "Use double and round at the end",
+   "No care needed; the numbers are small"
+  ],
+  "answer": 1,
+  "why": "a[i] * left * right can reach about 2.7e13, which overflows int. Python ints are unbounded, so this only bites in Java."
+ }
+]

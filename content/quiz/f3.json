@@ -1,0 +1,119 @@
+[
+ {
+  "q": "What does this print?",
+  "code": "s = 95\nif s >= 80:\n    print('B')\nelif s >= 90:\n    print('A')\nelse:\n    print('C')",
+  "stdin": "",
+  "options": [
+   "A",
+   "C",
+   "B",
+   "nothing"
+  ],
+  "answer": 2,
+  "why": "95 >= 80 is checked first and is True, so `B` prints and the rest of the chain is skipped. Check the bigger range first."
+ },
+ {
+  "q": "What does this print?",
+  "code": "print(not 3 > 2 or 2 > 5)",
+  "stdin": "",
+  "options": [
+   "True",
+   "False",
+   "Error",
+   "None"
+  ],
+  "answer": 1,
+  "why": "`not` is applied before `or`: `not 3 > 2` is False and `2 > 5` is False, so the result is False."
+ },
+ {
+  "q": "What does this print?",
+  "code": "x = 5\nprint(1 < x < 10)",
+  "stdin": "",
+  "options": [
+   "True",
+   "False",
+   "Error",
+   "1"
+  ],
+  "answer": 0,
+  "why": "Python allows chained comparisons: `1 < x < 10` means `1 < x and x < 10`."
+ },
+ {
+  "q": "Java: `String a = sc.next(); if (a == \"yes\") ...` The user types `yes`. What happens?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "The if is always true",
+   "Compile error",
+   "It throws an exception",
+   "The if is usually false"
+  ],
+  "answer": 3,
+  "why": "`==` compares object references, not text. A string read from input is a new object, so use `a.equals(\"yes\")`."
+ },
+ {
+  "q": "What does this print?",
+  "code": "a = [0]\nif a:\n    print('not empty')\nelse:\n    print('empty')",
+  "stdin": "",
+  "options": [
+   "empty",
+   "Error",
+   "not empty",
+   "None"
+  ],
+  "answer": 2,
+  "why": "A non-empty list is truthy. Empty lists, 0, '' and None are falsy."
+ },
+ {
+  "q": "Which condition checks that n is odd in BOTH Python and Java, even for negative n?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "n % 2 == 1",
+   "n % 2 != 0",
+   "n / 2 == 1",
+   "n & 2 == 1"
+  ],
+  "answer": 1,
+  "why": "In Java -3 % 2 is -1, so `n % 2 == 1` fails for negative odd numbers. `!= 0` works in both."
+ },
+ {
+  "q": "Python: what happens with `if n % 2 = 0:`?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "SyntaxError: `=` assigns, `==` compares",
+   "It checks if n is even",
+   "It sets n to 0",
+   "It is always True"
+  ],
+  "answer": 0,
+  "why": "A single `=` is assignment and is not allowed in an if condition. Use `==` to compare."
+ },
+ {
+  "q": "What does this print?",
+  "code": "x = 7\nprint('big' if x > 5 else 'small')",
+  "stdin": "",
+  "options": [
+   "small",
+   "big small",
+   "nothing",
+   "big"
+  ],
+  "answer": 3,
+  "why": "The conditional expression picks `'big'` because 7 > 5 is True."
+ },
+ {
+  "q": "Python and Java: in `a != 0 and b / a > 2`, why is it safe when a = 0?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Division by zero returns 0",
+   "Python checks the right side first",
+   "`and` stops early when the left side is False",
+   "It is not safe"
+  ],
+  "answer": 2,
+  "why": "Short-circuit: if the left side of `and` / `&&` is false, the right side is never evaluated, so the division never runs."
+ }
+]

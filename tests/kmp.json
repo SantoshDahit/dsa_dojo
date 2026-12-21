@@ -1,0 +1,1 @@
+[{"in":"saippuakauppias\npp\n","out":"3 10"},{"in":"aaaaa\naa\n","out":"0 1 2 3"},{"in":"abc\nd\n","out":"-1"},{"in":"abababab\naba\n","out":"0 2 4"}]

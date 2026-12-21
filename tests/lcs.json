@@ -1,0 +1,1 @@
+[{"in":"abcde\nace\n","out":"3"},{"in":"abc\nabc\n","out":"3"},{"in":"abc\ndef\n","out":"0"},{"in":"bsbininm\njmjkbkjkv\n","out":"1"}]

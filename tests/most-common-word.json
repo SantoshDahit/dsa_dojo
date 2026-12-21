@@ -1,0 +1,1 @@
+[{"in":"the cat and the dog\n","out":"the 2"},{"in":"b a b a\n","out":"a 2"},{"in":"hello\n","out":"hello 1"},{"in":"x y z y z\n","out":"y 2"}]

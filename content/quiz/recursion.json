@@ -1,0 +1,145 @@
+[
+ {
+  "q": "What does this print?",
+  "code": "def f(n):\n    if n == 0:\n        return\n    print(n, end=' ')\n    f(n - 1)\n    print(n, end=' ')\nf(2)",
+  "stdin": "",
+  "options": [
+   "2 1 2 1",
+   "2 1 1 2",
+   "1 2 2 1",
+   "2 1"
+  ],
+  "answer": 1,
+  "why": "Each call prints n on the way down, then again on the way back up after the inner call returns, so the output mirrors itself."
+ },
+ {
+  "q": "What does this print?",
+  "code": "def s(n):\n    return 0 if n == 0 else n % 10 + s(n // 10)\nprint(s(1234))",
+  "stdin": "",
+  "options": [
+   "10",
+   "6",
+   "4",
+   "1"
+  ],
+  "answer": 0,
+  "why": "sum_digits(1234) = 4 + sum_digits(123) = ... = 4 + 3 + 2 + 1."
+ },
+ {
+  "q": "Plain recursive Fibonacci `fib(n) = fib(n-1) + fib(n-2)` with no memo runs in about…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(n)",
+   "O(n^2)",
+   "O(n log n)",
+   "O(2^n)"
+  ],
+  "answer": 3,
+  "why": "Each call branches into two and the same values are recomputed again and again; memo makes it O(n)."
+ },
+ {
+  "q": "What is the extra space of a recursion that goes n levels deep (like factorial)?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(1)",
+   "O(log n)",
+   "O(n) for the call stack",
+   "O(n^2)"
+  ],
+  "answer": 2,
+  "why": "Each pending call keeps a stack frame until it returns."
+ },
+ {
+  "q": "Python's default recursion limit is about 1000. Your recursive DFS on a path of 10^5 nodes…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Runs fine",
+   "Raises RecursionError unless you raise the limit or go iterative",
+   "Becomes O(n^2)",
+   "Returns None"
+  ],
+  "answer": 1,
+  "why": "Deep recursion is a common judge failure in Python; sys.setrecursionlimit or an explicit stack fixes it."
+ },
+ {
+  "q": "What does this print?",
+  "code": "def h(n):\n    return 0 if n == 0 else 2 * h(n - 1) + 1\nprint(h(3))",
+  "stdin": "",
+  "options": [
+   "7",
+   "4",
+   "8",
+   "3"
+  ],
+  "answer": 0,
+  "why": "Tower of Hanoi with n disks needs 2^n - 1 moves: 2^3 - 1 = 7."
+ },
+ {
+  "q": "Print all subsequences of a string of length n. How many does it print (including the empty one)?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "n",
+   "n^2",
+   "n!",
+   "2^n"
+  ],
+  "answer": 3,
+  "why": "Each character is either taken or not: two choices per character."
+ },
+ {
+  "q": "What does this print?",
+  "code": "res = []\ndef go(i, cur, s):\n    if i == len(s):\n        res.append(cur)\n        return\n    go(i + 1, cur + s[i], s)\n    go(i + 1, cur, s)\ngo(0, '', 'ab')\nprint(res)",
+  "stdin": "",
+  "options": [
+   "['', 'b', 'a', 'ab']",
+   "['a', 'b', 'ab']",
+   "['ab', 'a', 'b', '']",
+   "['', 'a', 'b', 'ab']"
+  ],
+  "answer": 2,
+  "why": "The 'take' branch runs first, so 'ab' is reached before 'a', then 'b', then ''."
+ },
+ {
+  "q": "Fast power: `pow(a, n)` for odd n returns…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "pow(a, n // 2) * pow(a, n // 2)",
+   "a * half * half, where half = pow(a, n // 2) is computed once",
+   "a * pow(a, n - 1) always",
+   "half * half * half"
+  ],
+  "answer": 1,
+  "why": "Compute the half once and reuse it; calling it twice brings the time back to O(n)."
+ },
+ {
+  "q": "What does this print?",
+  "code": "def j(n, k):\n    return 0 if n == 1 else (j(n - 1, k) + k) % n\nprint(j(5, 2) + 1)",
+  "stdin": "",
+  "options": [
+   "3",
+   "2",
+   "4",
+   "1"
+  ],
+  "answer": 0,
+  "why": "Josephus with n = 5, k = 2 (1-indexed): J(n) = (J(n-1) + k) % n, then +1. Order out: 2, 4, 1, 5; 3 survives."
+ },
+ {
+  "q": "A recursive palindrome check `is_pal(s) = s[0] == s[-1] and is_pal(s[1:-1])` costs more than it looks in Python because…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "== is slow on characters",
+   "strings have no index -1",
+   "and does not short-circuit",
+   "each slice copies the string, so it is O(n^2) total"
+  ],
+  "answer": 3,
+  "why": "Pass indices l and r instead of slicing to keep it O(n)."
+ }
+]

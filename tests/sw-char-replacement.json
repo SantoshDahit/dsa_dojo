@@ -1,0 +1,1 @@
+[{"in":"ABAB\n2\n","out":"4"},{"in":"AABABBA\n1\n","out":"4"},{"in":"A\n0\n","out":"1"},{"in":"ABCDE\n0\n","out":"1"},{"in":"ABCDE\n1\n","out":"2"},{"in":"AAAA\n2\n","out":"4"},{"in":"BAAAB\n2\n","out":"5"}]

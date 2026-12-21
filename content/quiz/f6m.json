@@ -1,0 +1,119 @@
+[
+ {
+  "q": "The problem says: \"print how many numbers are greater than 0\". Which move fits?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Move 2: best so far",
+   "Move 7: build a new list",
+   "Move 10: prefix sums",
+   "Move 3: count"
+  ],
+  "answer": 3,
+  "why": "\"How many\" means count: start at 0 and add 1 when the condition is true."
+ },
+ {
+  "q": "The problem says: \"is the word a palindrome?\" Which move fits?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Move 1: add everything",
+   "Move 9: count with a map",
+   "Move 6: two pointers from both ends",
+   "Move 8: every pair"
+  ],
+  "answer": 2,
+  "why": "Palindrome / mirror / reverse → compare from both ends with l and r moving toward each other."
+ },
+ {
+  "q": "What does this print?",
+  "code": "a = [4, 9, 7, 7]\npos = -1\nfor i in range(len(a)):\n    if a[i] == 7:\n        pos = i\n        break\nprint(pos)",
+  "stdin": "",
+  "options": [
+   "-1",
+   "2",
+   "1",
+   "3"
+  ],
+  "answer": 1,
+  "why": "The loop finds 7 at index 2 and `break` stops it; pos is 2."
+ },
+ {
+  "q": "What does this print?",
+  "code": "a = [-5, -2, -9]\nbest = a[0]\nfor x in a:\n    if x > best:\n        best = x\nprint(best)",
+  "stdin": "",
+  "options": [
+   "-2",
+   "0",
+   "-1",
+   "-5"
+  ],
+  "answer": 0,
+  "why": "Starting with best = a[0] works for all-negative lists: the biggest is -2. Starting with 0 would wrongly print 0."
+ },
+ {
+  "q": "What does this print?",
+  "code": "a = [1, 3, 2, 5, 6]\nc = 0\nfor i in range(len(a) - 1):\n    if a[i + 1] > a[i]:\n        c += 1\nprint(c)",
+  "stdin": "",
+  "options": [
+   "2",
+   "4",
+   "1",
+   "3"
+  ],
+  "answer": 3,
+  "why": "Compare neighbours: 1<3 yes, 3<2 no, 2<5 yes, 5<6 yes → 3 increases."
+ },
+ {
+  "q": "pre = [0, 3, 4, 8, 9] is the prefix sum of a = [3, 1, 4, 1]. What is the sum of positions 2..4 (1-based)?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "8",
+   "9",
+   "6",
+   "5"
+  ],
+  "answer": 2,
+  "why": "pre[R] - pre[L-1] = pre[4] - pre[1] = 9 - 3 = 6 (that is 1 + 4 + 1)."
+ },
+ {
+  "q": "n can be 200 000 and you need two numbers that add up to k. Which move should you use?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Move 8: every pair (nested loops)",
+   "Move 9: a map / set of seen values",
+   "Move 5: compare neighbours",
+   "Move 2: best so far"
+  ],
+  "answer": 1,
+  "why": "Every pair is O(n²) — too slow above ~2000. Remember what you have seen and check `k - x` in O(1)."
+ },
+ {
+  "q": "What does this print?",
+  "code": "a = [3, 0, 1, 0, 2]\nres = []\nfor x in a:\n    if x != 0:\n        res.append(x)\nprint(*res)",
+  "stdin": "",
+  "options": [
+   "3 1 2",
+   "1 2",
+   "1 2 0",
+   "3 0 1 2"
+  ],
+  "answer": 0,
+  "why": "Build a new list with only the items that are not 0, then print them with spaces."
+ },
+ {
+  "q": "Step 1 of the 5-step routine, before writing any code, is…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Write the loop",
+   "Pick the data structure",
+   "Look up the solution",
+   "Do Example 1 by hand on paper"
+  ],
+  "answer": 3,
+  "why": "Solve Example 1 like a human first; going blank usually means you started coding before you knew the steps."
+ }
+]

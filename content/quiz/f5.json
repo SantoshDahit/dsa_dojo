@@ -1,0 +1,119 @@
+[
+ {
+  "q": "What does this print?",
+  "code": "def double(x):\n    return x + x\nprint(double(4))",
+  "stdin": "",
+  "options": [
+   "None",
+   "4 4",
+   "8",
+   "16"
+  ],
+  "answer": 2,
+  "why": "The function returns 4 + 4 = 8."
+ },
+ {
+  "q": "What does this print?",
+  "code": "x = 5\ndef f():\n    x = 10\nf()\nprint(x)",
+  "stdin": "",
+  "options": [
+   "10",
+   "5",
+   "Error",
+   "0"
+  ],
+  "answer": 1,
+  "why": "`x = 10` inside the function creates a new local variable. The outer x stays 5."
+ },
+ {
+  "q": "What does this print?",
+  "code": "def add(a):\n    a.append(2)\nb = [1]\nadd(b)\nprint(b)",
+  "stdin": "",
+  "options": [
+   "[1, 2]",
+   "[1]",
+   "[2]",
+   "[]"
+  ],
+  "answer": 0,
+  "why": "Lists are passed by reference: the function changes the same list object the caller has."
+ },
+ {
+  "q": "What does this print?",
+  "code": "def hi(name, greet='Hello'):\n    return greet + ' ' + name\nprint(hi('Sam'))",
+  "stdin": "",
+  "options": [
+   "Hi Sam",
+   "Hi",
+   "Error",
+   "Hello Sam"
+  ],
+  "answer": 3,
+  "why": "The default `greet='Hello'` is used because no second argument is given."
+ },
+ {
+  "q": "What does this print?",
+  "code": "def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)\nprint(fact(5))",
+  "stdin": "",
+  "options": [
+   "24",
+   "10",
+   "120",
+   "Error"
+  ],
+  "answer": 2,
+  "why": "fact(5) = 5 × 4 × 3 × 2 × 1 = 120; the base case n <= 1 stops the recursion."
+ },
+ {
+  "q": "What does this print?",
+  "code": "def div(a, b):\n    return a // b, a % b\nq, r = div(10, 3)\nprint(q, r)",
+  "stdin": "",
+  "options": [
+   "(3, 1)",
+   "3 1",
+   "[3, 1]",
+   "31"
+  ],
+  "answer": 1,
+  "why": "The function returns a tuple; unpacking it into q, r and printing both gives `3 1`."
+ },
+ {
+  "q": "is_prime(n) loops while `i * i <= n`. For n = 10⁹ about how many loop steps is that at most?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "about 31 600",
+   "10⁹",
+   "about 30",
+   "500 million"
+  ],
+  "answer": 0,
+  "why": "Checking only up to √n: √(10⁹) ≈ 31 623 steps."
+ },
+ {
+  "q": "What does this print?",
+  "code": "def is_prime(n):\n    if n < 2:\n        return False\n    i = 2\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True\nprint(is_prime(15))",
+  "stdin": "",
+  "options": [
+   "True",
+   "None",
+   "Error",
+   "False"
+  ],
+  "answer": 3,
+  "why": "15 = 3 × 5, so the loop finds 3 and returns False."
+ },
+ {
+  "q": "Java: a method `static int sq(int x) { x * x; }` What is wrong?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Nothing",
+   "It must be `void`",
+   "Missing `return`: should be `return x * x;`",
+   "`static` is not allowed"
+  ],
+  "answer": 2,
+  "why": "A non-void Java method must return a value on every path; `x * x;` alone is not even a valid statement."
+ }
+]

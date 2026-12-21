@@ -1,0 +1,1 @@
+[{"in":"ADOBECODEBANC\nABC\n","out":"BANC"},{"in":"a\na\n","out":"a"},{"in":"a\naa\n","out":"NONE"},{"in":"ab\nb\n","out":"b"},{"in":"aaflslflsldkalskaaa\naaa\n","out":"aaa"},{"in":"abcabdebac\ncda\n","out":"cabd"},{"in":"xyz\nXYZ\n","out":"NONE"},{"in":"bbaac\naba\n","out":"baa"}]

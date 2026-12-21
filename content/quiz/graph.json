@@ -1,0 +1,145 @@
+[
+ {
+  "q": "Edges arrive one at a time. After each, you must say whether nodes a and b are connected. Best tool?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Run a new DFS after every edge",
+   "Union-Find (disjoint set union)",
+   "Topological sort",
+   "Dijkstra"
+  ],
+  "answer": 1,
+  "why": "Union merges two groups and find answers 'same group?' in almost O(1) amortised time, so it handles online edges well."
+ },
+ {
+  "q": "DFS over a graph stored as an adjacency MATRIX of V nodes. Time?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(V + E)",
+   "O(E log V)",
+   "O(V)",
+   "O(V²)"
+  ],
+  "answer": 3,
+  "why": "For every node you scan a full row of V cells, even if most are 0. An adjacency list gives O(V + E)."
+ },
+ {
+  "q": "What does this print?",
+  "code": "from collections import deque\nn = 5\nedges = [(0, 1), (0, 2), (1, 3), (2, 3), (3, 4)]\nadj = [[] for _ in range(n)]\nindeg = [0] * n\nfor a, b in edges:\n    adj[a].append(b)\n    indeg[b] += 1\nq = deque(i for i in range(n) if indeg[i] == 0)\norder = []\nwhile q:\n    u = q.popleft()\n    order.append(u)\n    for v in adj[u]:\n        indeg[v] -= 1\n        if indeg[v] == 0:\n            q.append(v)\nprint(order)",
+  "stdin": "",
+  "options": [
+   "[0, 1, 2, 3, 4]",
+   "[0, 2, 1, 3, 4]",
+   "[0, 1, 3, 2, 4]",
+   "[4, 3, 2, 1, 0]"
+  ],
+  "answer": 0,
+  "why": "Kahn's algorithm: 0 has in-degree 0; removing it frees 1 and 2 (in that order); 3 frees only after both, then 4."
+ },
+ {
+  "q": "Cycle check in an UNDIRECTED graph with DFS. You see a neighbour that is already visited. When is that NOT a cycle?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "When it has a smaller number",
+   "Never, it is always a cycle",
+   "When that neighbour is the parent you just came from",
+   "When it is a leaf"
+  ],
+  "answer": 2,
+  "why": "In an undirected graph every edge appears both ways, so the edge back to your parent is not a cycle. Any other visited neighbour is."
+ },
+ {
+  "q": "What does this print? (Dijkstra)",
+  "code": "import heapq\nadj = {0: [(1, 4), (2, 1)], 1: [(3, 1)], 2: [(1, 2), (3, 5)], 3: []}\ndist = {0: 0}\npq = [(0, 0)]\nwhile pq:\n    d, u = heapq.heappop(pq)\n    if d > dist.get(u, float('inf')):\n        continue\n    for v, w in adj[u]:\n        if d + w < dist.get(v, float('inf')):\n            dist[v] = d + w\n            heapq.heappush(pq, (d + w, v))\nprint(dist[3])",
+  "stdin": "",
+  "options": [
+   "5",
+   "6",
+   "4",
+   "3"
+  ],
+  "answer": 2,
+  "why": "0→2 costs 1, 2→1 costs 2 (total 3), 1→3 costs 1 (total 4), which beats 0→1→3 = 5 and 0→2→3 = 6."
+ },
+ {
+  "q": "Dijkstra with a binary heap on an adjacency list. Time complexity?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O((V + E) log V)",
+   "O(V + E)",
+   "O(V · E)",
+   "O(V³)"
+  ],
+  "answer": 0,
+  "why": "Each edge can push one heap entry and each push/pop costs O(log V)."
+ },
+ {
+  "q": "Union-Find with BOTH path compression and union by rank. Cost per operation?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(log n) worst case always",
+   "O(n)",
+   "O(n log n)",
+   "Almost constant (inverse Ackermann, amortised)"
+  ],
+  "answer": 3,
+  "why": "Together they keep trees extremely flat; α(n) is below 5 for any realistic n."
+ },
+ {
+  "q": "Bellman-Ford: after V − 1 rounds, one extra round still makes some distance smaller. That means…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "You need one more round",
+   "A negative cycle is reachable from the source",
+   "The graph is disconnected",
+   "All weights are positive"
+  ],
+  "answer": 1,
+  "why": "Without negative cycles, shortest paths use at most V − 1 edges, so round V would change nothing."
+ },
+ {
+  "q": "Kruskal's MST: edges are sorted by weight. You take the next edge only if…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "its two ends are in different Union-Find groups",
+   "it is shorter than the last taken edge",
+   "one end has degree 0",
+   "it is a directed edge"
+  ],
+  "answer": 0,
+  "why": "Joining two nodes already in the same group would make a cycle; different groups means the edge safely connects them."
+ },
+ {
+  "q": "Floyd-Warshall uses three nested loops over k, i, j. Which loop must be the OUTERMOST?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "i, the start node",
+   "j, the end node",
+   "k, the allowed middle node",
+   "Any order works"
+  ],
+  "answer": 2,
+  "why": "After finishing round k, dist[i][j] is the best path using only middle nodes 0..k; that only holds if k is outside."
+ },
+ {
+  "q": "What does this print? (count islands of '1')",
+  "code": "g = ['11000', '11000', '00100', '00011']\ngrid = [list(r) for r in g]\ndef sink(r, c):\n    if 0 <= r < 4 and 0 <= c < 5 and grid[r][c] == '1':\n        grid[r][c] = '0'\n        sink(r + 1, c)\n        sink(r - 1, c)\n        sink(r, c + 1)\n        sink(r, c - 1)\ncount = 0\nfor r in range(4):\n    for c in range(5):\n        if grid[r][c] == '1':\n            sink(r, c)\n            count += 1\nprint(count)",
+  "stdin": "",
+  "options": [
+   "2",
+   "4",
+   "1",
+   "3"
+  ],
+  "answer": 3,
+  "why": "The top-left 2×2 block is one island, the single middle '1' is another, the bottom-right pair is the third."
+ }
+]

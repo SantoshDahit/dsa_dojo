@@ -1,0 +1,145 @@
+[
+ {
+  "q": "Which approach fits: \"Find the k-th largest number in an unsorted list of n numbers\" faster than sorting when k is small?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "A min-heap of size k",
+   "A max-heap of size k",
+   "A stack",
+   "Two pointers"
+  ],
+  "answer": 0,
+  "why": "Keep the k largest seen so far in a min-heap; its top is the k-th largest. Time O(n log k)."
+ },
+ {
+  "q": "What does this print?",
+  "code": "import heapq\nh = [5, 3, 8, 1, 2]\nheapq.heapify(h)\nprint([heapq.heappop(h) for _ in range(3)])",
+  "stdin": "",
+  "options": [
+   "[1, 2, 3]",
+   "[1, 3, 2]",
+   "[1, 2, 5]",
+   "[2, 1, 3]"
+  ],
+  "answer": 0,
+  "why": "heappop always returns the smallest item, so three pops give 1, 2, 3."
+ },
+ {
+  "q": "What does this print?",
+  "code": "import heapq\nh = [-x for x in [2, 7, 4, 1, 8, 1]]\nheapq.heapify(h)\nwhile len(h) > 1:\n    a, b = -heapq.heappop(h), -heapq.heappop(h)\n    if a != b:\n        heapq.heappush(h, -(a - b))\nprint(-h[0] if h else 0)",
+  "stdin": "",
+  "options": [
+   "5",
+   "4",
+   "1",
+   "2"
+  ],
+  "answer": 2,
+  "why": "Smash the two heaviest: 8,7 → 1; 4,2 → 2; 2,1 → 1; 1,1 → both gone; one stone of weight 1 is left."
+ },
+ {
+  "q": "What is the time of `heapq.heapify(lst)` on n items?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(n log n)",
+   "O(log n)",
+   "O(n^2)",
+   "O(n)"
+  ],
+  "answer": 3,
+  "why": "Bottom-up heapify is O(n) because most nodes are near the bottom and sift down only a little. Pushing n items one by one is O(n log n)."
+ },
+ {
+  "q": "What does this print?",
+  "code": "import heapq\nk = 3\nh = [4, 5, 8, 2]\nheapq.heapify(h)\nwhile len(h) > k:\n    heapq.heappop(h)\nheapq.heappush(h, 3)\nif len(h) > k:\n    heapq.heappop(h)\nprint(h[0])",
+  "stdin": "",
+  "options": [
+   "3",
+   "4",
+   "5",
+   "8"
+  ],
+  "answer": 1,
+  "why": "K-th largest in a stream with k = 3: keep [4, 5, 8]; adding 3 pushes it and pops it again, so the top stays 4."
+ },
+ {
+  "q": "What does this print?",
+  "code": "import heapq\nh = []\nheapq.heappush(h, (1, {'a': 1}))\nheapq.heappush(h, (1, {'b': 2}))\nprint(h[0])",
+  "stdin": "",
+  "options": [
+   "(1, {'a': 1})",
+   "(1, {'b': 2})",
+   "Error: TypeError",
+   "None"
+  ],
+  "answer": 2,
+  "why": "Both priorities are 1, so Python compares the dicts next, and dicts cannot be compared with <. Add a counter as a tie-breaker: (prio, i, item)."
+ },
+ {
+  "q": "Running median with two heaps: low (max-heap) top = 3 with 3 items, high (min-heap) top = 4 with 2 items. What is the median?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "3",
+   "3.5",
+   "4",
+   "Cannot tell"
+  ],
+  "answer": 0,
+  "why": "There are 5 numbers and low holds the extra one, so the median is low's top, 3. With equal sizes you would average the two tops."
+ },
+ {
+  "q": "Task scheduler: tasks A A A B B B, cooldown n = 2. Using (maxCount - 1) * (n + 1) + countOfMax, the minimum time is…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "6",
+   "7",
+   "9",
+   "8"
+  ],
+  "answer": 3,
+  "why": "maxCount = 3 and two tasks have it: (3 - 1) * 3 + 2 = 8, e.g. A B idle A B idle A B. Take max with len(tasks)."
+ },
+ {
+  "q": "What does this print?",
+  "code": "import heapq\nh = [4, 3, 2, 6]\nheapq.heapify(h)\ncost = 0\nwhile len(h) > 1:\n    s = heapq.heappop(h) + heapq.heappop(h)\n    cost += s\n    heapq.heappush(h, s)\nprint(cost)",
+  "stdin": "",
+  "options": [
+   "29",
+   "15",
+   "24",
+   "34"
+  ],
+  "answer": 0,
+  "why": "Always join the two shortest ropes: 2+3=5 (cost 5), 4+5=9 (cost 9), 6+9=15 (cost 15). Total 5 + 9 + 15 = 29."
+ },
+ {
+  "q": "Merging k sorted linked lists with heapq, why push (value, i, node) instead of (value, node)?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "So the heap stays a max-heap",
+   "When values tie, Python would try to compare nodes and raise TypeError",
+   "To make pops O(1)",
+   "Because heapq only accepts 3-item tuples"
+  ],
+  "answer": 1,
+  "why": "The unique index i breaks ties before Python ever reaches the node objects, which have no < defined."
+ },
+ {
+  "q": "Java: `new PriorityQueue<Integer>()` is a min-heap. You write a max-heap as `new PriorityQueue<>((a, b) -> b - a)`. What can go wrong?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Nothing; it is always correct",
+   "It becomes a min-heap again",
+   "It does not compile",
+   "b - a can overflow for large opposite-sign values; prefer Collections.reverseOrder()"
+  ],
+  "answer": 3,
+  "why": "With a = -2e9 and b = 2e9, b - a overflows int and flips the sign. Use Collections.reverseOrder() or Integer.compare(b, a). In Python you push negatives."
+ }
+]

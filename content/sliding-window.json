@@ -1,0 +1,482 @@
+{
+ "module": {
+  "id": "sliding-window",
+  "title": "Sliding Window",
+  "summary": "A window over a contiguous piece that grows on the right and shrinks on the left — O(n) instead of re-checking every subarray.",
+  "lesson": "\n<h3>1. What the pattern is</h3>\n<p>Picture a train window moving along a long wall of numbers. You only see what is inside the window. When the train moves one step, one number comes in on the right and one goes out on the left. You do not re-read the whole window; you just <b>update</b> what you know with the one that came in and the one that left. That turns O(n·k) work into O(n).</p>\n<p>There are two kinds of window:</p>\n<ul>\n<li><b>Fixed size</b> (size k): both edges move together.</li>\n<li><b>Variable size</b>: the right edge grows the window, the left edge shrinks it when a rule is broken (or while the window is still good).</li>\n</ul>\n\n<h3>2. How to recognise it</h3>\n<ul>\n<li>The words <b>subarray</b> or <b>substring</b> — something <b>contiguous</b> (in a row, consecutive).</li>\n<li>\"of size k\", \"length k\" → fixed window.</li>\n<li>\"<b>longest</b> … such that\", \"<b>shortest</b> … with at least\", \"at most k …\" → variable window.</li>\n<li>The rule can be checked with a small running state: a sum, a count, a map of letter counts.</li>\n<li>Growing the window only makes the rule \"more broken\" (or only \"more satisfied\"). For sums this needs <b>non-negative numbers</b>. With negatives, use prefix sums instead.</li>\n</ul>\n\n<h3>3. The template</h3>\n<div class=\"dual\"><pre class=\"lang-py\"><code># Fixed window of size k\nwindow = sum(a[:k])\nbest = window\nfor r in range(k, len(a)):\n    window += a[r] - a[r - k]    # in: a[r], out: a[r-k]\n    best = max(best, window)\n\n# Variable window: LONGEST valid window\nleft = 0\nfor right in range(len(a)):\n    add(a[right])                # update state\n    while not valid():           # broken -&gt; shrink\n        remove(a[left])\n        left += 1\n    best = max(best, right - left + 1)\n\n# Variable window: SHORTEST valid window\nleft = 0\nfor right in range(len(a)):\n    add(a[right])\n    while valid():               # good -&gt; record, shrink\n        best = min(best, right - left + 1)\n        remove(a[left])\n        left += 1</code></pre><pre class=\"lang-java\"><code>// Fixed window of size k\nlong window = 0;\nfor (int i = 0; i &lt; k; i++) window += a[i];\nlong best = window;\nfor (int r = k; r &lt; a.length; r++) {\n    window += a[r] - a[r - k];   // in: a[r], out: a[r-k]\n    best = Math.max(best, window);\n}\n\n// Variable window: LONGEST valid window\nint left = 0, longest = 0;\nfor (int right = 0; right &lt; a.length; right++) {\n    add(a[right]);                       // update state\n    while (!valid()) remove(a[left++]);  // broken -&gt; shrink\n    longest = Math.max(longest, right - left + 1);\n}\n\n// Variable window: SHORTEST valid window\nleft = 0;\nint shortest = Integer.MAX_VALUE;\nfor (int right = 0; right &lt; a.length; right++) {\n    add(a[right]);\n    while (valid()) {                    // good -&gt; record, shrink\n        shortest = Math.min(shortest, right - left + 1);\n        remove(a[left++]);\n    }\n}</code></pre></div>\n<p>Remember the difference: for <b>longest</b>, shrink while the window is <i>broken</i> and record after. For <b>shortest</b>, shrink while the window is <i>valid</i> and record inside the loop.</p>\n\n<h3>4. Common variations in this module</h3>\n<table>\n<tr><th>Shape</th><th>Problem</th></tr>\n<tr><td>Fixed, running sum</td><td>Maximum sum of k in a row, Windows with a good average</td></tr>\n<tr><td>Fixed, running count</td><td>Most vowels in a window of size k</td></tr>\n<tr><td>Variable, shortest, sum</td><td>Shortest subarray with sum at least S</td></tr>\n<tr><td>Variable, longest, last-seen index</td><td>Longest substring without repeats</td></tr>\n<tr><td>Variable, longest, \"at most k bad\"</td><td>Longest run of 1s with k flips</td></tr>\n<tr><td>Variable, longest, count map</td><td>Longest substring with at most k distinct letters</td></tr>\n<tr><td>Variable, longest, length − max count</td><td>Longest same-letter run with k replacements</td></tr>\n<tr><td>Fixed, letter counts compared</td><td>Hidden anagram in a string</td></tr>\n<tr><td>Variable, shortest, \"missing\" counter</td><td>Smallest window containing all letters</td></tr>\n</table>\n\n<h3>5. Complexity and classic mistakes</h3>\n<p>O(n) time: <code>right</code> moves n times and <code>left</code> moves at most n times in total, even with the inner <code>while</code>. Memory O(1) or O(alphabet).</p>\n<ul>\n<li><b>Recomputing the window</b> from scratch every step: that is the O(n·k) brute force again.</li>\n<li><b>Using it with negative numbers</b> for sum rules: shrinking no longer lowers the sum, so the logic breaks.</li>\n<li><b>Off by one in the length:</b> it is <code>right - left + 1</code>.</li>\n<li><b>Forgetting to undo state</b> when <code>left</code> moves (decrement the count, delete the key at 0).</li>\n<li><b><code>if</code> instead of <code>while</code></b> when shrinking a variable window (except in the special \"never shrink\" trick of character replacement).</li>\n<li>Overflow of window sums in Java: use <code>long</code>.</li>\n</ul>\n<div class=\"tip\"><b>Interview line:</b> \"Each element enters the window once and leaves once, so the two pointers together do O(n) work even though there's a nested while.\"</div>\n\n<h3>6. When you go blank</h3>\n<ol>\n<li>Is the answer a contiguous piece? Is its size fixed (k) or free?</li>\n<li>Write the rule in one line: \"window is valid when ___\". What small state lets you check it in O(1)? (sum, count, map)</li>\n<li>Longest or shortest? Pick the matching template.</li>\n<li>Write <code>add</code> and <code>remove</code> for your state, then trace 5–6 elements by hand, watching <code>left</code> and <code>right</code>.</li>\n</ol>\n",
+  "links": [
+   {
+    "name": "DSA Yatra · Sliding Window",
+    "url": "https://dsayatra.theboringeducation.com/sheets?topic=sliding-window"
+   },
+   {
+    "name": "LeetCode · Sliding Window problems",
+    "url": "https://leetcode.com/tag/sliding-window/"
+   },
+   {
+    "name": "GeeksforGeeks · Window Sliding Technique",
+    "url": "https://www.geeksforgeeks.org/window-sliding-technique/"
+   }
+  ],
+  "problems": [
+   "max-sum-k",
+   "sw-avg-threshold",
+   "sw-max-vowels",
+   "sw-min-subarray-sum",
+   "longest-unique-substring",
+   "sw-max-ones-flips",
+   "sw-longest-k-distinct",
+   "sw-char-replacement",
+   "sw-permutation-in-string",
+   "sw-min-window"
+  ]
+ },
+ "quiz": [
+  {
+   "q": "Which problem is NOT a good fit for a sliding window?",
+   "code": null,
+   "stdin": "",
+   "options": [
+    "Longest substring with at most 2 distinct letters",
+    "Max sum of 5 consecutive numbers",
+    "Count pairs (i, j) anywhere in the list with a[i] + a[j] = 10",
+    "Shortest run of positive numbers with sum ≥ S"
+   ],
+   "answer": 2,
+   "why": "Pairs anywhere are not a contiguous piece. A window only covers consecutive elements."
+  },
+  {
+   "q": "What does this print?",
+   "code": "a = [2, 1, 5, 1, 3, 2]\nk = 3\nw = sum(a[:k])\nbest = w\nfor r in range(k, len(a)):\n    w += a[r] - a[r - k]\n    best = max(best, w)\nprint(best)",
+   "stdin": "",
+   "options": [
+    "8",
+    "9",
+    "7",
+    "14"
+   ],
+   "answer": 1,
+   "why": "Window sums are 8, 7, 9, 6. The largest is 9 (5 + 1 + 3)."
+  },
+  {
+   "q": "A variable window has a while loop inside the for loop. The total time is…",
+   "code": null,
+   "stdin": "",
+   "options": [
+    "O(n²)",
+    "O(n log n)",
+    "O(n)",
+    "O(k·n)"
+   ],
+   "answer": 2,
+   "why": "left only moves forward and never passes the end, so the inner loop runs at most n times in total."
+  },
+  {
+   "q": "'Shortest subarray with sum ≥ S' fails with the basic window when the list has…",
+   "code": null,
+   "stdin": "",
+   "options": [
+    "duplicates",
+    "negative numbers",
+    "only one element",
+    "very large numbers"
+   ],
+   "answer": 1,
+   "why": "With negatives, removing an element from the left can make the sum go UP, so 'shrink while valid' is no longer safe."
+  }
+ ],
+ "problems": [
+  {
+   "id": "sw-avg-threshold",
+   "title": "Windows with a good average",
+   "level": 1,
+   "statement": "<p>Count how many windows of exactly k consecutive numbers have an average of at least t.</p>\n<p><b>Input:</b> line 1: <code>n k t</code> (1 ≤ k ≤ n ≤ 10<sup>5</sup>, 0 ≤ t ≤ 10<sup>4</sup>). Line 2: n integers (0 ≤ a ≤ 10<sup>4</sup>)<br><b>Output:</b> the number of windows</p>",
+   "tests": [
+    {
+     "in": "8 3 4\n2 2 2 2 5 5 5 8\n",
+     "out": "3"
+    },
+    {
+     "in": "9 3 5\n11 13 17 23 29 31 7 5 2\n",
+     "out": "6"
+    },
+    {
+     "in": "1 1 5\n5\n",
+     "out": "1"
+    },
+    {
+     "in": "1 1 6\n5\n",
+     "out": "0"
+    },
+    {
+     "in": "5 5 0\n0 0 0 0 0\n",
+     "out": "1"
+    },
+    {
+     "in": "6 2 10000\n10000 10000 9999 10000 10000 10000\n",
+     "out": "3"
+    }
+   ],
+   "hints": [
+    "The windows all have the same size k: a fixed sliding window.",
+    "Average ≥ t is the same as sum ≥ k·t. Compare integers, no division needed.",
+    "Build the sum of the first k numbers. Then for each step add the new number and subtract the one that left."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold",
+     "url": "https://leetcode.com/problems/number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold/"
+    }
+   ],
+   "sol_py": "import sys\ndata = list(map(int, sys.stdin.buffer.read().split()))\nn, k, t = data[0], data[1], data[2]\na = data[3:3 + n]\nneed = k * t\nwindow = sum(a[:k])\ncount = 1 if window >= need else 0\nfor r in range(k, n):\n    window += a[r] - a[r - k]     # add new, drop old\n    if window >= need:\n        count += 1\nprint(count)",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    public static void main(String[] args) throws IOException {\n        int n = ni(), k = ni();\n        long t = nl();\n        long[] a = new long[n];\n        for (int i = 0; i < n; i++) a[i] = nl();\n        long need = k * t, window = 0;\n        for (int i = 0; i < k; i++) window += a[i];\n        int count = window >= need ? 1 : 0;\n        for (int r = k; r < n; r++) {\n            window += a[r] - a[r - k];      // add new, drop old\n            if (window >= need) count++;\n        }\n        System.out.println(count);\n    }\n}"
+  },
+  {
+   "id": "sw-max-vowels",
+   "title": "Most vowels in a window of size k",
+   "level": 1,
+   "statement": "<p>Find the largest number of vowels (a, e, i, o, u) in any substring of exactly k characters.</p>\n<p><b>Input:</b> line 1: a string of lowercase letters (1 ≤ length ≤ 10<sup>5</sup>). Line 2: k (1 ≤ k ≤ length)<br><b>Output:</b> the maximum number of vowels</p>",
+   "tests": [
+    {
+     "in": "abciiidef\n3\n",
+     "out": "3"
+    },
+    {
+     "in": "leetcode\n3\n",
+     "out": "2"
+    },
+    {
+     "in": "a\n1\n",
+     "out": "1"
+    },
+    {
+     "in": "bcdfg\n2\n",
+     "out": "0"
+    },
+    {
+     "in": "aeiou\n5\n",
+     "out": "5"
+    },
+    {
+     "in": "rhythmaeiourhythm\n4\n",
+     "out": "4"
+    },
+    {
+     "in": "abababab\n3\n",
+     "out": "2"
+    }
+   ],
+   "hints": [
+    "Fixed window of size k sliding over the string.",
+    "Keep a count of vowels inside the window instead of recounting.",
+    "When the window moves: +1 if the new char is a vowel, −1 if the char that left is a vowel. Track the maximum."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Maximum Number of Vowels in a Substring of Given Length",
+     "url": "https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/"
+    }
+   ],
+   "sol_py": "import sys\nlines = sys.stdin.read().split(\"\\n\")\ns = lines[0].strip()\nk = int(lines[1])\nV = set(\"aeiou\")\ncur = sum(1 for c in s[:k] if c in V)\nbest = cur\nfor r in range(k, len(s)):\n    cur += (s[r] in V) - (s[r - k] in V)\n    best = max(best, cur)\nprint(best)",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    static boolean isVowel(char c) { return \"aeiou\".indexOf(c) >= 0; }\n    public static void main(String[] args) throws IOException {\n        String s = br.readLine().trim();\n        int k = Integer.parseInt(br.readLine().trim());\n        int cur = 0;\n        for (int i = 0; i < k; i++) if (isVowel(s.charAt(i))) cur++;\n        int best = cur;\n        for (int r = k; r < s.length(); r++) {\n            if (isVowel(s.charAt(r))) cur++;\n            if (isVowel(s.charAt(r - k))) cur--;\n            best = Math.max(best, cur);\n        }\n        System.out.println(best);\n    }\n}"
+  },
+  {
+   "id": "sw-min-subarray-sum",
+   "title": "Shortest subarray with sum at least S",
+   "level": 2,
+   "statement": "<p>All numbers are positive. Find the length of the shortest run of consecutive numbers whose sum is at least S. If no run reaches S, print 0.</p>\n<p><b>Input:</b> line 1: <code>n S</code> (1 ≤ n ≤ 10<sup>5</sup>, 1 ≤ S ≤ 10<sup>14</sup>). Line 2: n integers (1 ≤ a ≤ 10<sup>9</sup>)<br><b>Output:</b> the minimum length, or 0</p>",
+   "tests": [
+    {
+     "in": "6 7\n2 3 1 2 4 3\n",
+     "out": "2"
+    },
+    {
+     "in": "3 4\n1 4 4\n",
+     "out": "1"
+    },
+    {
+     "in": "8 11\n1 1 1 1 1 1 1 1\n",
+     "out": "0"
+    },
+    {
+     "in": "1 5\n5\n",
+     "out": "1"
+    },
+    {
+     "in": "1 6\n5\n",
+     "out": "0"
+    },
+    {
+     "in": "4 3000000000\n1000000000 1000000000 1000000000 1000000000\n",
+     "out": "3"
+    },
+    {
+     "in": "5 15\n1 2 3 4 5\n",
+     "out": "5"
+    }
+   ],
+   "hints": [
+    "The window size is not fixed: grow it on the right, shrink it on the left.",
+    "Add a[right] to the sum. While the sum is ≥ S, the window is valid: record its length, then remove a[left] and move left forward.",
+    "This works because all numbers are positive: shrinking always lowers the sum. Use long in Java."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Minimum Size Subarray Sum",
+     "url": "https://leetcode.com/problems/minimum-size-subarray-sum/"
+    }
+   ],
+   "sol_py": "import sys\ndata = list(map(int, sys.stdin.buffer.read().split()))\nn, S = data[0], data[1]\na = data[2:2 + n]\nleft = 0\ntotal = 0\nbest = n + 1\nfor right in range(n):\n    total += a[right]\n    while total >= S:                 # valid: try to make it shorter\n        best = min(best, right - left + 1)\n        total -= a[left]\n        left += 1\nprint(best if best <= n else 0)",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    public static void main(String[] args) throws IOException {\n        int n = ni();\n        long S = nl();\n        long[] a = new long[n];\n        for (int i = 0; i < n; i++) a[i] = nl();\n        int left = 0, best = n + 1;\n        long total = 0;\n        for (int right = 0; right < n; right++) {\n            total += a[right];\n            while (total >= S) {                    // valid: try shorter\n                best = Math.min(best, right - left + 1);\n                total -= a[left++];\n            }\n        }\n        System.out.println(best <= n ? best : 0);\n    }\n}"
+  },
+  {
+   "id": "sw-max-ones-flips",
+   "title": "Longest run of 1s with k flips",
+   "level": 2,
+   "statement": "<p>The list holds only 0s and 1s. You may change at most k zeros into ones. Print the length of the longest run of consecutive 1s you can get.</p>\n<p><b>Input:</b> line 1: <code>n k</code> (1 ≤ n ≤ 10<sup>5</sup>, 0 ≤ k ≤ n). Line 2: n values, each 0 or 1<br><b>Output:</b> the maximum length</p>",
+   "tests": [
+    {
+     "in": "11 2\n1 1 1 0 0 0 1 1 1 1 0\n",
+     "out": "6"
+    },
+    {
+     "in": "19 3\n0 0 1 1 0 0 1 1 1 0 1 1 0 0 0 1 1 1 1\n",
+     "out": "10"
+    },
+    {
+     "in": "1 0\n0\n",
+     "out": "0"
+    },
+    {
+     "in": "1 1\n0\n",
+     "out": "1"
+    },
+    {
+     "in": "5 0\n1 1 0 1 1\n",
+     "out": "2"
+    },
+    {
+     "in": "4 10\n0 0 0 0\n",
+     "out": "4"
+    },
+    {
+     "in": "6 1\n1 0 1 0 1 1\n",
+     "out": "4"
+    }
+   ],
+   "hints": [
+    "Reword it: find the longest window that contains at most k zeros.",
+    "Grow the window on the right and count the zeros inside it.",
+    "While zeros > k, move left forward (subtract a zero when a 0 leaves). After that the window is valid: update the best length."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Max Consecutive Ones III",
+     "url": "https://leetcode.com/problems/max-consecutive-ones-iii/"
+    }
+   ],
+   "sol_py": "import sys\ndata = list(map(int, sys.stdin.buffer.read().split()))\nn, k = data[0], data[1]\na = data[2:2 + n]\nleft = zeros = best = 0\nfor right in range(n):\n    if a[right] == 0:\n        zeros += 1\n    while zeros > k:                  # too many flips: shrink\n        if a[left] == 0:\n            zeros -= 1\n        left += 1\n    best = max(best, right - left + 1)\nprint(best)",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    public static void main(String[] args) throws IOException {\n        int n = ni(), k = ni();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = ni();\n        int left = 0, zeros = 0, best = 0;\n        for (int right = 0; right < n; right++) {\n            if (a[right] == 0) zeros++;\n            while (zeros > k) {                 // too many flips: shrink\n                if (a[left] == 0) zeros--;\n                left++;\n            }\n            best = Math.max(best, right - left + 1);\n        }\n        System.out.println(best);\n    }\n}"
+  },
+  {
+   "id": "sw-longest-k-distinct",
+   "title": "Longest substring with at most k distinct letters",
+   "level": 2,
+   "statement": "<p>Find the length of the longest substring that uses at most k different characters.</p>\n<p><b>Input:</b> line 1: a string of lowercase letters (1 ≤ length ≤ 10<sup>5</sup>). Line 2: k (1 ≤ k ≤ 26)<br><b>Output:</b> the maximum length</p>",
+   "tests": [
+    {
+     "in": "eceba\n2\n",
+     "out": "3"
+    },
+    {
+     "in": "aa\n1\n",
+     "out": "2"
+    },
+    {
+     "in": "a\n3\n",
+     "out": "1"
+    },
+    {
+     "in": "abcabcabc\n2\n",
+     "out": "2"
+    },
+    {
+     "in": "aabacbebebe\n3\n",
+     "out": "7"
+    },
+    {
+     "in": "abcdef\n26\n",
+     "out": "6"
+    },
+    {
+     "in": "abaccc\n2\n",
+     "out": "4"
+    }
+   ],
+   "hints": [
+    "Variable window: grow right, shrink left when the window breaks the rule.",
+    "Keep a count map char → how many times it is in the window. Its size is the number of distinct chars.",
+    "While the map has more than k keys: lower count[s[left]], delete the key when it hits 0, move left. Then update the best length."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Longest Substring with At Most K Distinct Characters (Premium)",
+     "url": "https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters/"
+    }
+   ],
+   "sol_py": "import sys\nlines = sys.stdin.read().split(\"\\n\")\ns = lines[0].strip()\nk = int(lines[1])\ncount = {}\nleft = best = 0\nfor right, ch in enumerate(s):\n    count[ch] = count.get(ch, 0) + 1\n    while len(count) > k:             # too many kinds: shrink\n        c = s[left]\n        count[c] -= 1\n        if count[c] == 0:\n            del count[c]\n        left += 1\n    best = max(best, right - left + 1)\nprint(best)",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    public static void main(String[] args) throws IOException {\n        String s = br.readLine().trim();\n        int k = Integer.parseInt(br.readLine().trim());\n        int[] count = new int[26];\n        int distinct = 0, left = 0, best = 0;\n        for (int right = 0; right < s.length(); right++) {\n            if (count[s.charAt(right) - 'a']++ == 0) distinct++;\n            while (distinct > k) {                       // too many kinds: shrink\n                if (--count[s.charAt(left) - 'a'] == 0) distinct--;\n                left++;\n            }\n            best = Math.max(best, right - left + 1);\n        }\n        System.out.println(best);\n    }\n}"
+  },
+  {
+   "id": "sw-char-replacement",
+   "title": "Longest same-letter run with k replacements",
+   "level": 2,
+   "statement": "<p>You may replace at most k characters of the string with any uppercase letter. Print the length of the longest substring that can be made of one repeated letter.</p>\n<p><b>Input:</b> line 1: a string of uppercase letters (1 ≤ length ≤ 10<sup>5</sup>). Line 2: k (0 ≤ k ≤ length)<br><b>Output:</b> the maximum length</p>",
+   "tests": [
+    {
+     "in": "ABAB\n2\n",
+     "out": "4"
+    },
+    {
+     "in": "AABABBA\n1\n",
+     "out": "4"
+    },
+    {
+     "in": "A\n0\n",
+     "out": "1"
+    },
+    {
+     "in": "ABCDE\n0\n",
+     "out": "1"
+    },
+    {
+     "in": "ABCDE\n1\n",
+     "out": "2"
+    },
+    {
+     "in": "AAAA\n2\n",
+     "out": "4"
+    },
+    {
+     "in": "BAAAB\n2\n",
+     "out": "5"
+    }
+   ],
+   "hints": [
+    "A window is fine if (window length − count of its most common letter) ≤ k: those are the letters you must replace.",
+    "Grow right and update the counts and the best count seen (maxCount).",
+    "If the window is not fine, move left by one (lower its count). You never need to lower maxCount: a window only wins if it beats the old best."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Longest Repeating Character Replacement",
+     "url": "https://leetcode.com/problems/longest-repeating-character-replacement/"
+    }
+   ],
+   "sol_py": "import sys\nlines = sys.stdin.read().split(\"\\n\")\ns = lines[0].strip()\nk = int(lines[1])\ncount = [0] * 26\nleft = max_count = best = 0\nfor right, ch in enumerate(s):\n    count[ord(ch) - 65] += 1\n    max_count = max(max_count, count[ord(ch) - 65])\n    if (right - left + 1) - max_count > k:   # needs too many replacements\n        count[ord(s[left]) - 65] -= 1\n        left += 1\n    best = max(best, right - left + 1)\nprint(best)",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    public static void main(String[] args) throws IOException {\n        String s = br.readLine().trim();\n        int k = Integer.parseInt(br.readLine().trim());\n        int[] count = new int[26];\n        int left = 0, maxCount = 0, best = 0;\n        for (int right = 0; right < s.length(); right++) {\n            int c = s.charAt(right) - 'A';\n            maxCount = Math.max(maxCount, ++count[c]);\n            if ((right - left + 1) - maxCount > k) {     // too many replacements\n                count[s.charAt(left) - 'A']--;\n                left++;\n            }\n            best = Math.max(best, right - left + 1);\n        }\n        System.out.println(best);\n    }\n}"
+  },
+  {
+   "id": "sw-permutation-in-string",
+   "title": "Hidden anagram in a string",
+   "level": 2,
+   "statement": "<p>Does the text contain a substring that is a rearrangement (anagram) of the pattern? For example, text <code>eidbaooo</code> contains <code>ba</code>, an anagram of <code>ab</code>.</p>\n<p><b>Input:</b> line 1: the pattern. Line 2: the text. Both are lowercase letters, 1 ≤ length ≤ 10<sup>5</sup><br><b>Output:</b> YES or NO</p>",
+   "tests": [
+    {
+     "in": "ab\neidbaooo\n",
+     "out": "YES"
+    },
+    {
+     "in": "ab\neidboaoo\n",
+     "out": "NO"
+    },
+    {
+     "in": "a\na\n",
+     "out": "YES"
+    },
+    {
+     "in": "abc\nab\n",
+     "out": "NO"
+    },
+    {
+     "in": "aab\nbaba\n",
+     "out": "YES"
+    },
+    {
+     "in": "xyz\nzyx\n",
+     "out": "YES"
+    },
+    {
+     "in": "aa\nabab\n",
+     "out": "NO"
+    }
+   ],
+   "hints": [
+    "An anagram has the same length as the pattern: slide a fixed window of size len(pattern) over the text.",
+    "Two letters are equal as multisets if their 26 letter counts are equal.",
+    "Keep counts for the window; on each slide add the new letter and remove the old one, then compare with the pattern counts (26 checks, still O(n))."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Permutation in String",
+     "url": "https://leetcode.com/problems/permutation-in-string/"
+    }
+   ],
+   "sol_py": "import sys\nlines = sys.stdin.read().split(\"\\n\")\np = lines[0].strip()\ns = lines[1].strip()\nk = len(p)\nneed = [0] * 26\nwin = [0] * 26\nfor c in p:\n    need[ord(c) - 97] += 1\nfound = False\nfor r, c in enumerate(s):\n    win[ord(c) - 97] += 1\n    if r >= k:\n        win[ord(s[r - k]) - 97] -= 1     # letter that left the window\n    if r >= k - 1 and win == need:\n        found = True\n        break\nprint(\"YES\" if found else \"NO\")",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    public static void main(String[] args) throws IOException {\n        String p = br.readLine().trim();\n        String s = br.readLine().trim();\n        int k = p.length();\n        int[] need = new int[26], win = new int[26];\n        for (char c : p.toCharArray()) need[c - 'a']++;\n        boolean found = false;\n        for (int r = 0; r < s.length() && !found; r++) {\n            win[s.charAt(r) - 'a']++;\n            if (r >= k) win[s.charAt(r - k) - 'a']--;   // letter that left\n            if (r >= k - 1 && Arrays.equals(win, need)) found = true;\n        }\n        System.out.println(found ? \"YES\" : \"NO\");\n    }\n}"
+  },
+  {
+   "id": "sw-min-window",
+   "title": "Smallest window containing all letters",
+   "level": 3,
+   "statement": "<p>Find the shortest substring of the text that contains every character of the pattern, including repeats (if the pattern has two <code>a</code>s, the window needs at least two). If several shortest windows exist, print the leftmost one. If there is none, print <code>NONE</code>.</p>\n<p><b>Input:</b> line 1: the text. Line 2: the pattern. Both use English letters (upper and lower case are different), 1 ≤ length ≤ 10<sup>5</sup><br><b>Output:</b> the window, or NONE</p>",
+   "tests": [
+    {
+     "in": "ADOBECODEBANC\nABC\n",
+     "out": "BANC"
+    },
+    {
+     "in": "a\na\n",
+     "out": "a"
+    },
+    {
+     "in": "a\naa\n",
+     "out": "NONE"
+    },
+    {
+     "in": "ab\nb\n",
+     "out": "b"
+    },
+    {
+     "in": "aaflslflsldkalskaaa\naaa\n",
+     "out": "aaa"
+    },
+    {
+     "in": "abcabdebac\ncda\n",
+     "out": "cabd"
+    },
+    {
+     "in": "xyz\nXYZ\n",
+     "out": "NONE"
+    },
+    {
+     "in": "bbaac\naba\n",
+     "out": "baa"
+    }
+   ],
+   "hints": [
+    "Variable window: grow right until the window has everything, then shrink left while it still has everything.",
+    "Keep need[c] (counts from the pattern) and a counter 'missing' = pattern length. When a char enters and need[c] > 0 before the decrement, missing drops by 1.",
+    "While missing == 0: record the window if it is shorter, then remove s[left]: need[s[left]]++, and if it becomes > 0 the window is missing a char again (missing++)."
+   ],
+   "links": [
+    {
+     "name": "LeetCode · Minimum Window Substring",
+     "url": "https://leetcode.com/problems/minimum-window-substring/"
+    }
+   ],
+   "sol_py": "import sys\nlines = sys.stdin.read().split(\"\\n\")\ns = lines[0].strip()\nt = lines[1].strip()\nneed = {}\nfor c in t:\n    need[c] = need.get(c, 0) + 1\nmissing = len(t)\nleft = 0\nbest_len, best_start = len(s) + 1, 0\nfor right, c in enumerate(s):\n    if need.get(c, 0) > 0:\n        missing -= 1\n    need[c] = need.get(c, 0) - 1          # can go negative: extra copies\n    while missing == 0:                    # window has everything: shrink\n        if right - left + 1 < best_len:\n            best_len, best_start = right - left + 1, left\n        d = s[left]\n        need[d] += 1\n        if need[d] > 0:\n            missing += 1\n        left += 1\nprint(s[best_start:best_start + best_len] if best_len <= len(s) else \"NONE\")",
+   "sol_java": "import java.util.*;\nimport java.io.*;\npublic class Main {\n    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n    static StringTokenizer st;\n    static String next() throws IOException {\n        while (st == null || !st.hasMoreTokens()) {\n            String line = br.readLine();\n            if (line == null) return null;\n            st = new StringTokenizer(line);\n        }\n        return st.nextToken();\n    }\n    static int ni() throws IOException { return Integer.parseInt(next()); }\n    static long nl() throws IOException { return Long.parseLong(next()); }\n\n    public static void main(String[] args) throws IOException {\n        String s = br.readLine().trim();\n        String t = br.readLine().trim();\n        int[] need = new int[128];\n        for (char c : t.toCharArray()) need[c]++;\n        int missing = t.length(), left = 0;\n        int bestLen = s.length() + 1, bestStart = 0;\n        for (int right = 0; right < s.length(); right++) {\n            char c = s.charAt(right);\n            if (need[c] > 0) missing--;\n            need[c]--;                               // may go negative\n            while (missing == 0) {                   // has everything: shrink\n                if (right - left + 1 < bestLen) { bestLen = right - left + 1; bestStart = left; }\n                char d = s.charAt(left++);\n                need[d]++;\n                if (need[d] > 0) missing++;\n            }\n        }\n        System.out.println(bestLen <= s.length() ? s.substring(bestStart, bestStart + bestLen) : \"NONE\");\n    }\n}"
+  }
+ ]
+}

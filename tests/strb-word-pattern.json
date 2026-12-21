@@ -1,0 +1,1 @@
+[{"in":"abba\ndog cat cat dog\n","out":"YES"},{"in":"abba\ndog dog dog dog\n","out":"NO"},{"in":"abba\ndog cat cat fish\n","out":"NO"},{"in":"aaaa\ndog cat cat dog\n","out":"NO"},{"in":"a\nhello\n","out":"YES"},{"in":"ab\nhello\n","out":"NO"},{"in":"abc\nb c a\n","out":"YES"},{"in":"abcdefghij\nred blue green pink gray teal navy gold lime plum\n","out":"YES"}]

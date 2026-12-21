@@ -1,0 +1,93 @@
+[
+ {
+  "q": "What does this print?",
+  "code": "class S:\n    def __init__(self, items):\n        self.items = items\n        self.pos = 0\n    def next_items(self, k):\n        end = min(self.pos + k, len(self.items))\n        b = self.items[self.pos:end]\n        self.pos = end\n        return b\ns = S([0, 1, 2, 3, 4])\nprint(s.next_items(3), s.next_items(3), s.next_items(3))",
+  "stdin": "",
+  "options": [
+   "[0, 1, 2] [3, 4] []",
+   "[0, 1, 2] [3, 4, 5] []",
+   "[0, 1] [2, 3] [4]",
+   "[0, 1, 2] [3] [4]"
+  ],
+  "answer": 0,
+  "why": "The bookmark moves 0 → 3 → 5; the last call gets nothing because pos is already at the end."
+ },
+ {
+  "q": "In next_items, someone forgets the line `self.pos = end`. What happens?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "It still works",
+   "Every call returns the same first batch forever",
+   "It crashes at once",
+   "It returns batches in reverse"
+  ],
+  "answer": 1,
+  "why": "The bookmark never moves, so each call starts at 0 again and has_next() is always True — an endless loop."
+ },
+ {
+  "q": "Why `end = min(pos + fetch_size, len(items))` instead of just `pos + fetch_size`?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "To make it faster",
+   "So the last batch does not run past the end (Java subList would throw)",
+   "To sort the batch",
+   "It is not needed in any language"
+  ],
+  "answer": 1,
+  "why": "The last batch can be smaller than fetch_size. Java `subList` throws if end > size."
+ },
+ {
+  "q": "What does this print?",
+  "code": "a, b = [1, 3, 5], [2, 4]\ni = j = 0\nout = []\nwhile i < len(a) or j < len(b):\n    if j == len(b) or (i < len(a) and a[i] <= b[j]):\n        out.append(a[i]); i += 1\n    else:\n        out.append(b[j]); j += 1\nprint(out)",
+  "stdin": "",
+  "options": [
+   "[1, 2, 3, 4, 5]",
+   "[1, 3, 5, 2, 4]",
+   "[1, 2, 4, 3, 5]",
+   "[2, 4, 1, 3, 5]"
+  ],
+  "answer": 0,
+  "why": "Merge: always take the smaller front item; when one list is empty, take the rest of the other."
+ },
+ {
+  "q": "In MergedStream.has_next(), why check the buffers AND the sources?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Only the sources matter",
+   "Items can still be waiting in a buffer after the source is finished",
+   "Buffers are always empty",
+   "To save memory"
+  ],
+  "answer": 1,
+  "why": "A source may be done while its buffer still holds items not yet output."
+ },
+ {
+  "q": "Mission 3 asks for small memory and few calls. When do you refill a buffer?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Before every item",
+   "Only when that buffer is empty",
+   "Load the whole stream at the start",
+   "Every k items, even if not empty"
+  ],
+  "answer": 1,
+  "why": "Refill only when empty: memory stays at about one batch per stream and you make as few calls as possible."
+ },
+ {
+  "q": "Merging two sorted streams with equal items, you take from stream 1 when `b1[0] <= b2[0]`. Why `<=` and not `<`?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "It makes the merge stable (equal items keep stream-1-first order)",
+   "It is faster",
+   "`<` would crash",
+   "It removes duplicates"
+  ],
+  "answer": 0,
+  "why": "Both are correct sorted output; `<=` keeps ties in a predictable order (stable merge)."
+ }
+]

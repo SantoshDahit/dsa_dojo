@@ -1,0 +1,145 @@
+[
+ {
+  "q": "Find the missing number from 0 to n in a list of n distinct values. Which idea uses O(1) extra space and cannot overflow in Java?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Sort the list, then scan",
+   "XOR all indices 0..n with all values",
+   "Put every value in a HashSet",
+   "Count with an array of size n + 1"
+  ],
+  "answer": 1,
+  "why": "x ^ x = 0, so XOR of 0..n and all values leaves only the missing number, with no big sums and no extra memory."
+ },
+ {
+  "q": "What does this print?",
+  "code": "a = [0, 1, 0, 2, 3]\nw = 0\nfor x in a:\n    if x != 0:\n        a[w] = x\n        w += 1\nfor i in range(w, len(a)):\n    a[i] = 0\nprint(a)",
+  "stdin": "",
+  "options": [
+   "[1, 2, 3, 0, 0]",
+   "[1, 2, 0, 0, 3]",
+   "[0, 0, 1, 2, 3]",
+   "[3, 2, 1, 0, 0]"
+  ],
+  "answer": 0,
+  "why": "The write pointer w copies each non-zero forward in order, then the rest is filled with zeros."
+ },
+ {
+  "q": "Majority element (more than n/2 times) with Boyer-Moore voting. When the count drops to 0, what happens next?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "The algorithm stops and returns -1",
+   "The candidate stays and the count resets to n",
+   "The count goes negative",
+   "The next number becomes the new candidate with count 1"
+  ],
+  "answer": 3,
+  "why": "A count of 0 means the earlier numbers cancelled out, so the next number starts fresh as the candidate."
+ },
+ {
+  "q": "What is the time and extra space of Kadane's algorithm for the maximum subarray sum?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "O(n^2) time, O(1) space",
+   "O(n log n) time, O(1) space",
+   "O(n) time, O(1) space",
+   "O(n) time, O(n) space"
+  ],
+  "answer": 2,
+  "why": "One pass keeps only two numbers: the best sum ending here and the best seen so far."
+ },
+ {
+  "q": "This Kadane code is run on `[-3, -1, -2]`. It should give -1. What does it print?",
+  "code": "a = [-3, -1, -2]\nbest = 0\ncur = 0\nfor x in a:\n    cur = max(0, cur + x)\n    best = max(best, cur)\nprint(best)",
+  "stdin": "",
+  "options": [
+   "-1",
+   "0",
+   "-6",
+   "-3"
+  ],
+  "answer": 1,
+  "why": "Starting best at 0 and resetting cur to 0 hides the all-negative case; start best from a[0] (or -infinity) instead."
+ },
+ {
+  "q": "Rotate right by k using reversals. Which order is correct?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Reverse all, reverse first k, reverse the rest",
+   "Reverse first k, reverse rest, reverse all",
+   "Reverse all twice",
+   "Reverse last k only"
+  ],
+  "answer": 0,
+  "why": "Reversing the whole list brings the last k to the front (backwards); reversing each part fixes their order."
+ },
+ {
+  "q": "What does this print?",
+  "code": "a = [1, 2, 3, 4, 5]\nk = 7 % len(a)\nprint(a[-k:] + a[:-k])",
+  "stdin": "",
+  "options": [
+   "[5, 1, 2, 3, 4]",
+   "[2, 3, 4, 5, 1]",
+   "[1, 2, 3, 4, 5]",
+   "[4, 5, 1, 2, 3]"
+  ],
+  "answer": 3,
+  "why": "Slicing a[-k:] + a[:-k] moves the last k = 2 items to the front."
+ },
+ {
+  "q": "In Java, you sum an `int[]` of 100,000 values, each up to 10^9. What goes wrong with `int sum`?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Nothing, int holds it",
+   "Java throws ArithmeticException",
+   "It overflows and wraps to a wrong (maybe negative) value",
+   "It becomes a double automatically"
+  ],
+  "answer": 2,
+  "why": "int max is about 2.1 x 10^9; Java int addition silently wraps. Use long for the sum."
+ },
+ {
+  "q": "Check if a list is sorted and rotated: you count places where `a[i] > a[(i + 1) % n]`. The answer is yes when that count is…",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "exactly 0",
+   "at most 1",
+   "exactly 2",
+   "at most n/2"
+  ],
+  "answer": 1,
+  "why": "A sorted list rotated any amount has at most one 'drop', counting the wrap from the last item back to the first."
+ },
+ {
+  "q": "Best time to buy and sell stock II (many trades allowed). Which simple rule gives the max profit?",
+  "code": null,
+  "stdin": "",
+  "options": [
+   "Add every positive day-to-day rise",
+   "Buy at the global min, sell at the global max",
+   "Only trade on even days",
+   "Take the largest single rise"
+  ],
+  "answer": 0,
+  "why": "Any up-run's profit equals the sum of its daily rises, so collecting every positive difference is optimal."
+ },
+ {
+  "q": "What does this print?",
+  "code": "a = [16, 17, 4, 3, 5, 2]\nres = []\nmx = float('-inf')\nfor x in reversed(a):\n    if x > mx:\n        res.append(x)\n        mx = x\nprint(res[::-1])",
+  "stdin": "",
+  "options": [
+   "[16, 17, 4, 3, 5, 2]",
+   "[2, 5, 17]",
+   "[17, 4, 5, 2]",
+   "[17, 5, 2]"
+  ],
+  "answer": 3,
+  "why": "Walking right to left, a value is a leader when it beats the max seen so far; reversing at the end restores the order."
+ }
+]
