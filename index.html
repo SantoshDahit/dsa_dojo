@@ -228,6 +228,41 @@ textarea.note{width:100%;min-height:220px;padding:12px;border:1px solid var(--li
 .bdg.got .m{background:var(--red);color:#fff}
 .bdg:not(.got){opacity:.6}
 body.no-ai .ai-only{display:none!important}
+/* DSA pattern map */
+.legend{font-size:14px;color:var(--muted);margin:0 0 12px}
+.kind{font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.kind.ds{background:var(--ok-soft);color:var(--ok)}.kind.tq{background:var(--warn-soft);color:var(--warn)}.kind.basics{background:var(--panel2);color:var(--ink)}
+.pmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.ptile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;background:var(--panel2);border:1.5px solid var(--line);border-radius:12px;padding:14px;min-height:150px;transition:border-color .15s,transform .15s}
+.ptile:hover{border-color:var(--red);transform:translateY(-2px)}.ptile:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.ptile .trow{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.ptile .tnum{min-width:26px;height:26px;padding:0 6px;border-radius:99px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:13px}
+.ptile .ttl{font:800 18px/1.15 var(--ft)}
+.tpats{display:flex;flex-wrap:wrap;gap:5px}.chip{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.ptile .tcnt{margin-top:auto;font-size:13px;color:var(--muted)}
+.scrollx{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+table.clue{width:100%;border-collapse:collapse;font-size:15px}
+table.clue th,table.clue td{text-align:left;padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+table.clue th{font-size:13px;color:var(--muted);border-top:0}table.clue td:nth-child(2){font-weight:700}
+ul.ptree,ul.ptree ul{list-style:none;margin:0;padding:0}
+ul.ptree ul{margin-left:12px;padding-left:18px;border-left:2px solid var(--line)}
+ul.ptree li{position:relative;padding:6px 0}
+ul.ptree ul>li::before{content:"";position:absolute;left:-18px;top:19px;width:14px;border-top:2px solid var(--line)}
+.ptree .tn{font-weight:700}.ptree .root>.tn{font:800 18px var(--ft);display:inline-block;padding:2px 10px;border-radius:8px;background:var(--red-soft)}
+.ptree .tw{color:var(--muted);font-size:15px}.ptree .tx{font-size:14px;color:var(--muted)}.ptree .tx b{color:var(--ok)}
+ul.cl{list-style:none;padding:0;margin:0}
+ul.cl li{display:flex;justify-content:space-between;gap:14px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:6px;font-size:15px}
+ul.cl b{text-align:right}
+.pov{position:fixed;inset:0;z-index:60;background:rgba(10,12,16,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.pov[hidden]{display:none}
+.psh{background:var(--bg);width:min(720px,100%);max-height:100%;overflow-y:auto;border-radius:14px;padding:0 20px 22px;border:2px solid var(--ink);overscroll-behavior:contain;animation:pin .22s ease-out}
+@keyframes pin{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.psh{animation:none}.ptile{transition:none}}
+.pshead{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:12px;padding:16px 0 10px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.pshead h2{flex:1;font-size:24px}
+body.lock{overflow:hidden}
+@media(max-width:700px){.pmap{grid-template-columns:repeat(2,minmax(0,1fr))}.ptile{padding:11px;min-height:0}.ptile .ttl{font-size:16px}.chip{font-size:11px}
+  .pov{padding:0;align-items:flex-end}.psh{border-radius:14px 14px 0 0;max-height:92vh;border-width:2px 0 0}ul.cl li{flex-direction:column;gap:2px}ul.cl b{text-align:left}}
 /* coding keys under the editor: touch screens only */
 .symbar{display:none;gap:6px;overflow-x:auto;padding:2px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .symbar::-webkit-scrollbar{display:none}
@@ -298,6 +333,6 @@ body.no-ai .ai-only{display:none!important}
 <script src="cm/matchbrackets.js"></script>
 <script src="cm/active-line.js"></script>
 <script src="cm/comment.js"></script>
-<script src="app.js?v=356fbd4247"></script>
+<script src="app.js?v=4c6918cece"></script>
 </body>
 </html>

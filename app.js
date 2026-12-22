@@ -466,8 +466,205 @@ V.course = () => {
           <span class="mini"><span class="bar" style="margin:0"><i style="width:${pct}%"></i></span></span></a></li>`;
       }).join("") + `</ul></section>`;
   }).join("");
-  $("#main").innerHTML = `<div class="view"><div><h1>Your course path</h1><p class="lead">Start with the warm-up basics, then the DSA topics in the DSA Yatra order. Each one: read the lesson, pass the quick check (70%), then solve half of its problems (at most 10), easy to hard. Any topic can be opened at any time.</p></div>${html}</div>`;
+  const jump = `<div class="btns" style="margin-top:-6px"><a class="btn ghost" href="#patmap" data-jump="patmap">DSA pattern map</a><a class="btn ghost" href="#clues" data-jump="clues">How to pick a pattern</a></div>`;
+  $("#main").innerHTML = `<div class="view"><div><h1>Your course path</h1><p class="lead">Start with the warm-up basics, then the DSA topics in the DSA Yatra order. Each one: read the lesson, pass the quick check (70%), then solve half of its problems (at most 10), easy to hard. Any topic can be opened at any time.</p></div>${jump}${html}${patternMapHtml()}</div>`;
+  $$("[data-pm]").forEach(b => b.addEventListener("click", () => openPatSheet(b.dataset.pm, b)));
+  $$("[data-jump]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); $("#" + a.dataset.jump).scrollIntoView({ block: "start" }); }));
 };
+
+// ---------- DSA pattern map (from the "Python DSA to AI engineer" cheat sheets, split into DSA Yatra topics)
+// pats: [name, when to use, try (example problems, separated by "; "), children?]
+const PATTERNS = {
+  "array": { kind: "ds", pats: [
+    ["Traverse + best so far", "One pass, keep max / min / count as you go.", "Second largest distinct; Check if array is sorted and rotated"],
+    ["Prefix sum", "Many \"sum of a subarray\" questions.", "Count subarrays with sum K; Product of Array Except Self"],
+    ["Kadane's", "Best (max) contiguous subarray.", "Maximum subarray sum (Kadane); Maximum product subarray"],
+    ["In-place moves", "Rotate, reverse or shift without extra space.", "Rotate array right by k; Move zeroes to the end"],
+    ["Matrix traversal", "2D grid, spiral or rotate.", "Spiral order of a matrix; Rotate Image; Set matrix zeroes"]]},
+  "string": { kind: "ds", pats: [
+    ["Count characters", "Use Counter or a list of 26 letters.", "Valid Anagram; First unique character"],
+    ["Two pointers on a string", "Compare from both ends.", "Valid Palindrome; Reverse words in a sentence"],
+    ["Expand around center", "Palindromes inside a string.", "Longest Palindromic Substring; Count palindromic substrings"],
+    ["Build with a list, join once", "Strings are immutable: append parts, then \"\".join().", "Compress repeated letters; Longest Common Prefix"],
+    ["Pattern matching", "Find a word inside text (KMP / Z for speed).", "Implement strStr(); Repeated String Match"]]},
+  "hashmap": { kind: "ds", pats: [
+    ["Seen before? (set)", "You need fast \"have I seen this?\".", "Contains Duplicate; Longest Consecutive Sequence"],
+    ["Value → index (dict)", "Find a partner for each item.", "Two Sum"],
+    ["Count with Counter", "Count letters or numbers in one line.", "Valid Anagram; Top K Frequent Elements; Majority Element"],
+    ["Group by a key", "Same sorted word / same signature go together.", "Group Anagrams"],
+    ["Prefix sum + hash map", "\"Subarray with sum k\" counts.", "Count subarrays with sum K"]]},
+  "math": { kind: "basics", pats: [
+    ["Digits", "n % 10 gives the last digit, n // 10 removes it.", "Reverse Integer; Palindrome Number; Add Digits"],
+    ["Primes & factors", "Only loop i while i * i <= n. Sieve for many primes.", "Count Primes; Prime factorisation"],
+    ["GCD & LCM", "Euclid: gcd(a, b) = gcd(b, a % b). LCM = a * b // gcd.", "GCD and LCM of a list"],
+    ["Power, mod, log", "Fast power halves b each step. Answers mod 10**9 + 7.", "Fast power; Integer square root"]]},
+  "recursion": { kind: "tq", pats: [
+    ["Base case + smaller call", "Every call must move toward the base case.", "Fibonacci with memo; Power of Two"],
+    ["Recursion on the answer", "f(n) built from f(n - 1) or f(n / 2).", "Fast power; K-th symbol in the grammar"],
+    ["Include or exclude", "Each item: take it or skip it.", "All subsets; Count subsets with sum K"],
+    ["Divide and conquer", "Split in halves, solve both, combine.", "Merge sort; All results of adding parentheses"]]},
+  "sorting": { kind: "tq", pats: [
+    ["Sort first, then scan", "Order makes neighbours meaningful.", "Merge overlapping intervals; Pairs with the minimum difference"],
+    ["Custom key / comparator", "Sort by your own rule.", "Largest number from the list; Sort by frequency"],
+    ["Counting / bucket sort", "Small value range: count instead of compare.", "Sort 0s, 1s and 2s; Top K Frequent Elements"],
+    ["Merge sort ideas", "Count inversions while merging.", "Sort List; Count inversions"]]},
+  "binary-search": { kind: "tq", pats: [
+    ["On a sorted array", "Find an item or a boundary in O(log n).", "Binary Search; Search Insert Position; First and last position"],
+    ["Rotated / peak", "One half is always sorted: decide which.", "Search in a rotated sorted list; Minimum in a rotated sorted list; Find Peak Element"],
+    ["On the answer", "\"Minimum speed / capacity so that...\" The answer range is sorted.", "Minimum eating speed; Ship packages within D days; Spread the cows (max of the min distance)"]]},
+  "two-pointers": { kind: "tq", pats: [
+    ["Opposite ends", "Sorted array, or compare from both sides.", "Pair sum in a sorted list; Container With Most Water; Valid Palindrome"],
+    ["Same direction (read / write)", "Remove or move items in place.", "Remove duplicates in place; Move zeroes to the end"],
+    ["Fix one + two pointers", "Find triplets or quadruplets.", "Three numbers that sum to zero; 4Sum"],
+    ["Merge two sorted lists", "One pointer in each array.", "Merge two sorted lists; Squares of a sorted list"]]},
+  "sliding-window": { kind: "tq", pats: [
+    ["Fixed size", "Window size k is given.", "Maximum Average Subarray; Hidden anagram in a string"],
+    ["Variable size", "Longest or shortest contiguous part that meets a rule.", "Longest substring without repeats; Minimum Window Substring; Longest Repeating Character Replacement"],
+    ["Count with at-most trick", "Exactly k = atMost(k) - atMost(k - 1).", "Subarrays with exactly k different numbers; Binary subarrays with a given sum"]]},
+  "stack": { kind: "ds", pats: [
+    ["Stack matching", "Brackets, undo, nested things.", "Valid brackets; Decode a string"],
+    ["Expression evaluation", "Numbers and operators in order.", "Evaluate Reverse Polish Notation; Basic calculator (+, −, brackets)"],
+    ["Stack with extra info", "Keep the min (or more) next to each item.", "Min Stack; Asteroid Collision"]]},
+  "monotonic-stack": { kind: "tq", pats: [
+    ["Next greater / smaller", "Pop while the new item beats the top.", "Next Greater Element; Daily Temperatures; Stock span"],
+    ["Area / range by nearest smaller", "Each bar extends to the nearest smaller on both sides.", "Largest rectangle in a histogram; Maximal Rectangle; Trapping Rain Water"],
+    ["Remove to make smallest", "Greedy pop while it helps.", "Remove K Digits; Find the Most Competitive Subsequence"]]},
+  "queue": { kind: "ds", pats: [
+    ["Queue / deque basics", "Process in arrival order.", "Queue using two stacks; Circular queue; Recent calls counter"],
+    ["Monotonic deque", "Window max / min in O(n).", "Sliding Window Maximum"],
+    ["Simulation in rounds", "Each turn takes from the front, puts at the back.", "Find the Winner of the Circular Game; Task Scheduler"]]},
+  "linked-list": { kind: "ds", pats: [
+    ["Fast & slow pointers", "Find the middle or a cycle.", "Detect a cycle in a linked list; Middle of a linked list; Linked List Cycle II"],
+    ["Reverse in place", "Reverse all or part of a list.", "Reverse a linked list; Reorder a linked list; Reverse nodes in groups of k"],
+    ["Dummy node + merge", "Build a new list safely.", "Merge Two Sorted Lists; Add Two Numbers"],
+    ["Gap of n nodes", "Move one pointer n steps first.", "Remove the k-th node from the end"]]},
+  "heap": { kind: "ds", pats: [
+    ["Top K", "K largest, smallest, or most frequent.", "K-th largest; Top K Frequent Elements; K closest points to the origin"],
+    ["Two heaps", "Running median.", "Median of a number stream"],
+    ["K-way merge", "Merge many sorted lists.", "Merge k Sorted Lists"],
+    ["Greedy with a heap", "Always take the best available next.", "Task Scheduler; Last Stone Weight"]]},
+  "tree": { kind: "ds", pats: [
+    ["DFS (recursion)", "Answer comes from left + right children.", "Maximum depth of a binary tree; Diameter of a binary tree; Invert Binary Tree"],
+    ["BFS (level order)", "Level by level, or nearest node.", "Tree level order; Right side view"],
+    ["BST property", "Left < node < right. In-order is sorted.", "Validate a binary search tree; K-th smallest in a BST"],
+    ["Build / serialize", "Rebuild from traversals, or save as a string.", "Rebuild a tree from preorder and inorder; Serialize and Deserialize Binary Tree"],
+    ["Lowest common ancestor", "Where the two paths split.", "Lowest common ancestor"]]},
+  "trie": { kind: "ds", pats: [
+    ["Prefix tree", "Prefix search on words.", "Implement a trie; Longest common prefix"],
+    ["Wildcard search", "DFS through the trie for '.'.", "Word search with wildcard '.'"],
+    ["Trie + grid DFS", "Search many words at once.", "Word Search II"],
+    ["Bitwise trie", "Max XOR of two numbers.", "Maximum XOR of two numbers"]]},
+  "bfs": { kind: "tq", pats: [
+    ["Shortest path, no weights", "BFS from the start; first visit = shortest.", "Word Ladder; Shortest path in a maze"],
+    ["Multi-source BFS", "Start from many cells at once.", "Rotting oranges (multi-source BFS); Distance to the nearest 0"],
+    ["0-1 BFS", "Edges of weight 0 or 1: use a deque.", "Minimum Cost to Make at Least One Valid Path"]]},
+  "graph": { kind: "ds", pats: [
+    ["DFS / BFS on grid", "Islands, flood fill, spreading.", "Count islands; Flood Fill; Max area of an island"],
+    ["Topological sort", "Tasks with dependencies (order).", "Topological order (Kahn's algorithm); Course schedule: fewest semesters"],
+    ["Union find", "Connected groups, redundant edge.", "Redundant Connection; Number of Provinces"],
+    ["Shortest path, weights", "Dijkstra with a heap; Bellman-Ford with negative edges.", "Network Delay Time; Cheapest Flights Within K Stops"],
+    ["Minimum spanning tree", "Connect everything as cheaply as possible.", "Min Cost to Connect All Points"]]},
+  "backtracking": { kind: "tq", pats: [
+    ["Subsets", "Include or skip each item.", "All subsets; Subsets II"],
+    ["Permutations", "Every order of items.", "All permutations"],
+    ["Combinations", "Pick items to hit a target.", "Combination Sum; Phone keypad letter combinations"],
+    ["Board search", "Try a cell, recurse, undo.", "N-Queens; Sudoku Solver; Word search in a grid"]]},
+  "greedy": { kind: "tq", pats: [
+    ["Take the best choice now", "Safe when a local best never hurts later.", "Jump Game; Gas station circuit; Assign Cookies"],
+    ["Intervals", "Sort by start or end, then merge or count overlaps.", "Merge overlapping intervals; Non-overlapping Intervals; Insert an interval"],
+    ["Sort + pair up", "Match smallest with smallest (or largest).", "Boats to Save People; Two City Scheduling"]]},
+  "dynamic-programming": { kind: "tq", pats: [
+    ["1D DP", "Answer at i depends on earlier i.", "Climbing Stairs; House Robber; Fewest coins"],
+    ["2D DP", "Two strings or a grid.", "Longest Common Subsequence; Edit Distance; Unique paths in a grid"],
+    ["Knapsack", "Pick items with a limit.", "Partition Equal Subset Sum; Target Sum; Coin change II (number of ways)"],
+    ["LIS", "Longest increasing subsequence and friends.", "Longest Increasing Subsequence"],
+    ["Interval / partition DP", "Best way to split a range.", "Burst Balloons; Palindrome Partitioning II"]]}
+};
+const KIND = { ds: ["Data structure", "what you have"], tq: ["Technique", "how you solve it"], basics: ["Basics", ""] };
+// clue → pattern → topic (from "How to pick a pattern")
+const CLUES = [
+  ["The array is sorted", "Binary search or two pointers", ["binary-search", "two-pointers"]],
+  ["\"Contiguous subarray / substring\", longest or shortest", "Sliding window", ["sliding-window"]],
+  ["\"Sum of a subarray equals k\"", "Prefix sum + hash map", ["array", "hashmap"]],
+  ["\"Have I seen it?\", count, or pairs", "Hash map / set", ["hashmap"]],
+  ["Pairs or triplets that add up to a target", "Two pointers (after sorting)", ["two-pointers"]],
+  ["\"Top K\", \"K largest / smallest\"", "Heap", ["heap"]],
+  ["\"Next greater / smaller element\"", "Monotonic stack", ["monotonic-stack"]],
+  ["Brackets, nesting, undo", "Stack", ["stack"]],
+  ["Max / min of every window of size k", "Monotonic deque", ["queue"]],
+  ["Linked list middle or cycle", "Fast & slow pointers", ["linked-list"]],
+  ["Tree: answer uses left and right child", "DFS recursion", ["tree"]],
+  ["Tree: level by level", "BFS with deque", ["tree", "bfs"]],
+  ["Words sharing a prefix", "Trie", ["trie"]],
+  ["Grid or network, \"connected\", \"spread\"", "Graph DFS / BFS", ["graph", "bfs"]],
+  ["Tasks with prerequisites", "Topological sort", ["graph"]],
+  ["Shortest path, no weights / with weights", "BFS / Dijkstra", ["bfs", "graph"]],
+  ["\"All combinations / subsets / permutations\"", "Backtracking", ["backtracking"]],
+  ["\"How many ways\" or \"min / max cost\"", "Dynamic programming", ["dynamic-programming"]],
+  ["\"Minimum X so that it works\"", "Binary search on the answer", ["binary-search"]],
+  ["Overlapping ranges", "Sort + intervals merge", ["greedy", "sorting"]],
+  ["Digits, primes, GCD, \"mod 10^9+7\"", "Math", ["math"]],
+  ["The same smaller problem again and again", "Recursion (then memoize)", ["recursion", "dynamic-programming"]]
+];
+const normT = s => String(s).toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+let TITLE_IDX = null;
+function findProb(name, mid) {
+  if (!TITLE_IDX) { TITLE_IDX = {}; for (const pid in PROB) { const k = normT(PROB[pid].title); (TITLE_IDX[k] = TITLE_IDX[k] || []).push(pid); } }
+  const hits = TITLE_IDX[normT(name)] || [];
+  return hits.find(p => PROB[p].module === mid) || hits[0] || null;
+}
+function tryLinks(list, mid) {
+  return list.split("; ").map(n => { const pid = findProb(n, mid);
+    return pid ? `<a href="#p-${pid}">${esc(n)}</a>${solved(pid) ? " ✓" : ""}` : `<a href="https://leetcode.com/problemset/?search=${encodeURIComponent(n)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`; }).join(", ");
+}
+function patTree(mid) {
+  const P = PATTERNS[mid]; if (!P) return "";
+  const leaf = p => `<li><div class="tn">${esc(p[0])}</div>${p[1] ? `<div class="tw">${esc(p[1])}</div>` : ""}${p[2] ? `<div class="tx"><b>Try:</b> ${tryLinks(p[2], mid)}</div>` : ""}${p[3] ? `<ul>${p[3].map(leaf).join("")}</ul>` : ""}</li>`;
+  return `<ul class="ptree"><li class="root"><div class="tn">${esc(MOD[mid].title)}</div><ul>${P.pats.map(leaf).join("")}</ul></li></ul>`;
+}
+function clueList(mid) {
+  const cs = CLUES.filter(c => c[2].includes(mid)); if (!cs.length) return "";
+  return `<ul class="cl">${cs.map(c => `<li><span>${esc(c[0])}</span><b>${esc(c[1])}</b></li>`).join("")}</ul>`;
+}
+function patCard(mid) {
+  if (!PATTERNS[mid]) return "";
+  return `<section class="card"><h3 style="margin-bottom:6px">Patterns in this topic</h3>
+    <p class="muted" style="margin:0 0 10px;font-size:14px">Learn to spot these. Problems marked with a link are on this site.</p>${patTree(mid)}
+    ${clueList(mid) ? `<h3 style="margin:14px 0 8px;font-size:15px" class="muted">Clues in the question</h3>${clueList(mid)}` : ""}</section>`;
+}
+function patternMapHtml() {
+  const mids = ORDER.filter(m => PATTERNS[m]);
+  const tiles = mids.map((mid, i) => { const P = PATTERNS[mid], m = MOD[mid];
+    return `<button type="button" class="ptile" data-pm="${mid}" aria-haspopup="dialog">
+      <span class="trow"><span class="tnum">${i + 1}</span><span class="kind ${P.kind}">${KIND[P.kind][0]}</span></span>
+      <span class="ttl">${esc(m.title)}</span>
+      <span class="tpats">${P.pats.map(p => `<span class="chip">${esc(p[0])}</span>`).join("")}</span>
+      <span class="tcnt">${doneCount(mid)} / ${m.problems.length} solved</span></button>`; }).join("");
+  const rows = CLUES.map(c => `<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td>${c[2].map(k => `<a href="#m-${k}">${esc(MOD[k].title)}</a>`).join(", ")}</td></tr>`).join("");
+  return `<section class="track" id="patmap"><h2><span>DSA pattern map</span></h2>
+    <p class="muted" style="margin:0 0 8px">Tap a topic to see its patterns, the clues that point to it, and problems to try.</p>
+    <p class="legend"><span class="kind ds">Data structure</span> = what you have. <span class="kind tq">Technique</span> = how you solve it.</p>
+    <div class="pmap">${tiles}</div></section>
+    <section class="track" id="clues"><h2><span>How to pick a pattern</span></h2>
+    <p class="muted" style="margin:0 0 8px">Read the question and look for these clues.</p>
+    <div class="scrollx"><table class="clue"><thead><tr><th>If you see…</th><th>Try</th><th>Topic</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+}
+function openPatSheet(mid, origin) {
+  const m = MOD[mid]; let ov = $("#psheet");
+  if (!ov) { ov = document.createElement("div"); ov.id = "psheet"; ov.className = "pov"; ov.hidden = true; document.body.append(ov);
+    ov.addEventListener("click", e => { if (e.target === ov || e.target.closest("[data-close]") || e.target.closest("a")) closePatSheet(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closePatSheet(); }); }
+  ov._origin = origin || null;
+  ov.innerHTML = `<div class="psh" role="dialog" aria-modal="true" aria-labelledby="pshT"><div class="pshead"><h2 id="pshT">${esc(m.title)}</h2>
+    <button type="button" class="btn ghost" data-close aria-label="Close">✕</button></div>
+    <p class="muted" style="margin:0 0 10px">${esc(m.summary)}</p>
+    ${patTree(mid)}
+    ${clueList(mid) ? `<h3 class="muted" style="margin:16px 0 8px;font-size:15px">Clues in the question</h3>${clueList(mid)}` : ""}
+    <div class="btns" style="margin-top:16px"><a class="btn red" href="#m-${mid}">Open the topic →</a><a class="btn ghost" href="#m-${mid}" data-drills="${mid}">Problems (${doneCount(mid)}/${m.problems.length})</a></div></div>`;
+  const d = $("[data-drills]", ov); if (d) d.addEventListener("click", () => { MODTAB[mid] = "drills"; });
+  ov.hidden = false; document.body.classList.add("lock"); $("[data-close]", ov).focus({ preventScroll: true });
+}
+function closePatSheet() { const ov = $("#psheet"); if (!ov || ov.hidden) return; ov.hidden = true; document.body.classList.remove("lock"); if (ov._origin && ov._origin.isConnected) ov._origin.focus({ preventScroll: true }); }
 
 // ---------- module page
 const MODTAB = {};
@@ -493,6 +690,7 @@ function tabLesson(mid) {
   const m = MOD[mid];
   $("#tabbody").innerHTML = `<div class="view">
     <article class="card lesson">${m.lesson}</article>
+    ${patCard(mid)}
     <div class="btns"><button class="btn red" type="button" id="read-done">${lessonRead(mid) ? "Go to the quick check →" : "I've read it → take the quick check"}</button></div>
     <section class="steel ai-only"><h3 style="margin-bottom:10px">Questions about this lesson?</h3>
       <div class="btns ai-only" style="margin-bottom:10px"><button class="btn ghost" type="button" id="simpler">Explain it more simply</button><button class="btn ghost" type="button" id="example">Show one more worked example</button></div>
