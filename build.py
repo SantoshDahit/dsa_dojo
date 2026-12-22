@@ -94,4 +94,6 @@ import hashlib
 h = hashlib.sha1(open(os.path.join(ROOT, "app.js"), "rb").read()).hexdigest()[:10]
 ip = os.path.join(ROOT, "index.html"); page = open(ip).read()
 page2 = re.sub(r'<script src="app\.js(\?v=[0-9a-f]+)?"></script>', f'<script src="app.js?v={h}"></script>', page)
+hs = hashlib.sha1(open(os.path.join(ROOT, "sync.js"), "rb").read()).hexdigest()[:10]
+page2 = re.sub(r'<script type="module" src="sync\.js(\?v=[0-9a-f]+)?"></script>', f'<script type="module" src="sync.js?v={hs}"></script>', page2)
 if page2 != page: open(ip, "w").write(page2)

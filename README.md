@@ -23,3 +23,13 @@ On a deployed site, allow its address in the judge: `python3 java_judge.py --ori
 - `content/extra/*.json` — more problems for a topic: `{"topic": slug, "problems": [...]}`. See `content/_BRIEF_MORE.md`.
 - `python3 validate.py [topic …]` — runs every Python and Java solution on every test.
 - `python3 build.py` — writes `data.json`, `quiz.json` and `tests/<id>.json` (full tests, loaded on submit), and stamps the app.js version into index.html.
+
+## Online progress (optional Google sign-in)
+
+`sync.js` saves progress, review history, notes and saved code to Firestore (`dsa/{uid}`) when you sign in with Google, and merges them between devices (same design as the KIIP study page). It uses the same Firebase project as KIIP (`kiip-study-a1fdc`).
+
+One-time setup in the Firebase console:
+1. Firestore Database → Rules: paste `firestore.rules` (it keeps the KIIP rule and adds `dsa/{uid}`), then Publish.
+2. Authentication → Settings → Authorized domains: add the site's Vercel domain. `localhost` is allowed by default; `127.0.0.1` is not, so test locally at http://localhost:8000.
+
+Without signing in, everything stays in the browser as before. Language choice and visualizer scratch code stay on each device. If saved code grows past ~900 KB, code stays local and only progress and notes are uploaded.

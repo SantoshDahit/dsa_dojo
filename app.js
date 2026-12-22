@@ -435,6 +435,7 @@ V.today = () => {
         <div class="stat"><span>Day streak</span><b>${streak()} day${streak() === 1 ? "" : "s"}</b></div>
       </div>
     </section>
+    <section class="card" data-sync-card aria-live="polite"></section>
     <div class="grid">
       <section class="card"><h3>Review due (${due.length})</h3>
         ${due.length ? `<p class="muted" style="margin:6px 0 10px">Solve these again from memory. This is what makes them stick.</p><ul class="plist">${due.slice(0, 5).map(pid => probRow(PROB[pid])).join("")}</ul><div class="btns" style="margin-top:10px"><a class="btn red" href="#review">Start review</a></div>`
@@ -1259,6 +1260,7 @@ V.progress = () => {
   for (const d = new Date(startD); d <= end; d.setDate(d.getDate() + 1)) { const k = dstr(d), n = S.p.activity[k] || 0; cells.push(`<i class="${n >= 6 ? "a3" : n >= 3 ? "a2" : n >= 1 ? "a1" : ""}" title="${k}: ${n} action${n === 1 ? "" : "s"}"></i>`); }
   $("#main").innerHTML = `<div class="view">
     <div><h1>Your progress</h1><p class="lead">Level ${L.lv} · ${x} XP. Lessons give 10 XP, quick checks 20, problems 20–50 by difficulty, reviews 15.</p></div>
+    <section class="card" data-sync-card aria-live="polite"></section>
     <div class="grid">
       <div class="card stat"><span>Problems solved</span><b>${solvedN} / ${total}</b><div class="bar"><i style="width:${100 * solvedN / total}%"></i></div></div>
       <div class="card stat"><span>Lessons finished</span><b>${ORDER.filter(isDone).length} / ${ORDER.length}</b></div>
@@ -1274,11 +1276,10 @@ V.progress = () => {
     <section class="card view" style="gap:12px"><h2>Settings</h2>
       <label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="unlock-all" ${S.p.settings.unlockAll ? "checked" : ""} style="width:20px;height:20px;accent-color:var(--red)"> Unlock every lesson (skip the path order)</label>
       <label style="display:flex;gap:10px;align-items:center">Daily goal <select id="goal" style="padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);min-height:40px">${[1, 2, 3, 5, 8].map(n => `<option ${n === (S.p.settings.goal || 3) ? "selected" : ""}>${n}</option>`).join("")}</select> problems</label>
-      <div class="btns"><button class="btn ghost" type="button" id="copy">Copy my progress (JSON)</button></div><div class="status" id="copy-st"></div></section>
+      </section>
   </div>`;
   $("#unlock-all").addEventListener("change", e => { S.p.settings.unlockAll = e.target.checked; S.save(); });
   $("#goal").addEventListener("change", e => { S.p.settings.goal = +e.target.value; S.save(); });
-  $("#copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(JSON.stringify(S.p, null, 2)); $("#copy-st").textContent = "Copied."; } catch (e) { $("#copy-st").textContent = "Copy isn't allowed here."; } });
 };
 
 // =====================================================================================
